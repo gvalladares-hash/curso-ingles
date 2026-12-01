@@ -103,6 +103,10 @@ su módulo.
   la carpeta. Los demás `.docx` (diálogos, fichas) sí.
 - Para sumar una clase: deje sus archivos en `clases_generadas/clase_NN/` y ejecute
   `python3 build_site.py`. No hay que editar el HTML a mano.
+- Video de YouTube: deje `clases_generadas/clase_NN/video_youtube.txt` con una URL por
+  línea y, si quiere nombrarlo, la etiqueta después de `|`: `https://youtu.be/xxx | Gramática:
+  present simple`. La tarjeta lo muestra primero; el `.txt` no se publica y los enlaces que no
+  sean de YouTube se ignoran.
 - El sitio refleja la carpeta: si un archivo se retira de la clase, desaparece del
   sitio en la siguiente compilación.
 
