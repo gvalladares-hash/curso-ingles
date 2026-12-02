@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clase 04 · The time, the present simple and frequency</title>
+<style>
+  :root{
+    --verde:#1E4D33; --verde-caja:#245239; --terracota:#B04A28; --dorado:#C5A15A;
+    --papel:#FBF7EF; --papel2:#F3ECDD; --tinta:#1B2A22; --linea:#D9CFBC;
+    --ok:#2E7D4F; --mal:#B03A2E;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--papel2);color:var(--tinta);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-size:16px;line-height:1.55}
+  .page{max-width:1000px;margin:0 auto;background:var(--papel);padding:44px 56px 64px;box-shadow:0 2px 24px rgba(27,42,34,.12)}
+  header.top{border-bottom:3px double var(--dorado);padding-bottom:18px;margin-bottom:30px}
+  .eyebrow{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--terracota);font-weight:700}
+  h1{font-family:Georgia,"Times New Roman",serif;font-size:34px;line-height:1.12;margin:8px 0 6px;color:var(--verde);font-weight:400}
+  .sub{margin:0;color:#5A6B60;font-size:15px}
+  h2{font-family:Georgia,"Times New Roman",serif;font-size:24px;color:var(--verde);font-weight:400;
+     margin:38px 0 4px;padding-bottom:6px;border-bottom:1px solid var(--linea)}
+  h2 .num{color:var(--dorado);font-size:15px;letter-spacing:.1em;display:block;text-transform:uppercase;
+     font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-weight:700;margin-bottom:4px}
+  h3{font-size:16px;margin:22px 0 8px;color:var(--verde-caja)}
+  p{margin:10px 0}
+  .lead{font-size:17px;color:#3C4C42}
+  .tabla-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:14px 0}
+  table{border-collapse:collapse;width:100%;font-size:15px;background:#fff}
+  th,td{border:1px solid var(--linea);padding:9px 11px;text-align:left;vertical-align:top}
+  th{background:var(--verde-caja);color:#fff;font-weight:600;font-size:13px;letter-spacing:.04em;text-transform:uppercase}
+  tbody tr:nth-child(even){background:#FAF6ED}
+  .en{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;background:#F0E9D8;padding:1px 5px;border-radius:4px}
+  .caja{background:var(--papel2);border-left:4px solid var(--dorado);padding:14px 18px;margin:16px 0;font-size:15px}
+  .caja b{color:var(--verde-caja)}
+  .dos{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}
+  .tarjeta{background:#fff;border:1px solid var(--linea);padding:16px 18px}
+  .tarjeta h4{margin:0 0 6px;font-size:15px;color:var(--terracota);text-transform:uppercase;letter-spacing:.08em}
+  .item{background:#fff;border:1px solid var(--linea);padding:12px 14px;margin:10px 0}
+  .item.is-ok{border-color:var(--ok);background:#F2F8F4}
+  .item.is-mal{border-color:var(--mal);background:#FBF1F0}
+  .q{margin:0 0 8px;font-size:15.5px}
+  .q .n{color:var(--terracota);font-weight:700;margin-right:6px}
+  .fila{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  input[type=text],select{font-size:16px;padding:8px 10px;border:1px solid var(--linea);background:#fff;color:var(--tinta);border-radius:2px;min-width:150px}
+  input[type=text]{flex:1 1 200px}
+  select.ancho{min-width:100%;max-width:520px}
+  button{font-family:inherit;font-size:15px;padding:8px 16px;border:1px solid var(--verde);background:var(--verde);color:#fff;cursor:pointer;border-radius:2px}
+  button:hover{background:var(--verde-caja)}
+  button.sec{background:transparent;color:var(--verde)}
+  button.sec:hover{background:var(--papel2)}
+  .fb{font-size:14px;font-weight:600;min-height:20px}
+  .fb.ok{color:var(--ok)} .fb.mal{color:var(--mal)}
+  .marcador{position:sticky;top:0;background:var(--verde-caja);color:#fff;padding:10px 14px;font-size:14px;
+    display:flex;justify-content:space-between;align-items:center;z-index:5}
+  .marcador b{font-size:16px}
+  footer{border-top:1px solid var(--linea);margin-top:46px;padding-top:16px;font-size:13px;color:#6B7A70}
+  footer a{color:var(--verde)}
+  @media (max-width:760px){
+    .page{padding:26px 18px 44px}
+    h1{font-size:27px} h2{font-size:21px}
+    .dos{grid-template-columns:1fr}
+    body{font-size:15.5px}
+    .tabla-wrap table{min-width:520px}
+    th,td{padding:7px 9px}
+  }
+  @media print{
+    body{background:#fff}
+    .page{box-shadow:none;padding:0;max-width:none}
+    .marcador,.btnbar{display:none}
+    .item{break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+<div class="marcador">
+  <span>Clase 04 · práctica</span>
+  <span>Aciertos: <b id="score">0</b> / <b id="total">0</b></span>
+</div>
+
+<div class="page">
+
+<header class="top">
+  <p class="eyebrow">Clase 04 · Grammar</p>
+  <h1>The time, the present simple and frequency</h1>
+  <p class="sub">English for Entrepreneurs · A1 · Valle del Río Hurtado</p>
+</header>
+
+<p class="lead">El horario de un negocio se dice con la hora, una preposición y el presente simple. Esta
+página tiene esas tres piezas, más los adverbios de frecuencia, y veinticuatro ejercicios que se corrigen
+solos.</p>
+
+<h2><span class="num">Parte 1 · la explicación</span>La hora</h2>
+
+<p>La hora se dice con <i>at</i> delante, y no se usan los números de la hora digital. Con tres formas
+alcanza para casi todo el día.</p>
+
+<div class="tabla-wrap">
+<table>
+  <thead><tr><th>Hora</th><th>Cómo se dice</th><th>Ejemplo</th></tr></thead>
+  <tbody>
+    <tr><td>9:00</td><td class="en">at nine o'clock</td><td class="en">We open at nine.</td></tr>
+    <tr><td>9:30</td><td class="en">at half past nine</td><td class="en">We close at half past nine.</td></tr>
+    <tr><td>10:15</td><td class="en">at quarter past ten</td><td class="en">The tour starts at quarter past ten.</td></tr>
+    <tr><td>4:45</td><td class="en">at quarter to five</td><td class="en">We close at quarter to five.</td></tr>
+    <tr><td>12:00</td><td class="en">at twelve o'clock</td><td class="en">Lunch is at twelve.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="caja">
+  <b>At va siempre delante de la hora.</b> <span class="en">at nine</span>, <span class="en">at half past
+  nine</span>, <span class="en">at twelve</span>. Nunca «in nine» ni «on nine».
+</div>
+
+<h2><span class="num">Parte 2</span>at, from … to … y on</h2>
+
+<p>Tres preposiciones bastan para dar un horario completo: <b>at</b> para el momento, <b>from … to …</b>
+para el tramo y <b>on</b> para el día.</p>
+
+<div class="tabla-wrap">
+<table>
+  <thead><tr><th>Preposición</th><th>Para qué</th><th>Ejemplo</th></tr></thead>
+  <tbody>
+    <tr><td><b>at</b></td><td>la hora exacta</td><td class="en">We open at nine.</td></tr>
+    <tr><td><b>from … to …</b></td><td>el tramo de trabajo</td><td class="en">We work from nine to six.</td></tr>
+    <tr><td><b>on</b></td><td>el día de la semana o la fecha</td><td class="en">On Sunday we close at two.</td></tr>
+    <tr><td><b>every</b></td><td>la frecuencia con un sustantivo</td><td class="en">We open every day.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="caja">
+  <b>El horario completo, en una frase.</b> <span class="en">We open from nine to six, Monday to Friday,
+  and on Sunday we open at ten.</span>
+</div>
+
+<h2><span class="num">Parte 3</span>Presente simple afirmativo</h2>
+
+<p>Es el tiempo de la rutina: lo que el negocio hace todos los días. La única persona que cambia el verbo
+es <b>he / she / it</b>, que agrega <b>‑s</b>.</p>
+
+<div class="tabla-wrap">
+<table>
+  <thead><tr><th>Persona</th><th>Verbo</th><th>Ejemplo</th></tr></thead>
+  <tbody>
+    <tr><td>I / you / we / they</td><td>open, make, sell, work</td><td class="en">We open at nine.</td></tr>
+    <tr><td>he / she / it</td><td>open<b>s</b>, make<b>s</b>, sell<b>s</b>, work<b>s</b></td><td class="en">She opens at ten.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="tabla-wrap">
+<table>
+  <thead><tr><th>Ortografía</th><th>Regla</th><th>Ejemplos</th></tr></thead>
+  <tbody>
+    <tr><td>‑s</td><td>la mayoría</td><td class="en">open → opens · sell → sells</td></tr>
+    <tr><td>‑es</td><td>tras s, x, ch, sh, o</td><td class="en">watch → watches · close → closes · go → goes</td></tr>
+    <tr><td>‑ies</td><td>consonante + y</td><td class="en">study → studies</td></tr>
+    <tr><td>irregular</td><td>have</td><td class="en">have → has (She has a shop.)</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="caja">
+  <b>La ‑s es solo de he / she / it.</b> <span class="en">✗ We opens at nine.</span> ·
+  <span class="en">✓ We open at nine.</span> Y con un nombre de persona cuenta igual: <span class="en">María
+  opens</span>.
+</div>
+
+<h2><span class="num">Parte 4</span>Adverbios de frecuencia</h2>
+
+<p>Dicen cada cuánto pasa algo. En inglés van <b>antes del verbo</b>; en español van después, y ahí está el
+error más común.</p>
+
+<div class="tabla-wrap">
+<table>
+  <thead><tr><th>Adverbio</th><th>Frecuencia</th><th>Ejemplo</th></tr></thead>
+  <tbody>
+    <tr><td><b>always</b></td><td>100 %</td><td class="en">We always open at nine.</td></tr>
+    <tr><td><b>usually</b></td><td>casi siempre</td><td class="en">She usually works on Saturday.</td></tr>
+    <tr><td><b>often</b></td><td>a menudo</td><td class="en">Tourists often visit in summer.</td></tr>
+    <tr><td><b>sometimes</b></td><td>a veces</td><td class="en">We sometimes close at two.</td></tr>
+    <tr><td><b>never</b></td><td>0 %</td><td class="en">He never sells bread.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="dos">
+  <div class="tarjeta">
+    <h4>La posición</h4>
+    <p class="en">We <b>always</b> open at nine.</p>
+    <p class="en">She <b>usually</b> works on Saturday.</p>
+    <p class="en">He <b>never</b> sells bread.</p>
+  </div>
+  <div class="tarjeta">
+    <h4>La expresión de tiempo va al final</h4>
+    <p class="en">We open <b>every day</b>.</p>
+    <p class="en">Tourists come <b>in summer</b>.</p>
+    <p class="en">I work <b>in the afternoon</b>.</p>
+  </div>
+</div>
+
+<h2><span class="num">Parte 5 · práctica</span>Veinticuatro ejercicios</h2>
+<p>Elige o escribe tu respuesta y aprieta <b>Comprobar</b>. Si está mal, puedes intentarlo otra vez.</p>
+
+<h3>Ejercicio 1 · La hora en palabras</h3>
+<p class="sub">Escribe la hora como se dice en inglés (puedes empezar con <i>at</i>).</p>
+<div class="item" data-answer="at nine o'clock|at nine|nine o'clock|nine">
+  <p class="q"><span class="n">1</span>9:00 → ______</p>
+  <div class="fila"><input type="text" class="campo" placeholder="at…" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="at half past nine|half past nine">
+  <p class="q"><span class="n">2</span>9:30 → ______</p>
+  <div class="fila"><input type="text" class="campo" placeholder="at…" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="at quarter past ten|quarter past ten">
+  <p class="q"><span class="n">3</span>10:15 → ______</p>
+  <div class="fila"><input type="text" class="campo" placeholder="at…" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="at quarter to five|quarter to five">
+  <p class="q"><span class="n">4</span>4:45 → ______</p>
+  <div class="fila"><input type="text" class="campo" placeholder="at…" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="from nine to six">
+  <p class="q"><span class="n">5</span>9:00–18:00 → ______</p>
+  <div class="fila"><input type="text" class="campo" placeholder="from…" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+
+<h3>Ejercicio 2 · at, on, from, to</h3>
+<div class="item" data-answer="at">
+  <p class="q"><span class="n">6</span>We open ______ nine.</p>
+  <div class="fila"><select class="campo"><option value="">—</option><option>at</option><option>on</option><option>in</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="on">
+  <p class="q"><span class="n">7</span>______ Sunday we close at two.</p>
+  <div class="fila"><select class="campo"><option value="">—</option><option>At</option><option>On</option><option>In</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="from">
+  <p class="q"><span class="n">8</span>We work ______ nine ______ six.</p>
+  <div class="fila"><select class="campo"><option value="">—</option><option>from</option><option>at</option><option>on</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="to">
+  <p class="q"><span class="n">9</span>We work from nine ______ six.</p>
+  <div class="fila"><select class="campo"><option value="">—</option><option>to</option><option>at</option><option>in</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+
+<h3>Ejercicio 3 · El verbo en presente simple</h3>
+<p class="sub">Escribe la forma correcta del verbo entre paréntesis.</p>
+<div class="item" data-answer="open">
+  <p class="q"><span class="n">10</span>I ______ at eight. (open)</p>
+  <div class="fila"><input type="text" class="campo" placeholder="verbo" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="opens">
+  <p class="q"><span class="n">11</span>She ______ at ten. (open)</p>
+  <div class="fila"><input type="text" class="campo" placeholder="verbo" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="makes">
+  <p class="q"><span class="n">12</span>My husband ______ the bread. (make)</p>
+  <div class="fila"><input type="text" class="campo" placeholder="verbo" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="sell">
+  <p class="q"><span class="n">13</span>We ______ honey and cheese. (sell)</p>
+  <div class="fila"><input type="text" class="campo" placeholder="verbo" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="closes">
+  <p class="q"><span class="n">14</span>The shop ______ at nine. (close)</p>
+  <div class="fila"><input type="text" class="campo" placeholder="verbo" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="has">
+  <p class="q"><span class="n">15</span>Rosita ______ a shop in Huampulla. (have)</p>
+  <div class="fila"><input type="text" class="campo" placeholder="verbo" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+
+<h3>Ejercicio 4 · La posición del adverbio</h3>
+<p class="sub">Elige la oración correcta.</p>
+<div class="item" data-answer="we always open at nine">
+  <p class="q"><span class="n">16</span>¿Cuál está bien?</p>
+  <div class="fila"><select class="campo ancho"><option value="">—</option><option>We always open at nine.</option><option>We open always at nine.</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="she usually works on saturday">
+  <p class="q"><span class="n">17</span>¿Cuál está bien?</p>
+  <div class="fila"><select class="campo ancho"><option value="">—</option><option>She usually works on Saturday.</option><option>She works usually on Saturday.</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="he never sells bread">
+  <p class="q"><span class="n">18</span>¿Cuál está bien?</p>
+  <div class="fila"><select class="campo ancho"><option value="">—</option><option>He never sells bread.</option><option>He sells never bread.</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="we sometimes close at two">
+  <p class="q"><span class="n">19</span>¿Cuál está bien?</p>
+  <div class="fila"><select class="campo ancho"><option value="">—</option><option>We sometimes close at two.</option><option>We close sometimes at two.</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="i always make bread in the morning">
+  <p class="q"><span class="n">20</span>¿Cuál está bien?</p>
+  <div class="fila"><select class="campo ancho"><option value="">—</option><option>I always make bread in the morning.</option><option>I make always bread in the morning.</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+
+<h3>Ejercicio 5 · Ordena la oración</h3>
+<div class="item" data-answer="we always open at nine">
+  <p class="q"><span class="n">21</span>always / we / at nine / open</p>
+  <div class="fila"><input type="text" class="campo" placeholder="Escribe la oración" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="she usually works on saturday">
+  <p class="q"><span class="n">22</span>she / usually / on Saturday / works</p>
+  <div class="fila"><input type="text" class="campo" placeholder="Escribe la oración" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="he never sells bread">
+  <p class="q"><span class="n">23</span>never / he / bread / sells</p>
+  <div class="fila"><input type="text" class="campo" placeholder="Escribe la oración" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="we open every day">
+  <p class="q"><span class="n">24</span>every day / we / open</p>
+  <div class="fila"><input type="text" class="campo" placeholder="Escribe la oración" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+
+<div class="btnbar" style="margin:26px 0 0">
+  <button class="sec" id="reiniciar">Reiniciar la práctica</button>
+</div>
+
+<h2><span class="num">Para seguir practicando</span>El diálogo de la clase</h2>
+<p>En la página del diálogo están Rosita, Helen y Robert comprando en El Quiscal, con el audio y el video
+para escucharlo otra vez.</p>
+
+<footer>
+  <p>Clase 04 · What Time Do You Open? · English for Entrepreneurs, Valle del Río Hurtado.<br>
+  Este material es del alumno: no incluye las claves. Si una respuesta no te cuadra, vuelve a la tabla de
+  la parte 1 y compárala con tu oración.</p>
+</footer>
+
+</div>
+
+<script>
+(function(){
+  var items = Array.prototype.slice.call(document.querySelectorAll('.item'));
+  var scoreEl = document.getElementById('score');
+  var totalEl = document.getElementById('total');
+  totalEl.textContent = items.length;
+
+  function norm(s){
+    return (s || '').toLowerCase().replace(/[’‘`]/g, "'").replace(/[.,!?¿¡]/g, '').replace(/\s+/g, ' ').trim();
+  }
+
+  function actualizar(){
+    var ok = items.filter(function(i){ return i.classList.contains('is-ok'); }).length;
+    scoreEl.textContent = ok;
+  }
+
+  items.forEach(function(item){
+    var campo = item.querySelector('.campo');
+    var boton = item.querySelector('.check');
+    var fb = item.querySelector('.fb');
+    boton.addEventListener('click', function(){
+      var respuestas = item.getAttribute('data-answer').split('|').map(norm);
+      var valor = norm(campo.value);
+      item.classList.remove('is-ok','is-mal');
+      if (!valor){
+        fb.className = 'fb mal'; fb.textContent = 'Escribe o elige una respuesta.'; return;
+      }
+      if (respuestas.indexOf(valor) !== -1){
+        item.classList.add('is-ok');
+        fb.className = 'fb ok'; fb.textContent = '✓ Correcto';
+        campo.disabled = true; boton.disabled = true;
+      } else {
+        item.classList.add('is-mal');
+        fb.className = 'fb mal'; fb.textContent = '✗ Todavía no. Revisa la tabla y prueba otra vez.';
+      }
+      actualizar();
+    });
+    campo.addEventListener('keydown', function(e){
+      if (e.key === 'Enter'){ e.preventDefault(); boton.click(); }
+    });
+  });
+
+  document.getElementById('reiniciar').addEventListener('click', function(){
+    items.forEach(function(item){
+      item.classList.remove('is-ok','is-mal');
+      var campo = item.querySelector('.campo');
+      var boton = item.querySelector('.check');
+      campo.disabled = false; boton.disabled = false; campo.value = '';
+      var fb = item.querySelector('.fb'); fb.textContent = ''; fb.className = 'fb';
+    });
+    actualizar();
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clase 04 · At El Quiscal</title>
+<style>
+  :root{
+    --verde:#1E4D33; --verde-caja:#245239; --terracota:#B04A28; --dorado:#C5A15A;
+    --papel:#FBF7EF; --papel2:#F3ECDD; --tinta:#1B2A22; --linea:#D9CFBC;
+    --azul:#2C4A6B;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--papel2);color:var(--tinta);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-size:16px;line-height:1.55}
+  .page{max-width:1040px;margin:0 auto;background:var(--papel);padding:44px 56px 64px;box-shadow:0 2px 24px rgba(27,42,34,.12)}
+  header.top{border-bottom:3px double var(--dorado);padding-bottom:18px;margin-bottom:26px}
+  .eyebrow{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--terracota);font-weight:700}
+  h1{font-family:Georgia,"Times New Roman",serif;font-size:36px;line-height:1.1;margin:8px 0 6px;color:var(--verde);font-weight:400}
+  .sub{margin:0;color:#5A6B60;font-size:15px}
+  .setup{background:#fff;border:1px solid var(--linea);padding:14px 18px;margin:18px 0 22px;font-size:15px}
+  .setup b{color:var(--verde-caja)}
+  .dialogo-grid{display:grid;grid-template-columns:370px minmax(0,1fr);gap:26px;align-items:start}
+  .video-lado{position:sticky;top:14px}
+  .video-dialogo{width:100%;aspect-ratio:1/1;background:#000;display:block}
+  .video-pie{font-size:12.5px;color:#6B7A70;margin:8px 0 0}
+  .video-pie a{color:var(--verde)}
+  .audio{margin:14px 0 0;background:#fff;border:1px solid var(--linea);padding:12px 14px}
+  .audio p{margin:0 0 8px;font-size:13px;color:#6B7A70}
+  audio{width:100%}
+  .dialogo{background:#fff;border:1px solid var(--linea);padding:8px 22px 18px}
+  .turno{display:grid;grid-template-columns:92px 1fr;gap:14px;padding:9px 0;border-bottom:1px dotted #E4DBC9}
+  .turno:last-child{border-bottom:none}
+  .quien{font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:800;padding-top:3px}
+  .r .quien{color:var(--verde)}
+  .h .quien{color:var(--terracota)}
+  .b .quien{color:var(--azul)}
+  .dice{font-size:16.5px;line-height:1.5}
+  h2{font-family:Georgia,"Times New Roman",serif;font-size:23px;color:var(--verde);font-weight:400;
+     margin:36px 0 6px;padding-bottom:6px;border-bottom:1px solid var(--linea)}
+  ol.preguntas{margin:12px 0 0;padding-left:22px}
+  ol.preguntas li{margin:7px 0}
+  .nota{background:var(--papel2);border-left:4px solid var(--dorado);padding:14px 18px;margin:18px 0;font-size:15px}
+  footer{border-top:1px solid var(--linea);margin-top:40px;padding-top:16px;font-size:13px;color:#6B7A70}
+  @media (max-width:900px){
+    .page{padding:26px 18px 44px}
+    h1{font-size:28px}
+    .dialogo-grid{grid-template-columns:1fr;gap:16px}
+    .video-lado{position:static}
+    .turno{grid-template-columns:74px 1fr;gap:10px}
+  }
+  @media print{
+    body{background:#fff}
+    .page{box-shadow:none;padding:0;max-width:none}
+    .video-lado{display:none !important}
+    .dialogo-grid{display:block !important}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+<header class="top">
+  <p class="eyebrow">Clase 04 · Dialogue</p>
+  <h1>At El Quiscal</h1>
+  <p class="sub">Rosita, Helen y Robert en un almacén de Huampulla · English for Entrepreneurs · A1</p>
+</header>
+
+<div class="setup">
+  <b>La escena.</b> Rosita tiene un almacén en Huampulla: <b>El Quiscal</b>. Es martes, a las nueve de la
+  mañana, y Helen y Robert —que vienen de Estados Unidos— entran a comprar pan, fruta y algo para tomar.
+  Escucha el audio completo una vez, sin leer. Después sigue el diálogo con el texto y escúchalo otra vez.
+</div>
+
+<div class="dialogo-grid">
+  <aside class="video-lado">
+    <video class="video-dialogo" controls preload="metadata" playsinline poster="poster_video_quiscal.jpg">
+      <source src="video_dialogo_quiscal_cuadrado.mp4" type="video/mp4">
+      Tu navegador no reproduce el video. <a href="video_dialogo_quiscal_cuadrado.mp4">Descárgalo aquí</a>.
+    </video>
+    <p class="video-pie">Para proyectar, <a href="video_dialogo_quiscal_16x9.mp4">versión 16:9</a>.</p>
+    <div class="audio">
+      <p>Solo el audio (MP3, 1,5 minutos)</p>
+      <audio controls preload="none" src="clase_04_dialogo_quiscal.mp3"></audio>
+    </div>
+  </aside>
+
+  <div class="dialogo">
+    <div class="turno r"><div class="quien">Rosita</div><div class="dice">Good morning! Welcome to El Quiscal.</div></div>
+    <div class="turno h"><div class="quien">Helen</div><div class="dice">Good morning! What a lovely shop.</div></div>
+    <div class="turno b"><div class="quien">Robert</div><div class="dice">Good morning! We're Helen and Robert, from the United States.</div></div>
+    <div class="turno r"><div class="quien">Rosita</div><div class="dice">Nice to meet you! I'm Rosita. Where are you staying?</div></div>
+    <div class="turno h"><div class="quien">Helen</div><div class="dice">In Huampulla, near the river.</div></div>
+    <div class="turno r"><div class="quien">Rosita</div><div class="dice">Wonderful. What do you need today?</div></div>
+    <div class="turno h"><div class="quien">Helen</div><div class="dice">We need bread, please. Do you have fresh bread?</div></div>
+    <div class="turno r"><div class="quien">Rosita</div><div class="dice">Yes, of course. I make it every morning. It's still warm.</div></div>
+    <div class="turno h"><div class="quien">Helen</div><div class="dice">Perfect. How much is it?</div></div>
+    <div class="turno r"><div class="quien">Rosita</div><div class="dice">Two thousand pesos a loaf.</div></div>
+    <div class="turno b"><div class="quien">Robert</div><div class="dice">We take two loaves, please. And fruit?</div></div>
+    <div class="turno r"><div class="quien">Rosita</div><div class="dice">I have apples, pears and grapes from the valley.</div></div>
+    <div class="turno h"><div class="quien">Helen</div><div class="dice">The apples look delicious. A kilo, please.</div></div>
+    <div class="turno r"><div class="quien">Rosita</div><div class="dice">Three thousand five hundred a kilo. Anything to drink?</div></div>
+    <div class="turno b"><div class="quien">Robert</div><div class="dice">Yes, please. Do you have cold water?</div></div>
+    <div class="turno r"><div class="quien">Rosita</div><div class="dice">I have water, orange juice and chicha.</div></div>
+    <div class="turno h"><div class="quien">Helen</div><div class="dice">Two bottles of water, please.</div></div>
+    <div class="turno r"><div class="quien">Rosita</div><div class="dice">Here you are. Anything else?</div></div>
+    <div class="turno b"><div class="quien">Robert</div><div class="dice">That's all, thank you.</div></div>
+    <div class="turno r"><div class="quien">Rosita</div><div class="dice">So: two loaves, a kilo of apples and two bottles of water. Eleven thousand five hundred pesos.</div></div>
+    <div class="turno b"><div class="quien">Robert</div><div class="dice">Here you are.</div></div>
+    <div class="turno h"><div class="quien">Helen</div><div class="dice">Thank you. What time do you open tomorrow?</div></div>
+    <div class="turno r"><div class="quien">Rosita</div><div class="dice">I open at eight and I close at nine. I'm open every day except Monday.</div></div>
+    <div class="turno b"><div class="quien">Robert</div><div class="dice">Great. We usually come back in the afternoon.</div></div>
+    <div class="turno r"><div class="quien">Rosita</div><div class="dice">You're welcome any time. Have a lovely day!</div></div>
+    <div class="turno h"><div class="quien">Helen</div><div class="dice">See you tomorrow, Rosita!</div></div>
+    <div class="turno b"><div class="quien">Robert</div><div class="dice">Goodbye!</div></div>
+    <div class="turno r"><div class="quien">Rosita</div><div class="dice">Goodbye! Take care!</div></div>
+  </div>
+</div>
+
+<h2>Después de escuchar</h2>
+<ol class="preguntas">
+  <li>Where are Helen and Robert staying?</li>
+  <li>What time does Rosita open?</li>
+  <li>Does she work on Monday?</li>
+  <li>How much is a kilo of apples?</li>
+  <li>What do Helen and Robert buy?</li>
+</ol>
+
+<div class="nota">
+  <b>Fíjate en tres cosas mientras escuchas.</b> Primero, cómo dice Rosita su rutina: <i>I make it every
+  morning</i>, <i>I open at eight and I close at nine</i>. Segundo, cómo dice el precio: <i>two thousand
+  pesos a loaf</i>. Tercero, dónde pone <i>usually</i>: <i>We usually come back in the afternoon</i>, antes
+  del verbo y no después.
+</div>
+
+<footer>
+  <p>Clase 04 · What Time Do You Open? · English for Entrepreneurs, Valle del Río Hurtado.<br>
+  Material del alumno: sin claves ni traducción. La gramática de la clase está en
+  «The time, the present simple and frequency», con 24 ejercicios.</p>
+</footer>
+
+</div>
+</body>
+</html>
