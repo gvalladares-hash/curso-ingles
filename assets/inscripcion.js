@@ -165,12 +165,12 @@ function pintarPanel() {
   if (!panel) return;
   const lista = datos();
   const total = lista.length;
-  const municipales = lista.filter((r) => /municip/i.test(r.grupo)).length;
-  const emprendedores = total - municipales;
+  const otros = lista.filter((r) => /otros/i.test(r.grupo)).length;
+  const emprendedores = total - otros;
   const localidades = new Set(lista.map((r) => r.localidad)).size;
 
   $("#kpi-total").textContent = total;
-  $("#kpi-municipales").textContent = municipales;
+  $("#kpi-otros").textContent = otros;
   $("#kpi-emprendedores").textContent = emprendedores;
   $("#kpi-localidades").textContent = localidades;
 
