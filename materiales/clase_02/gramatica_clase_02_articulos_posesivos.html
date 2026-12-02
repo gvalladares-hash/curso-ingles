@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clase 02 · Articles, plurals and possessives</title>
+<style>
+  :root{
+    --verde:#1E4D33; --verde-caja:#245239; --terracota:#B04A28; --dorado:#C5A15A;
+    --papel:#FBF7EF; --papel2:#F3ECDD; --tinta:#1B2A22; --linea:#D9CFBC;
+    --ok:#2E7D4F; --mal:#B03A2E;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--papel2);color:var(--tinta);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-size:16px;line-height:1.55}
+  .page{max-width:1000px;margin:0 auto;background:var(--papel);padding:44px 56px 64px;box-shadow:0 2px 24px rgba(27,42,34,.12)}
+  header.top{border-bottom:3px double var(--dorado);padding-bottom:18px;margin-bottom:30px}
+  .eyebrow{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--terracota);font-weight:700}
+  h1{font-family:Georgia,"Times New Roman",serif;font-size:35px;line-height:1.12;margin:8px 0 6px;color:var(--verde);font-weight:400}
+  .sub{margin:0;color:#5A6B60;font-size:15px}
+  h2{font-family:Georgia,"Times New Roman",serif;font-size:24px;color:var(--verde);font-weight:400;
+     margin:38px 0 4px;padding-bottom:6px;border-bottom:1px solid var(--linea)}
+  h2 .num{color:var(--dorado);font-size:15px;letter-spacing:.1em;display:block;text-transform:uppercase;
+     font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-weight:700;margin-bottom:4px}
+  h3{font-size:16px;margin:22px 0 8px;color:var(--verde-caja)}
+  p{margin:10px 0}
+  .lead{font-size:17px;color:#3C4C42}
+  .tabla-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:14px 0}
+  table{border-collapse:collapse;width:100%;font-size:15px;background:#fff}
+  th,td{border:1px solid var(--linea);padding:9px 11px;text-align:left;vertical-align:top}
+  th{background:var(--verde-caja);color:#fff;font-weight:600;font-size:13px;letter-spacing:.04em;text-transform:uppercase}
+  tbody tr:nth-child(even){background:#FAF6ED}
+  .en{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;background:#F0E9D8;padding:1px 5px;border-radius:4px}
+  .caja{background:var(--papel2);border-left:4px solid var(--dorado);padding:14px 18px;margin:16px 0;font-size:15px}
+  .caja b{color:var(--verde-caja)}
+  .dos{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}
+  .tarjeta{background:#fff;border:1px solid var(--linea);padding:16px 18px}
+  .tarjeta h4{margin:0 0 6px;font-size:15px;color:var(--terracota);text-transform:uppercase;letter-spacing:.08em}
+  .item{background:#fff;border:1px solid var(--linea);padding:12px 14px;margin:10px 0}
+  .item.is-ok{border-color:var(--ok);background:#F2F8F4}
+  .item.is-mal{border-color:var(--mal);background:#FBF1F0}
+  .q{margin:0 0 8px;font-size:15.5px}
+  .q .n{color:var(--terracota);font-weight:700;margin-right:6px}
+  .fila{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  input[type=text],select{font-size:16px;padding:8px 10px;border:1px solid var(--linea);background:#fff;color:var(--tinta);border-radius:2px;min-width:150px}
+  input[type=text]{flex:1 1 200px}
+  button{font-family:inherit;font-size:15px;padding:8px 16px;border:1px solid var(--verde);background:var(--verde);color:#fff;cursor:pointer;border-radius:2px}
+  button:hover{background:var(--verde-caja)}
+  button.sec{background:transparent;color:var(--verde)}
+  button.sec:hover{background:var(--papel2)}
+  .fb{font-size:14px;font-weight:600;min-height:20px}
+  .fb.ok{color:var(--ok)} .fb.mal{color:var(--mal)}
+  .marcador{position:sticky;top:0;background:var(--verde-caja);color:#fff;padding:10px 14px;font-size:14px;
+    display:flex;justify-content:space-between;align-items:center;z-index:5}
+  .marcador b{font-size:16px}
+  footer{border-top:1px solid var(--linea);margin-top:46px;padding-top:16px;font-size:13px;color:#6B7A70}
+  footer a{color:var(--verde)}
+  @media (max-width:760px){
+    .page{padding:26px 18px 44px}
+    h1{font-size:28px} h2{font-size:21px}
+    .dos{grid-template-columns:1fr}
+    body{font-size:15.5px}
+    .tabla-wrap table{min-width:520px}
+    th,td{padding:7px 9px}
+  }
+  @media print{
+    body{background:#fff}
+    .page{box-shadow:none;padding:0;max-width:none}
+    .marcador,.btnbar{display:none}
+    .item{break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+<div class="marcador">
+  <span>Clase 02 · práctica</span>
+  <span>Aciertos: <b id="score">0</b> / <b id="total">0</b></span>
+</div>
+
+<div class="page">
+
+<header class="top">
+  <p class="eyebrow">Clase 02 · Grammar</p>
+  <h1>Articles, plurals and possessives</h1>
+  <p class="sub">English for Entrepreneurs · A1 · Valle del Río Hurtado</p>
+</header>
+
+<p class="lead">Esta página tiene dos partes: primero la explicación de la clase —artículos, plurales,
+demostrativos y adjetivos posesivos— con las tablas completas para consultar cuando quieras; después,
+veintisiete ejercicios que se corrigen solos. Puedes repetirlos todas las veces que necesites.</p>
+
+<h2><span class="num">Parte 1 · la explicación</span>Los artículos: a, an, the</h2>
+
+<p>El artículo va delante del sustantivo. En inglés se elige por el <b>sonido</b> con que empieza la
+palabra, no por la letra, y por si hablamos de algo conocido o de algo nuevo.</p>
+
+<div class="tabla-wrap">
+<table>
+  <thead><tr><th>Artículo</th><th>Cuándo se usa</th><th>Ejemplos</th></tr></thead>
+  <tbody>
+    <tr><td><b>a</b></td><td>Delante de un sonido de consonante, en singular, algo que no es conocido todavía.</td>
+        <td class="en">a product · a jar · a business · a family</td></tr>
+    <tr><td><b>an</b></td><td>Delante de un sonido de vocal, en singular.</td>
+        <td class="en">an apple · an office · an hour · an order</td></tr>
+    <tr><td><b>the</b></td><td>Algo conocido por los dos, o único en la situación.</td>
+        <td class="en">the fair · the valley · the menu · the office</td></tr>
+    <tr><td><b>— (nada)</b></td><td>Plural general, nombres propios de lugar y personas, y lo que no se cuenta.</td>
+        <td class="en">I sell churrascas. · Kate is from Australia.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="caja">
+  <b>Manda el sonido, no la letra.</b> <span class="en">an hour</span> (la <i>h</i> no suena) y
+  <span class="en">a university</span> (empieza con el sonido /juː/) demuestran la regla: se escucha la
+  primera sílaba y después se elige.
+</div>
+
+<div class="caja">
+  <b>El posesivo y el artículo no van juntos.</b> Se dice <span class="en">my business</span>, nunca
+  «the my business». Tampoco se usa <i>a</i> con un posesivo: <span class="en">my jar</span>, no
+  «a my jar».
+</div>
+
+<h2><span class="num">Parte 2</span>El plural de los sustantivos</h2>
+
+<div class="tabla-wrap">
+<table>
+  <thead><tr><th>Terminación</th><th>Regla</th><th>Ejemplos</th></tr></thead>
+  <tbody>
+    <tr><td>-s</td><td>La mayoría de los sustantivos.</td><td class="en">jar → jars · product → products · bottle → bottles</td></tr>
+    <tr><td>-es</td><td>Después de <i>s, x, ch, sh, o</i>.</td><td class="en">box → boxes · watch → watches · tomato → tomatoes</td></tr>
+    <tr><td>-ies</td><td>Consonante + <i>y</i>: la <i>y</i> se convierte en <i>ies</i>.</td><td class="en">family → families · city → cities</td></tr>
+    <tr><td>irregulares</td><td>Hay que aprenderlos de memoria.</td><td class="en">person → people · man → men · woman → women · child → children</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="caja">
+  <b>Tres sonidos para la -s.</b> Suena /s/ tras consonante sorda (<span class="en">products</span>),
+  /z/ tras sonido sonoro (<span class="en">jars</span>) y /ɪz/ tras sibilante (<span class="en">boxes</span>).
+  No hace falta dominarlo hoy: basta con no decir «product-s» con la boca apretada.
+</div>
+
+<h2><span class="num">Parte 3</span>Demostrativos: this, that, these, those</h2>
+
+<p>Señalan si la cosa está cerca o lejos, y si es una o varias. En español serían «este, ese, estos, esos»,
+pero en inglés solo hay dos distancias y no hay género.</p>
+
+<div class="tabla-wrap">
+<table>
+  <thead><tr><th></th><th>Singular</th><th>Plural</th></tr></thead>
+  <tbody>
+    <tr><td><b>Cerca</b> (aquí)</td><td class="en">this — this jar</td><td class="en">these — these jars</td></tr>
+    <tr><td><b>Lejos</b> (allá)</td><td class="en">that — that jar</td><td class="en">those — those jars</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="dos">
+  <div class="tarjeta">
+    <h4>Preguntar y responder</h4>
+    <p class="en">Is this your farm? — Yes, it is.</p>
+    <p class="en">Are these your jams? — Yes, they are.</p>
+    <p class="en">What's that? — That's the church.</p>
+  </div>
+  <div class="tarjeta">
+    <h4>La trampa</h4>
+    <p>No se dice «this are» ni «these is»: <b>this / that</b> van con <i>is</i>, y <b>these / those</b> con <i>are</i>.</p>
+    <p class="en">These are my products. · This is my business.</p>
+  </div>
+</div>
+
+<h2><span class="num">Parte 4</span>Adjetivos posesivos</h2>
+
+<p>Dicen de quién es algo. En inglés no cambian con el plural del sustantivo ni llevan artículo delante:
+<span class="en">my jars</span> es «mis frascos» y también «mi frasco» según el contexto del sustantivo.</p>
+
+<div class="tabla-wrap">
+<table>
+  <thead><tr><th>Persona</th><th>Posesivo</th><th>Ejemplo</th></tr></thead>
+  <tbody>
+    <tr><td>I</td><td><b>my</b></td><td class="en">This is my business.</td></tr>
+    <tr><td>you</td><td><b>your</b></td><td class="en">Are these your products?</td></tr>
+    <tr><td>he</td><td><b>his</b></td><td class="en">His farm is in Samo Alto.</td></tr>
+    <tr><td>she</td><td><b>her</b></td><td class="en">Her jams are famous.</td></tr>
+    <tr><td>it</td><td><b>its</b></td><td class="en">The valley and its people.</td></tr>
+    <tr><td>we</td><td><b>our</b></td><td class="en">Our fruit is from the valley.</td></tr>
+    <tr><td>they</td><td><b>their</b></td><td class="en">Their bags are beautiful.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="caja">
+  <b>El posesivo con apóstrofo ('s)</b> se usa con personas y animales: <span class="en">Rosa's
+  business</span> (el negocio de Rosa), <span class="en">my family's farm</span> (el campo de mi familia).
+  Se aprende como bloque; la diferencia con <i>its / his / her</i> se ve más adelante.
+</div>
+
+<h2><span class="num">Parte 5 · práctica</span>Veintisiete ejercicios</h2>
+<p>Elige o escribe tu respuesta y aprieta <b>Comprobar</b>. Si está mal, puedes intentarlo otra vez: no se
+descuenta nada. El marcador de arriba cuenta tus aciertos.</p>
+
+<h3>Ejercicio 1 · a o an</h3>
+<div class="item" data-answer="a">
+  <p class="q"><span class="n">1</span>This is ______ product.</p>
+  <div class="fila"><select class="campo"><option value="">—</option><option>a</option><option>an</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="an">
+  <p class="q"><span class="n">2</span>She has ______ office in Samo Alto.</p>
+  <div class="fila"><select class="campo"><option value="">—</option><option>a</option><option>an</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="an">
+  <p class="q"><span class="n">3</span>I need ______ hour.</p>
+  <div class="fila"><select class="campo"><option value="">—</option><option>a</option><option>an</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="a">
+  <p class="q"><span class="n">4</span>It's ______ family business.</p>
+  <div class="fila"><select class="campo"><option value="">—</option><option>a</option><option>an</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="an">
+  <p class="q"><span class="n">5</span>We sell ______ apple jam.</p>
+  <div class="fila"><select class="campo"><option value="">—</option><option>a</option><option>an</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="a">
+  <p class="q"><span class="n">6</span>He is ______ guide.</p>
+  <div class="fila"><select class="campo"><option value="">—</option><option>a</option><option>an</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+
+<h3>Ejercicio 2 · the o nada</h3>
+<div class="item" data-answer="—">
+  <p class="q"><span class="n">7</span>I sell ______ churrascas.</p>
+  <div class="fila"><select class="campo"><option value="">—</option><option>the</option><option>—</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="the">
+  <p class="q"><span class="n">8</span>Welcome to ______ valley.</p>
+  <div class="fila"><select class="campo"><option value="">—</option><option>the</option><option>—</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="—">
+  <p class="q"><span class="n">9</span>Kate is from ______ Australia.</p>
+  <div class="fila"><select class="campo"><option value="">—</option><option>the</option><option>—</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="the">
+  <p class="q"><span class="n">10</span>______ Feria Costumbrista is in Samo Alto.</p>
+  <div class="fila"><select class="campo"><option value="">—</option><option>The</option><option>—</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+
+<h3>Ejercicio 3 · El plural</h3>
+<p class="sub">Escribe la palabra completa en plural.</p>
+<div class="item" data-answer="boxes">
+  <p class="q"><span class="n">11</span>one box → two ______</p>
+  <div class="fila"><input type="text" class="campo" placeholder="plural" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="families">
+  <p class="q"><span class="n">12</span>one family → two ______</p>
+  <div class="fila"><input type="text" class="campo" placeholder="plural" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="jars">
+  <p class="q"><span class="n">13</span>one jar → three ______</p>
+  <div class="fila"><input type="text" class="campo" placeholder="plural" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="people">
+  <p class="q"><span class="n">14</span>one person → two ______</p>
+  <div class="fila"><input type="text" class="campo" placeholder="plural" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="watches">
+  <p class="q"><span class="n">15</span>one watch → two ______</p>
+  <div class="fila"><input type="text" class="campo" placeholder="plural" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="children">
+  <p class="q"><span class="n">16</span>one child → two ______</p>
+  <div class="fila"><input type="text" class="campo" placeholder="plural" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+
+<h3>Ejercicio 4 · this, these, that o those</h3>
+<div class="item" data-answer="this">
+  <p class="q"><span class="n">17</span>______ is my business. <i>(aquí, una cosa)</i></p>
+  <div class="fila"><select class="campo"><option value="">—</option><option>This</option><option>These</option><option>That</option><option>Those</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="these">
+  <p class="q"><span class="n">18</span>______ are my products. <i>(aquí, varias cosas)</i></p>
+  <div class="fila"><select class="campo"><option value="">—</option><option>This</option><option>These</option><option>That</option><option>Those</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="this">
+  <p class="q"><span class="n">19</span>Is ______ your farm?</p>
+  <div class="fila"><select class="campo"><option value="">—</option><option>this</option><option>these</option><option>those</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="those">
+  <p class="q"><span class="n">20</span>Look at ______ hills. <i>(allá, varias)</i></p>
+  <div class="fila"><select class="campo"><option value="">—</option><option>this</option><option>these</option><option>that</option><option>those</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="that">
+  <p class="q"><span class="n">21</span>______ is the church, over there. <i>(allá, una cosa)</i></p>
+  <div class="fila"><select class="campo"><option value="">—</option><option>This</option><option>These</option><option>That</option><option>Those</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+
+<h3>Ejercicio 5 · Adjetivos posesivos</h3>
+<div class="item" data-answer="my">
+  <p class="q"><span class="n">22</span>I'm Rosa. ______ business is in Samo Alto.</p>
+  <div class="fila"><select class="campo"><option value="">—</option><option>My</option><option>Your</option><option>His</option><option>Her</option><option>Our</option><option>Their</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="your">
+  <p class="q"><span class="n">23</span>You're Kate. Are these ______ photos?</p>
+  <div class="fila"><select class="campo"><option value="">—</option><option>My</option><option>Your</option><option>His</option><option>Her</option><option>Our</option><option>Their</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="her">
+  <p class="q"><span class="n">24</span>She's Anna. ______ friend is Rosa.</p>
+  <div class="fila"><select class="campo"><option value="">—</option><option>My</option><option>Your</option><option>His</option><option>Her</option><option>Our</option><option>Their</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="our">
+  <p class="q"><span class="n">25</span>We're from the valley. ______ fruit is fresh.</p>
+  <div class="fila"><select class="campo"><option value="">—</option><option>My</option><option>Your</option><option>His</option><option>Her</option><option>Our</option><option>Their</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="their">
+  <p class="q"><span class="n">26</span>They're tourists. ______ bags are big.</p>
+  <div class="fila"><select class="campo"><option value="">—</option><option>My</option><option>Your</option><option>His</option><option>Her</option><option>Our</option><option>Their</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="his">
+  <p class="q"><span class="n">27</span>He's Pedro. ______ churrascas are famous.</p>
+  <div class="fila"><select class="campo"><option value="">—</option><option>My</option><option>Your</option><option>His</option><option>Her</option><option>Our</option><option>Their</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+
+<div class="btnbar" style="margin:26px 0 0">
+  <button class="sec" id="reiniciar">Reiniciar la práctica</button>
+</div>
+
+<h2><span class="num">Para seguir practicando</span>Los videos de la clase</h2>
+<p>Los dos videos que vimos en clase quedan aquí para verlos de nuevo.</p>
+<ul>
+  <li><a href="https://www.youtube.com/watch?v=2TxVyxrOp0s" target="_blank" rel="noopener">Saludos e introducciones</a> — Ingles en tu Idioma, A1.</li>
+  <li><a href="https://www.youtube.com/watch?v=vp3CPDsbDz8" target="_blank" rel="noopener">Adjetivos posesivos</a> — Ingles en tu Idioma, A1.</li>
+</ul>
+
+<footer>
+  <p>Clase 02 · This Is My Business · English for Entrepreneurs, Valle del Río Hurtado.<br>
+  Este material es del alumno: no incluye las claves. Si una respuesta no te cuadra, vuelve a la tabla
+  de la parte 1 y compárala con tu oración.</p>
+</footer>
+
+</div>
+
+<script>
+(function(){
+  var items = Array.prototype.slice.call(document.querySelectorAll('.item'));
+  var scoreEl = document.getElementById('score');
+  var totalEl = document.getElementById('total');
+  totalEl.textContent = items.length;
+
+  function norm(s){
+    return (s || '').toLowerCase().replace(/[’‘`]/g, "'").replace(/[.,!?¿¡]/g, '').replace(/\s+/g, ' ').trim();
+  }
+
+  function actualizar(){
+    var ok = items.filter(function(i){ return i.classList.contains('is-ok'); }).length;
+    scoreEl.textContent = ok;
+  }
+
+  items.forEach(function(item){
+    var campo = item.querySelector('.campo');
+    var boton = item.querySelector('.check');
+    var fb = item.querySelector('.fb');
+    boton.addEventListener('click', function(){
+      var respuestas = item.getAttribute('data-answer').split('|').map(norm);
+      var valor = norm(campo.value);
+      item.classList.remove('is-ok','is-mal');
+      if (!valor){
+        fb.className = 'fb mal'; fb.textContent = 'Escribe o elige una respuesta.'; return;
+      }
+      if (respuestas.indexOf(valor) !== -1){
+        item.classList.add('is-ok');
+        fb.className = 'fb ok'; fb.textContent = '✓ Correcto';
+        campo.disabled = true; boton.disabled = true;
+      } else {
+        item.classList.add('is-mal');
+        fb.className = 'fb mal'; fb.textContent = '✗ Todavía no. Revisa la tabla y prueba otra vez.';
+      }
+      actualizar();
+    });
+    campo.addEventListener('keydown', function(e){
+      if (e.key === 'Enter'){ e.preventDefault(); boton.click(); }
+    });
+  });
+
+  document.getElementById('reiniciar').addEventListener('click', function(){
+    items.forEach(function(item){
+      item.classList.remove('is-ok','is-mal');
+      var campo = item.querySelector('.campo');
+      var boton = item.querySelector('.check');
+      campo.disabled = false; boton.disabled = false; campo.value = '';
+      var fb = item.querySelector('.fb'); fb.textContent = ''; fb.className = 'fb';
+    });
+    actualizar();
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
