@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clase 03 · Wh- questions</title>
+<style>
+  :root{
+    --verde:#1E4D33; --verde-caja:#245239; --terracota:#B04A28; --dorado:#C5A15A;
+    --papel:#FBF7EF; --papel2:#F3ECDD; --tinta:#1B2A22; --linea:#D9CFBC;
+    --ok:#2E7D4F; --mal:#B03A2E;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--papel2);color:var(--tinta);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-size:16px;line-height:1.55}
+  .page{max-width:1000px;margin:0 auto;background:var(--papel);padding:44px 56px 64px;box-shadow:0 2px 24px rgba(27,42,34,.12)}
+  header.top{border-bottom:3px double var(--dorado);padding-bottom:18px;margin-bottom:30px}
+  .eyebrow{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--terracota);font-weight:700}
+  h1{font-family:Georgia,"Times New Roman",serif;font-size:35px;line-height:1.12;margin:8px 0 6px;color:var(--verde);font-weight:400}
+  .sub{margin:0;color:#5A6B60;font-size:15px}
+  h2{font-family:Georgia,"Times New Roman",serif;font-size:24px;color:var(--verde);font-weight:400;
+     margin:38px 0 4px;padding-bottom:6px;border-bottom:1px solid var(--linea)}
+  h2 .num{color:var(--dorado);font-size:15px;letter-spacing:.1em;display:block;text-transform:uppercase;
+     font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-weight:700;margin-bottom:4px}
+  h3{font-size:16px;margin:22px 0 8px;color:var(--verde-caja)}
+  p{margin:10px 0}
+  .lead{font-size:17px;color:#3C4C42}
+  .tabla-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:14px 0}
+  table{border-collapse:collapse;width:100%;font-size:15px;background:#fff}
+  th,td{border:1px solid var(--linea);padding:9px 11px;text-align:left;vertical-align:top}
+  th{background:var(--verde-caja);color:#fff;font-weight:600;font-size:13px;letter-spacing:.04em;text-transform:uppercase}
+  tbody tr:nth-child(even){background:#FAF6ED}
+  .en{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;background:#F0E9D8;padding:1px 5px;border-radius:4px}
+  .caja{background:var(--papel2);border-left:4px solid var(--dorado);padding:14px 18px;margin:16px 0;font-size:15px}
+  .caja b{color:var(--verde-caja)}
+  .dos{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}
+  .tarjeta{background:#fff;border:1px solid var(--linea);padding:16px 18px}
+  .tarjeta h4{margin:0 0 6px;font-size:15px;color:var(--terracota);text-transform:uppercase;letter-spacing:.08em}
+  .formula{display:grid;grid-template-columns:1fr auto 1fr auto 1fr auto 1fr;gap:8px;align-items:stretch;margin:16px 0}
+  .formula div{background:#fff;border:1px solid var(--linea);padding:10px;text-align:center}
+  .formula .mas{border:0;background:transparent;font-size:20px;color:var(--dorado);align-self:center;padding:0}
+  .formula .rol{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--terracota);font-weight:700}
+  .formula .ej{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:16px;color:var(--verde);margin-top:3px}
+  .item{background:#fff;border:1px solid var(--linea);padding:12px 14px;margin:10px 0}
+  .item.is-ok{border-color:var(--ok);background:#F2F8F4}
+  .item.is-mal{border-color:var(--mal);background:#FBF1F0}
+  .q{margin:0 0 8px;font-size:15.5px}
+  .q .n{color:var(--terracota);font-weight:700;margin-right:6px}
+  .fila{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  input[type=text],select{font-size:16px;padding:8px 10px;border:1px solid var(--linea);background:#fff;color:var(--tinta);border-radius:2px;min-width:150px}
+  input[type=text]{flex:1 1 200px}
+  button{font-family:inherit;font-size:15px;padding:8px 16px;border:1px solid var(--verde);background:var(--verde);color:#fff;cursor:pointer;border-radius:2px}
+  button:hover{background:var(--verde-caja)}
+  button.sec{background:transparent;color:var(--verde)}
+  button.sec:hover{background:var(--papel2)}
+  .fb{font-size:14px;font-weight:600;min-height:20px}
+  .fb.ok{color:var(--ok)} .fb.mal{color:var(--mal)}
+  .marcador{position:sticky;top:0;background:var(--verde-caja);color:#fff;padding:10px 14px;font-size:14px;
+    display:flex;justify-content:space-between;align-items:center;z-index:5}
+  .marcador b{font-size:16px}
+  footer{border-top:1px solid var(--linea);margin-top:46px;padding-top:16px;font-size:13px;color:#6B7A70}
+  footer a{color:var(--verde)}
+  @media (max-width:760px){
+    .page{padding:26px 18px 44px}
+    h1{font-size:28px} h2{font-size:21px}
+    .dos{grid-template-columns:1fr}
+    .formula{grid-template-columns:1fr}
+    .formula .mas{display:none}
+    body{font-size:15.5px}
+    .tabla-wrap table{min-width:520px}
+    th,td{padding:7px 9px}
+  }
+  @media print{
+    body{background:#fff}
+    .page{box-shadow:none;padding:0;max-width:none}
+    .marcador,.btnbar{display:none}
+    .item{break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+<div class="marcador">
+  <span>Clase 03 · práctica</span>
+  <span>Aciertos: <b id="score">0</b> / <b id="total">0</b></span>
+</div>
+
+<div class="page">
+
+<header class="top">
+  <p class="eyebrow">Clase 03 · Grammar</p>
+  <h1>Wh- questions</h1>
+  <p class="sub">English for Entrepreneurs · A1 · Valle del Río Hurtado</p>
+</header>
+
+<p class="lead">La pregunta es la herramienta de trabajo del emprendedor: con ella se conoce al visitante, se
+sabe qué necesita y se cierra una venta. Esta página tiene la explicación de las ocho palabras de la
+pregunta y veinticuatro ejercicios que se corrigen solos.</p>
+
+<h2><span class="num">Parte 1 · la explicación</span>Las ocho palabras</h2>
+
+<p>Todas empiezan por <i>wh-</i> menos <i>how</i>, y cada una pregunta por una cosa distinta. No se
+traducen de memoria: se asocian a la respuesta que esperan.</p>
+
+<div class="tabla-wrap">
+<table>
+  <thead><tr><th>Palabra</th><th>Pregunta por</th><th>Ejemplo</th><th>Respuesta típica</th></tr></thead>
+  <tbody>
+    <tr><td><b>What</b></td><td>una cosa, una actividad</td><td class="en">What do you make?</td><td class="en">I make bags.</td></tr>
+    <tr><td><b>Where</b></td><td>un lugar</td><td class="en">Where are you from?</td><td class="en">I'm from Canada.</td></tr>
+    <tr><td><b>When</b></td><td>un momento, una hora</td><td class="en">When do you open?</td><td class="en">At nine.</td></tr>
+    <tr><td><b>Who</b></td><td>una persona</td><td class="en">Who is with you?</td><td class="en">My daughter.</td></tr>
+    <tr><td><b>Why</b></td><td>una razón</td><td class="en">Why do you work here?</td><td class="en">Because I love it.</td></tr>
+    <tr><td><b>Which</b></td><td>una elección entre varias</td><td class="en">Which bag do you like?</td><td class="en">The black one.</td></tr>
+    <tr><td><b>How</b></td><td>el modo</td><td class="en">How do you make them?</td><td class="en">By hand.</td></tr>
+    <tr><td><b>How much</b></td><td>el precio</td><td class="en">How much is it?</td><td class="en">Twelve thousand pesos.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2><span class="num">Parte 2</span>El orden de la pregunta</h2>
+
+<p>La palabra va primero, después el auxiliar, después el sujeto y al final el verbo. Cambiar ese orden es
+el error más común: en español se dice «¿de dónde eres?», en inglés no.</p>
+
+<div class="formula">
+  <div><span class="rol">Wh-</span><div class="ej">What</div></div>
+  <div class="mas">+</div>
+  <div><span class="rol">auxiliar</span><div class="ej">do</div></div>
+  <div class="mas">+</div>
+  <div><span class="rol">sujeto</span><div class="ej">you</div></div>
+  <div class="mas">+</div>
+  <div><span class="rol">verbo</span><div class="ej">make?</div></div>
+</div>
+
+<div class="tabla-wrap">
+<table>
+  <thead><tr><th>Pregunta</th><th>Lo que NO se dice</th></tr></thead>
+  <tbody>
+    <tr><td class="en">Where are you from?</td><td class="en">✗ Where you are from?</td></tr>
+    <tr><td class="en">What do you make?</td><td class="en">✗ What you make?</td></tr>
+    <tr><td class="en">How much is it?</td><td class="en">✗ How much cost?</td></tr>
+    <tr><td class="en">When do you open?</td><td class="en">✗ When you open?</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2><span class="num">Parte 3</span>Con <i>to be</i> no hay auxiliar</h2>
+
+<p>Cuando el verbo de la pregunta es <i>to be</i>, el verbo mismo se adelanta y no aparece <i>do</i>.
+Es la única excepción que hay que memorizar hoy.</p>
+
+<div class="dos">
+  <div class="tarjeta">
+    <h4>Con to be</h4>
+    <p class="en">Where <b>are</b> you from?</p>
+    <p class="en">Who <b>is</b> with you?</p>
+    <p class="en">What <b>is</b> this?</p>
+  </div>
+  <div class="tarjeta">
+    <h4>Con cualquier otro verbo</h4>
+    <p class="en">What <b>do</b> you make?</p>
+    <p class="en">Where <b>do</b> they work?</p>
+    <p class="en">When <b>does</b> she open?</p>
+  </div>
+</div>
+
+<h2><span class="num">Parte 4</span>do o does</h2>
+
+<p>El auxiliar depende del sujeto, no del verbo: <b>do</b> con <i>I, you, we, they</i> y <b>does</b> con
+<i>he, she, it</i>. Cuando entra <i>does</i>, la <i>‑s</i> se va del verbo al auxiliar.</p>
+
+<div class="tabla-wrap">
+<table>
+  <thead><tr><th>Sujeto</th><th>Auxiliar</th><th>Ejemplo</th></tr></thead>
+  <tbody>
+    <tr><td>I, you, we, they</td><td><b>do</b></td><td class="en">What do you make?</td></tr>
+    <tr><td>he, she, it</td><td><b>does</b></td><td class="en">What does she make?</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="caja">
+  <b>La ‑s viaja.</b> <span class="en">✗ What does she makes?</span> · <span class="en">✓ What does she
+  make?</span> El auxiliar ya lleva la marca; el verbo vuelve a su forma base.
+</div>
+
+<h2><span class="num">Parte 5</span>El precio y los números</h2>
+
+<p>Para preguntar el precio se usa <i>how much</i> con <i>is</i> o <i>are</i>, según si es una cosa o
+varias. La respuesta va con el número completo, en pesos.</p>
+
+<div class="tabla-wrap">
+<table>
+  <thead><tr><th>Pregunta</th><th>Respuesta</th></tr></thead>
+  <tbody>
+    <tr><td class="en">How much is the wallet?</td><td class="en">It's twelve thousand pesos.</td></tr>
+    <tr><td class="en">How much are the bags?</td><td class="en">They're five thousand each.</td></tr>
+    <tr><td class="en">How much is a cup of tea?</td><td class="en">It's one thousand five hundred.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="caja">
+  <b>Dos advertencias.</b> <i>thousand</i> no lleva <i>‑s</i> en el precio (<span class="en">twelve
+  thousand</span>, no «twelve thousands») y <i>each</i> significa «cada uno» cuando el precio es por unidad.
+</div>
+
+<h2><span class="num">Parte 6</span>Pronunciación</h2>
+
+<p>Seis de las ocho empiezan con el sonido /w/: <i>what, where, when, why, which</i> y <i>how</i> al final.
+La excepción es <b>who</b>, que suena /huː/, sin /w/. Se practica el par mínimo
+<span class="en">who is it? / where is it?</span> mirando la boca.</p>
+
+<h2><span class="num">Parte 7 · práctica</span>Veinticuatro ejercicios</h2>
+<p>Elige o escribe tu respuesta y aprieta <b>Comprobar</b>. Si está mal, puedes intentarlo otra vez.</p>
+
+<h3>Ejercicio 1 · La palabra que falta</h3>
+<div class="item" data-answer="what">
+  <p class="q"><span class="n">1</span>______ do you make? — Bags and wallets.</p>
+  <div class="fila"><select class="campo"><option value="">—</option><option>What</option><option>Where</option><option>When</option><option>Who</option><option>Why</option><option>Which</option><option>How</option><option>How much</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="where">
+  <p class="q"><span class="n">2</span>______ are you from? — From Canada.</p>
+  <div class="fila"><select class="campo"><option value="">—</option><option>What</option><option>Where</option><option>When</option><option>Who</option><option>Why</option><option>Which</option><option>How</option><option>How much</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="when">
+  <p class="q"><span class="n">3</span>______ do you open? — At nine.</p>
+  <div class="fila"><select class="campo"><option value="">—</option><option>What</option><option>Where</option><option>When</option><option>Who</option><option>Why</option><option>Which</option><option>How</option><option>How much</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="who">
+  <p class="q"><span class="n">4</span>______ is with you? — My daughter.</p>
+  <div class="fila"><select class="campo"><option value="">—</option><option>What</option><option>Where</option><option>When</option><option>Who</option><option>Why</option><option>Which</option><option>How</option><option>How much</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="why">
+  <p class="q"><span class="n">5</span>______ do you work here? — Because I love the valley.</p>
+  <div class="fila"><select class="campo"><option value="">—</option><option>What</option><option>Where</option><option>When</option><option>Who</option><option>Why</option><option>Which</option><option>How</option><option>How much</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="which">
+  <p class="q"><span class="n">6</span>______ bag do you like? — The black one.</p>
+  <div class="fila"><select class="campo"><option value="">—</option><option>What</option><option>Where</option><option>When</option><option>Who</option><option>Why</option><option>Which</option><option>How</option><option>How much</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="how">
+  <p class="q"><span class="n">7</span>______ do you make them? — By hand.</p>
+  <div class="fila"><select class="campo"><option value="">—</option><option>What</option><option>Where</option><option>When</option><option>Who</option><option>Why</option><option>Which</option><option>How</option><option>How much</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="how much">
+  <p class="q"><span class="n">8</span>______ is this wallet? — Twelve thousand pesos.</p>
+  <div class="fila"><select class="campo"><option value="">—</option><option>What</option><option>Where</option><option>When</option><option>Who</option><option>Why</option><option>Which</option><option>How</option><option>How much</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+
+<h3>Ejercicio 2 · Ordena la pregunta</h3>
+<p class="sub">Escribe la pregunta completa.</p>
+<div class="item" data-answer="where are you from">
+  <p class="q"><span class="n">9</span>from / you / are / where</p>
+  <div class="fila"><input type="text" class="campo" placeholder="Escribe la pregunta" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="what do you make">
+  <p class="q"><span class="n">10</span>you / do / what / make</p>
+  <div class="fila"><input type="text" class="campo" placeholder="Escribe la pregunta" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="how much is it">
+  <p class="q"><span class="n">11</span>much / is / how / it</p>
+  <div class="fila"><input type="text" class="campo" placeholder="Escribe la pregunta" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="who is with you">
+  <p class="q"><span class="n">12</span>with / who / is / you</p>
+  <div class="fila"><input type="text" class="campo" placeholder="Escribe la pregunta" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+
+<h3>Ejercicio 3 · La pregunta para esta respuesta</h3>
+<div class="item" data-answer="where are you from">
+  <p class="q"><span class="n">13</span>______ — I'm from Vancouver.</p>
+  <div class="fila"><input type="text" class="campo" placeholder="Escribe la pregunta" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="what do you do">
+  <p class="q"><span class="n">14</span>______ — I'm a photographer.</p>
+  <div class="fila"><input type="text" class="campo" placeholder="Escribe la pregunta" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="what do you make">
+  <p class="q"><span class="n">15</span>______ — I make leather bags.</p>
+  <div class="fila"><input type="text" class="campo" placeholder="Escribe la pregunta" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="how do you make them">
+  <p class="q"><span class="n">16</span>______ — By hand, in my workshop.</p>
+  <div class="fila"><input type="text" class="campo" placeholder="Escribe la pregunta" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+
+<h3>Ejercicio 4 · do o does</h3>
+<div class="item" data-answer="do">
+  <p class="q"><span class="n">17</span>What ______ you make?</p>
+  <div class="fila"><select class="campo"><option value="">—</option><option>do</option><option>does</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="does">
+  <p class="q"><span class="n">18</span>What ______ she make?</p>
+  <div class="fila"><select class="campo"><option value="">—</option><option>do</option><option>does</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="do">
+  <p class="q"><span class="n">19</span>Where ______ they work?</p>
+  <div class="fila"><select class="campo"><option value="">—</option><option>do</option><option>does</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="does">
+  <p class="q"><span class="n">20</span>When ______ he open?</p>
+  <div class="fila"><select class="campo"><option value="">—</option><option>do</option><option>does</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+
+<h3>Ejercicio 5 · El precio</h3>
+<div class="item" data-answer="how much">
+  <p class="q"><span class="n">21</span>______ is the wallet? — Twelve thousand pesos.</p>
+  <div class="fila"><select class="campo"><option value="">—</option><option>How much</option><option>How many</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="twelve thousand pesos">
+  <p class="q"><span class="n">22</span>¿Cómo se dice 12.000 pesos?</p>
+  <div class="fila"><select class="campo"><option value="">—</option><option>twelve thousand pesos</option><option>twelve thousands pesos</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="eight thousand five hundred pesos">
+  <p class="q"><span class="n">23</span>Escribe 8.500 pesos en inglés.</p>
+  <div class="fila"><input type="text" class="campo" placeholder="eight..." autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="they're five thousand each|they are five thousand each">
+  <p class="q"><span class="n">24</span>How much are the bags? — ______ (cinco mil cada una)</p>
+  <div class="fila"><input type="text" class="campo" placeholder="They're..." autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+
+<div class="btnbar" style="margin:26px 0 0">
+  <button class="sec" id="reiniciar">Reiniciar la práctica</button>
+</div>
+
+<h2><span class="num">Para seguir practicando</span>El video de la clase</h2>
+<p>El video recorre las ocho palabras con ejemplos y respuestas. Es largo (53 minutos): en clase se ve el
+comienzo y conviene volver a él por partes, una palabra por vez.</p>
+<ul>
+  <li><a href="https://www.youtube.com/watch?v=vyL91o2doOY" target="_blank" rel="noopener">Las palabras de la pregunta</a> — Easy English with Fun.</li>
+</ul>
+
+<footer>
+  <p>Clase 03 · Getting to Know You · English for Entrepreneurs, Valle del Río Hurtado.<br>
+  Este material es del alumno: no incluye las claves. Si una respuesta no te cuadra, vuelve a la tabla de
+  la parte 1 y compárala con tu pregunta.</p>
+</footer>
+
+</div>
+
+<script>
+(function(){
+  var items = Array.prototype.slice.call(document.querySelectorAll('.item'));
+  var scoreEl = document.getElementById('score');
+  var totalEl = document.getElementById('total');
+  totalEl.textContent = items.length;
+
+  function norm(s){
+    return (s || '').toLowerCase().replace(/[’‘`]/g, "'").replace(/[.,!?¿¡]/g, '').replace(/\s+/g, ' ').trim();
+  }
+
+  function actualizar(){
+    var ok = items.filter(function(i){ return i.classList.contains('is-ok'); }).length;
+    scoreEl.textContent = ok;
+  }
+
+  items.forEach(function(item){
+    var campo = item.querySelector('.campo');
+    var boton = item.querySelector('.check');
+    var fb = item.querySelector('.fb');
+    boton.addEventListener('click', function(){
+      var respuestas = item.getAttribute('data-answer').split('|').map(norm);
+      var valor = norm(campo.value);
+      item.classList.remove('is-ok','is-mal');
+      if (!valor){
+        fb.className = 'fb mal'; fb.textContent = 'Escribe o elige una respuesta.'; return;
+      }
+      if (respuestas.indexOf(valor) !== -1){
+        item.classList.add('is-ok');
+        fb.className = 'fb ok'; fb.textContent = '✓ Correcto';
+        campo.disabled = true; boton.disabled = true;
+      } else {
+        item.classList.add('is-mal');
+        fb.className = 'fb mal'; fb.textContent = '✗ Todavía no. Revisa la tabla y prueba otra vez.';
+      }
+      actualizar();
+    });
+    campo.addEventListener('keydown', function(e){
+      if (e.key === 'Enter'){ e.preventDefault(); boton.click(); }
+    });
+  });
+
+  document.getElementById('reiniciar').addEventListener('click', function(){
+    items.forEach(function(item){
+      item.classList.remove('is-ok','is-mal');
+      var campo = item.querySelector('.campo');
+      var boton = item.querySelector('.check');
+      campo.disabled = false; boton.disabled = false; campo.value = '';
+      var fb = item.querySelector('.fb'); fb.textContent = ''; fb.className = 'fb';
+    });
+    actualizar();
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
