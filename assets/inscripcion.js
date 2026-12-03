@@ -15,10 +15,11 @@ const INSCRIPCION = {
 const CLAVE_LOCAL = "inglesRH.clave";
 let REMOTO = null;   // cuando tiene datos, el panel muestra la planilla completa
 
-const CAMPOS = ["nombre", "grupo", "negocio", "localidad", "otraLocalidad", "correo", "whatsapp"];
+const CAMPOS = ["nombre", "grupo", "otroGrupo", "negocio", "localidad", "otraLocalidad", "correo", "whatsapp"];
 const ETIQUETAS = {
   nombre: "Nombre completo",
   grupo: "Grupo",
+  otroGrupo: "Nombre del grupo",
   negocio: "Oficina o emprendimiento",
   localidad: "Localidad",
   otraLocalidad: "Nombre de la localidad",
@@ -66,7 +67,18 @@ function validar(datos) {
   if (nombre.length < 5 || !/[a-záéíóúñ]/i.test(nombre)) {
     errores.nombre = "Escribe tu nombre y apellido completos.";
   }
-  if (!datos.grupo) errores.grupo = "Elige el grupo al que postulas.";
+  let grupo = (datos.grupo || "").trim();
+  if (!grupo) {
+    errores.grupo = "Elige el grupo al que postulas.";
+  } else if (/^otros/i.test(grupo)) {
+    // «Otros grupos interesados» obliga a nombrar el grupo: sin eso el dato no sirve.
+    const otro = (datos.otroGrupo || "").trim();
+    if (otro.length < 3) {
+      errores.otroGrupo = "Escribe a qué grupo perteneces.";
+    } else {
+      grupo = "Otros: " + otro;
+    }
+  }
   const negocio = (datos.negocio || "").trim();
   if (negocio.length < 3) errores.negocio = "Indica tu oficina, servicio o emprendimiento.";
   let localidad = (datos.localidad || "").trim();
@@ -84,7 +96,7 @@ function validar(datos) {
   if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(correo)) errores.correo = "Revisa el correo: falta el arroba o el dominio.";
   const wpp = normalizarWhatsapp(datos.whatsapp);
   if (!wpp) errores.whatsapp = "Escribe el número con 9 dígitos, por ejemplo 9 1234 5678.";
-  return { errores, wpp, correo: correo.toLowerCase(), localidad };
+  return { errores, wpp, correo: correo.toLowerCase(), localidad, grupo };
 }
 
 /* ---------- envío ---------- */
@@ -334,7 +346,7 @@ function iniciarFormulario() {
     e.preventDefault();
     if (enviando) return;              // evita el doble envío por doble clic
     const datos = Object.fromEntries(new FormData(form).entries());
-    const { errores, wpp, correo, localidad } = validar(datos);
+    const { errores, wpp, correo, localidad, grupo } = validar(datos);
     marcarErrores(errores);
     if (Object.keys(errores).length) {
       aviso.className = "form__aviso error";
@@ -353,7 +365,7 @@ function iniciarFormulario() {
     const registro = {
       fecha: new Date().toLocaleString("es-CL", { dateStyle: "short", timeStyle: "short" }),
       nombre: datos.nombre.trim(),
-      grupo: datos.grupo,
+      grupo: grupo,
       negocio: datos.negocio.trim(),
       localidad,
       correo: correo,
@@ -420,6 +432,19 @@ function iniciarFormulario() {
 
   const selectLocalidad = $("#localidad");
   const campoOtra = $("#campo-otra-localidad");
+  const selectGrupo = $("#grupo");
+  const campoOtroGrupo = $("#campo-otro-grupo");
+  const alternarOtroGrupo = () => {
+    const esOtro = /^otros/i.test(selectGrupo.value);
+    campoOtroGrupo.hidden = !esOtro;
+    if (!esOtro) {
+      $("#otroGrupo").value = "";
+    } else {
+      $("#otroGrupo").focus();
+    }
+  };
+  selectGrupo.addEventListener("change", alternarOtroGrupo);
+
   const alternarOtra = () => {
     const esOtra = selectLocalidad.value === "Otra localidad";
     campoOtra.hidden = !esOtra;
