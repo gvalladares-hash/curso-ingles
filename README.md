@@ -32,7 +32,7 @@ sitio-web/
 │   ├── logo-curso-horizontal.png  Logo horizontal claro (pie de página)
 │   └── favicon-curso-32.png       Icono de la pestaña del navegador
 ├── descargas/
-│   └── programa_ingles_b1.docx    Programa oficial en Word (40 clases)
+│   └── programa_ingles_b1.pdf     Programa oficial en PDF (20 sesiones)
 ├── materiales/
 │   ├── clase_01/                  Material publicado de la sesión 1
 │   └── clase_02/                  Material publicado de la sesión 2
@@ -170,7 +170,8 @@ Cualquiera de estas opciones sirve, sin costo:
 4. **Entrega en terreno:** la carpeta completa funciona desde un pendrive abriendo
    `index.html`, sin internet.
 
-Al publicar, verifique que la descarga del Word siga funcionando (`descargas/programa_ingles_b1.docx`).
+Al publicar, verifique que la descarga del programa siga funcionando (`descargas/programa_ingles_b1.pdf`):
+el PDF se exporta desde el `.docx` con Word antes de compilar, y el Word no se publica.
 
 ## 5. Accesibilidad y uso en terreno
 
