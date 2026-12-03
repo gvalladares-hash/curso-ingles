@@ -85,10 +85,10 @@ cambiarlas se trabaja en la skill `identidad-visual-curso` y se regeneran los PN
 
 | Dato | Dónde está | Valor actual (referencial) |
 |---|---|---|
-| Correo del curso | `build_site.py`, sección `#inscripcion` y `assets/app.js` | `ingles.riohurtado2026@gmail.com` |
-| WhatsApp del grupo | `build_site.py`, sección `#inscripcion` | `+56 9 5705 0087` (`wa.me/56957050087`) |
+| Correo del curso | `build_site.py`, sección `#inscripcion` | `ingles.riohurtado2026@gmail.com` |
+| WhatsApp del curso (grupo **Inglés_Río_Hurtado**) | `build_site.py`, sección `#inscripcion`; pie de `antes-de-la-clase/` | `+56 9 5705 0087` (`wa.me/56957050087`, línea del curso: abre chat directo, no el grupo) |
 | Sedes por definir | `index.html`, sección `#calendario` | Salón Azul (confirmada) |
-| Fechas de clases | `index.html`, tabla del calendario | Propuesta desde el 18 de noviembre de 2026 |
+| Fechas de clases | `index.html`, tabla del calendario | Semana del 7 de diciembre de 2026 |
 
 ### 3.4 Publicar el material de una clase
 
