@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Clase 03 · Getting to know you</title>
+<title>Clase 03 · Getting to Know You</title>
 <style>
-  :root{
+:root{
     --verde:#1E4D33;
     --verde-caja:#245239;
     --terracota:#B04A28;
@@ -372,196 +372,321 @@
     .dice{min-width:0}
     table.gram{min-width:560px}
   }
+
+  /* ---------- Colores de los hablantes ---------- */
+  .spk1 .quien{color:var(--terracota)}
+  .spk2 .quien{color:var(--verde)}
+  .spk3 .quien{color:#2C4A6B}
+  /* ---------- Versión alumno: sin claves ---------- */
+  .alumno .clave{display:none !important}
+  .alumno .acciones .ghost{display:none !important}
 </style>
 </head>
-<body>
+<body class="">
 <div class="page">
 
   <header class="top">
     <div class="top-actions"><button onclick="window.print()">Imprimir / PDF</button></div>
     <div class="eyebrow">Clase 03 · Nivel A1–A2 · Módulo 1</div>
     <h1>Getting to Know You</h1>
-    <p class="sub">Margarita, artesana del cuero · Steve, turista canadiense · Feria Costumbrista, Samo Alto</p>
+    <p class="sub">Margarita, artesana del cuero · Steve, turista canadiense · Feria Costumbrista de Samo Alto</p>
   </header>
 
+  <!-- ============ 1. DIÁLOGO ============ -->
   <section>
     <div class="sec-head">
       <span class="sec-num">1</span>
       <h2>El diálogo</h2>
     </div>
-    <p class="hint">Escúchalo una vez completo y después léelo en voz alta. Las seis preguntas del final son las que te vas a llevar: con ellas puedes conocer a cualquier visitante.</p>
+    <p class="hint">Escucha el audio una vez, sin leer. Después léelo en voz alta dos veces: primero a
+    velocidad normal, después lento. Al final, repítelo con un compañero cambiando los papeles.</p>
 
     <div class="dialogo-grid">
-      <aside class="video-lado">
-        <video class="video-dialogo" controls preload="metadata" playsinline poster="poster_video_cuero.jpg">
-          <source src="video_dialogo_cuero_cuadrado.mp4" type="video/mp4">
-          Tu navegador no reproduce el video. <a href="video_dialogo_cuero_cuadrado.mp4">Descárgalo aquí</a>.
-        </video>
-        <p class="video-pie">El diálogo completo, 55 segundos. Para proyectar, <a href="video_dialogo_cuero_16x9.mp4">versión 16:9</a>.</p>
-      </aside>
+    <aside class="video-lado">
+      <video class="video-dialogo" controls preload="metadata" playsinline poster="poster_video_cuero.jpg">
+        <source src="video_dialogo_cuero_cuadrado.mp4" type="video/mp4">
+        Tu navegador no reproduce el video. <a href="video_dialogo_cuero_cuadrado.mp4">Descárgalo aquí</a>.
+      </video>
+      <p class="video-pie">El diálogo completo. Para proyectar, <a href="video_dialogo_cuero_16x9.mp4">versión 16:9</a>.</p>
+      <div class="audio">
+        <p>Solo el audio (MP3, 55 segundos)</p>
+        <audio controls preload="none" src="clase_03_dialogo_cuero.mp3"></audio>
+      </div>
+    </aside>
 
       <div class="dialogo">
-      <div class="turno maria">
+      <div class="turno spk1">
         <div class="quien">MARGARITA</div>
         <div class="dice">Good afternoon! Welcome to my stall.</div>
       </div>
-      <div class="turno sophie">
+      <div class="turno spk2">
         <div class="quien">STEVE</div>
         <div class="dice">Good afternoon! What beautiful wallets.</div>
       </div>
-      <div class="turno maria">
+      <div class="turno spk1">
         <div class="quien">MARGARITA</div>
-        <div class="dice">Thank you! They&#x27;re handmade. I&#x27;m Margarita.</div>
+        <div class="dice">Thank you! They're handmade. I'm Margarita.</div>
       </div>
-      <div class="turno sophie">
+      <div class="turno spk2">
         <div class="quien">STEVE</div>
-        <div class="dice">Nice to meet you, Margarita. I&#x27;m Steve.</div>
+        <div class="dice">Nice to meet you, Margarita. I'm Steve.</div>
       </div>
-      <div class="turno maria">
+      <div class="turno spk1">
         <div class="quien">MARGARITA</div>
         <div class="dice">Nice to meet you, Steve. Where are you from?</div>
       </div>
-      <div class="turno sophie">
+      <div class="turno spk2">
         <div class="quien">STEVE</div>
-        <div class="dice">I&#x27;m from Canada, from Vancouver.</div>
+        <div class="dice">I'm from Canada, from Vancouver.</div>
       </div>
-      <div class="turno maria">
+      <div class="turno spk1">
         <div class="quien">MARGARITA</div>
         <div class="dice">Welcome to the valley. What do you do?</div>
       </div>
-      <div class="turno sophie">
+      <div class="turno spk2">
         <div class="quien">STEVE</div>
-        <div class="dice">I&#x27;m a photographer. And you? What do you make?</div>
+        <div class="dice">I'm a photographer. And you? What do you make?</div>
       </div>
-      <div class="turno maria">
+      <div class="turno spk1">
         <div class="quien">MARGARITA</div>
         <div class="dice">I make wallets, bags and cup holders. All in leather.</div>
       </div>
-      <div class="turno sophie">
+      <div class="turno spk2">
         <div class="quien">STEVE</div>
         <div class="dice">How do you make them? By hand?</div>
       </div>
-      <div class="turno maria">
+      <div class="turno spk1">
         <div class="quien">MARGARITA</div>
         <div class="dice">Yes, by hand. My workshop is behind the stall.</div>
       </div>
-      <div class="turno sophie">
+      <div class="turno spk2">
         <div class="quien">STEVE</div>
         <div class="dice">How much is this wallet?</div>
       </div>
-      <div class="turno maria">
+      <div class="turno spk1">
         <div class="quien">MARGARITA</div>
         <div class="dice">Twelve thousand pesos.</div>
       </div>
-      <div class="turno sophie">
+      <div class="turno spk2">
         <div class="quien">STEVE</div>
-        <div class="dice">It&#x27;s beautiful. I&#x27;ll take it.</div>
+        <div class="dice">It's beautiful. I'll take it.</div>
       </div>
-      <div class="turno maria">
+      <div class="turno spk1">
         <div class="quien">MARGARITA</div>
         <div class="dice">Thank you. Here you are.</div>
       </div>
-      <div class="turno sophie">
+      <div class="turno spk2">
         <div class="quien">STEVE</div>
         <div class="dice">Thank you, Margarita.</div>
       </div>
-      <div class="turno maria">
+      <div class="turno spk1">
         <div class="quien">MARGARITA</div>
-        <div class="dice">You&#x27;re welcome. Enjoy the valley!</div>
+        <div class="dice">You're welcome. Enjoy the valley!</div>
       </div>
       </div>
     </div>
   </section>
 
+  <!-- ============ 2. DIÁLOGO DE EJERCICIO ============ -->
   <section>
     <div class="sec-head">
       <span class="sec-num">2</span>
-      <h2>Vocabulario del cuero</h2>
+      <h2>Diálogo de ejercicio: cambia el oficio</h2>
     </div>
-    <p class="hint">Los términos que el visitante pregunta y que Margarita necesita para explicar su oficio.</p>
+    <p class="hint">Completa con tu oficio, tus productos y tus precios. Después represéntalo en parejas, cambiando el papel de artesano y de visitante.</p>
 
-    <table class="gram">
-      <tr><th>Español</th><th>English</th><th>Pronunciación aproximada</th></tr>
-        <tr><td>Cuero</td><td>leather</td><td>léder</td></tr>
-        <tr><td>Billetera</td><td>wallet</td><td>uólit</td></tr>
-        <tr><td>Cartera, bolso</td><td>bag</td><td>bag</td></tr>
-        <tr><td>Porta vasos</td><td>cup holder</td><td>cap jóulder</td></tr>
-        <tr><td>Hecho a mano</td><td>handmade</td><td>jándmeid</td></tr>
-        <tr><td>Taller</td><td>workshop</td><td>uórkshop</td></tr>
-        <tr><td>Artesana</td><td>craftswoman</td><td>cráftsuoman</td></tr>
-        <tr><td>Costura</td><td>stitching</td><td>stíching</td></tr>
-    </table>
+    <div class="dialogo">
+      <div class="turno spk1">
+        <div class="quien">MARGARITA</div>
+        <div class="dice">Good afternoon! Welcome to my <input class="blank" data-free="1" aria-label="puesto o taller">. I'm <input class="blank corto" data-free="1" aria-label="nombre de la artesana">.</div>
+      </div>
+      <div class="turno spk2">
+        <div class="quien">STEVE</div>
+        <div class="dice">Good afternoon! What beautiful <input class="blank" data-free="1" aria-label="producto">. I'm <input class="blank corto" data-free="1" aria-label="nombre del visitante">.</div>
+      </div>
+      <div class="turno spk1">
+        <div class="quien">MARGARITA</div>
+        <div class="dice">Thank you! They're <input class="blank" data-free="1" aria-label="hecho a mano">. Nice to meet you.</div>
+      </div>
+      <div class="turno spk2">
+        <div class="quien">STEVE</div>
+        <div class="dice">Nice to meet you. <input class="blank corto" data-free="1" aria-label="Where or What"> are you from?</div>
+      </div>
+      <div class="turno spk1">
+        <div class="quien">MARGARITA</div>
+        <div class="dice">I'm from <input class="blank" data-free="1" aria-label="localidad">. And you? <input class="blank corto" data-free="1" aria-label="Where or What"> do you do?</div>
+      </div>
+      <div class="turno spk2">
+        <div class="quien">STEVE</div>
+        <div class="dice">I'm a <input class="blank" data-free="1" aria-label="oficio del visitante">. What do you make?</div>
+      </div>
+      <div class="turno spk1">
+        <div class="quien">MARGARITA</div>
+        <div class="dice">I make <input class="blank largo" data-free="1" aria-label="productos">. All in <input class="blank" data-free="1" aria-label="material">.</div>
+      </div>
+      <div class="turno spk2">
+        <div class="quien">STEVE</div>
+        <div class="dice">How do you make them? By <input class="blank corto" data-free="1" aria-label="cómo">?</div>
+      </div>
+      <div class="turno spk1">
+        <div class="quien">MARGARITA</div>
+        <div class="dice">Yes. My <input class="blank" data-free="1" aria-label="taller"> is behind the stall.</div>
+      </div>
+      <div class="turno spk2">
+        <div class="quien">STEVE</div>
+        <div class="dice">How <input class="blank corto" data-free="1" aria-label="how much or how many"> is this <input class="blank" data-free="1" aria-label="producto">?</div>
+      </div>
+      <div class="turno spk1">
+        <div class="quien">MARGARITA</div>
+        <div class="dice"><input class="blank" data-free="1" aria-label="precio en pesos"> pesos.</div>
+      </div>
+      <div class="turno spk2">
+        <div class="quien">STEVE</div>
+        <div class="dice">It's beautiful. I'll take it. Thank you, <input class="blank corto" data-free="1" aria-label="nombre de la artesana">.</div>
+      </div>
+      <div class="turno spk1">
+        <div class="quien">MARGARITA</div>
+        <div class="dice">You're welcome. Enjoy the valley!</div>
+      </div>
+    </div>
 
-    <p class="hint" style="margin-top:10px"><b>Nota de pronunciación:</b> <i>leather</i> lleva el sonido /ð/, la lengua entre los dientes, como en <i>this</i>. <i>Handmade</i> se acentúa en la primera sílaba: /jánd-meid/.</p>
+    <p class="instruccion-en" style="margin-top:14px">Piezas, materiales y precios para la sustitución:</p>
+    <div class="chips">
+      <span class="chip">wallets</span>
+      <span class="chip">bags</span>
+      <span class="chip">belts</span>
+      <span class="chip">cup holders</span>
+      <span class="chip">leather</span>
+      <span class="chip">by hand</span>
+      <span class="chip">my workshop</span>
+      <span class="chip">8,000 pesos</span>
+      <span class="chip">12,000 pesos</span>
+      <span class="chip">25,000 pesos</span>
+    </div>
+
+    <div class="acciones">
+        <button class="ghost" onclick="toggleKey('key-dialogo')">Ver ejemplo completado</button>
+    </div>
+
+      <div class="clave" id="key-dialogo" hidden>
+        <strong>Ejemplo</strong>
+        Welcome to my <b>stall</b>. What beautiful <b>belts</b>. They're <b>handmade</b>. Where are you from? What do you do? I make <b>belts and bags</b>. All in <b>leather</b>. How do you make them? By <b>hand</b>. My <b>workshop</b> is behind the stall. How much is this <b>belt</b>? <b>Twenty-five thousand</b> pesos.
+      </div>
   </section>
 
+  <!-- ============ 3. COMPRENSIÓN ============ -->
   <section>
     <div class="sec-head">
       <span class="sec-num">3</span>
-      <h2>Comprensión</h2>
+      <h2>Después de escuchar</h2>
     </div>
-
-    <div class="card">
-      <h3>Después de escuchar</h3>
-      <p class="enunciado">Responde en español o en inglés, como te salga más fácil.</p>
-      <ol class="items">
-        <li>¿De dónde es Steve?</li>
-        <li>¿Qué hace Margarita y con qué material?</li>
-        <li>¿Cómo hace sus productos?</li>
-        <li>¿Cuánto cuesta la billetera?</li>
-      </ol>
+    <p class="hint">Responde en voz alta, con la oración completa, sin volver a mirar el diálogo.</p>
+    <ol class="items">
+        <li>Where is Steve from?</li>
+        <li>What does Margarita make?</li>
+        <li>How does she make her products?</li>
+        <li>How much is the wallet?</li>
+    </ol>
       <div class="acciones">
-        <button class="ghost" onclick="toggleKey('key1')">Ver clave</button>
+        <button class="ghost" onclick="toggleKey('key-comp')">Ver clave</button>
       </div>
-      <div class="clave" id="key1" hidden>
+      <div class="clave" id="key-comp" hidden>
         <strong>Clave</strong>
-        1. Es de Canadá, de Vancouver. · 2. Hace billeteras, carteras y porta vasos, en cuero. ·
-        3. A mano, en su taller detrás del puesto. · 4. Doce mil pesos.
+        1. He is from Canada, from Vancouver. · 2. She makes wallets, bags and cup holders, all in leather. · 3. By hand, in her workshop behind the stall. · 4. Twelve thousand pesos.
       </div>
-    </div>
   </section>
 
+  <!-- ============ 4. LA GRAMÁTICA, EN UNA TABLA ============ -->
   <section>
     <div class="sec-head">
       <span class="sec-num">4</span>
-      <h2>Las preguntas de la conversación</h2>
+      <h2>La gramática de la clase, en una tabla</h2>
     </div>
-    <p class="hint">Seis preguntas para entrevistar a cualquier visitante. El canvas de Wh- questions las explica una por una.</p>
+    <p class="hint">Lo que el diálogo pone en uso. Si algo no cuadra, vuelve a la tabla antes de seguir.</p>
 
+    <div class="tabla-wrap">
     <table class="gram">
-      <tr><th>Pregunta</th><th>Respuesta modelo</th></tr>
-        <tr><td>Where are you from?</td><td>I'm from Canada.</td></tr>
-        <tr><td>What do you do?</td><td>I'm a photographer.</td></tr>
-        <tr><td>What do you make?</td><td>I make wallets and bags.</td></tr>
-        <tr><td>How do you make them?</td><td>By hand, in my workshop.</td></tr>
-        <tr><td>How much is this wallet?</td><td>Twelve thousand pesos.</td></tr>
-        <tr><td>Who is with you today?</td><td>My wife is with me.</td></tr>
+      <tr><th>Pieza</th><th>Para qué</th><th>Ejemplo del diálogo</th></tr>
+      <tr><td>What…?</td><td>qué</td><td><b>What</b> do you make?</td></tr>
+      <tr><td>Where…?</td><td>dónde</td><td><b>Where</b> are you from?</td></tr>
+      <tr><td>Who…?</td><td>quién</td><td><b>Who</b> is with you today?</td></tr>
+      <tr><td>How…?</td><td>cómo</td><td><b>How</b> do you make them?</td></tr>
+      <tr><td>How much…?</td><td>cuánto (precio)</td><td><b>How much</b> is this wallet?</td></tr>
+      <tr><td>Orden</td><td>wh- + verbo + sujeto</td><td><b>Where are</b> you from? · <b>What do</b> you make?</td></tr>
+      <tr><td>Números y precios</td><td>en pesos, sin decimales</td><td>twelve thousand pesos · twenty-five thousand</td></tr>
     </table>
+    </div>
 
+    <p class="gram-mini">Las preguntas con <i>do / does</i> se aprenden como <b>fórmula fija</b> (<i>What do you make?</i>): su gramática completa es la Clase 06.</p>
+
+    <p class="hint">La explicación completa y los ejercicios están en <a href="gramatica_clase_03_wh_questions.html">«Wh- questions, numbers and prices»</a>, con los ejercicios de la clase. Esta página es para <b>repetir el diálogo</b>.</p>  </section>
+
+  <!-- ============ 5. TU TURNO ============ -->
+  <section>
+    <div class="sec-head">
+      <span class="sec-num">5</span>
+      <h2>Tu turno</h2>
+    </div>
     <div class="produccion">
-      <h3>Tu turno</h3>
-      <p>Entrevista a un compañero con cuatro de estas preguntas y después preséntalo al grupo en tercera persona.</p>
+      <h3>Con tu propio negocio</h3>
+      <p>Escribe las oraciones y dilas en voz alta; después grábate en el teléfono y escúchate.</p>
       <ul>
-        <li>Pregúntale de dónde es y qué hace.</li>
-        <li>Pregúntale qué producto vende o hace.</li>
-        <li>Preséntalo: <i>This is Carla. She's from Samo Alto. She makes cheese.</i></li>
+        <li>Una oración con <b>I'm from…</b>: di de dónde eres.</li>
+        <li>Una oración con <b>I make…</b>: di qué haces.</li>
+        <li>Una pregunta con <b>wh-</b>: pregúntale algo a tu visitante.</li>
       </ul>
       <div class="prod-lines">
         <div></div>
         <div></div>
         <div></div>
       </div>
-      <p class="ejemplo">This is Steve. He's from Canada. He's a photographer.</p>
+      <p class="ejemplo">This is Carla. She's from Samo Alto. She makes cheese. She works by hand.</p>
     </div>
   </section>
 
   <footer class="pie">
     <span>Curso de inglés para emprendedores · Valle del Río Hurtado</span>
-    <span>Clase 03 · A1–A2 · Getting to know you</span>
+    <span>Clase 03 · A1–A2 · Preguntas wh- y precios</span>
   </footer>
+
 </div>
 
 <script>
+  function norm(s){
+    return (s || "")
+      .toLowerCase()
+      .replace(/[’‘]/g, "'")
+      .replace(/[.,!¿?;:]/g, "")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
+  function checkEx(id){
+    var box = document.getElementById(id);
+    var fields = box.querySelectorAll("input.blank, select.blank");
+    var total = 0, right = 0;
+
+    fields.forEach(function(f){
+      if (f.dataset.free) return;
+      var answers = (f.dataset.answer || "").split("|").map(norm);
+      var value = norm(f.value);
+      total++;
+      if (value && answers.indexOf(value) !== -1){
+        right++;
+        f.classList.add("ok");
+        f.classList.remove("mal");
+      } else {
+        f.classList.add("mal");
+        f.classList.remove("ok");
+      }
+    });
+
+    var out = document.getElementById("score-" + id);
+    out.textContent = right + " / " + total + " correctas";
+    out.className = "score " + (right === total ? "bien" : "regular");
+    if (right === total) out.textContent += " · todo correcto";
+  }
+
   function toggleKey(id){
     var el = document.getElementById(id);
     el.hidden = !el.hidden;
