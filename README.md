@@ -97,10 +97,16 @@ La sección «Material» del sitio se arma sola. `build_site.py` recorre
 publicables a `sitio-web/materiales/clase_NN/` y enlaza cada clase con su título y
 su módulo.
 
-- Se publican: `.html`, `.pdf`, `.mp3`, `.docx` y `.pptx`.
-- No se publican: `.md`, imágenes de previsualización ni archivos ocultos.
-- El guion de la clase (`clase_NN.docx`) es del docente: no se publica, aunque esté en
-  la carpeta. Los demás `.docx` (diálogos, fichas) sí.
+- Se publican: `.mp4`, `.mp3`, `.html` y `.pdf`. **No** se publican Word (`.docx`),
+  PowerPoint (`.pptx`), la imagen de la clase (`.jpg`/`.png`), `.md` ni archivos ocultos.
+- Orden de la tarjeta (lo fija `_rol()` en `materiales_site.py`, campo «grupo»):
+  1) enlaces de YouTube (`video_youtube.txt`), 2) video del diálogo 16:9, 3) video cuadrado,
+  4) audio del diálogo, 5) gramática con ejercicios, 6) página del alumno, 7) página del
+  docente, 8) canvas o presentación si la clase tiene, 9) PDF con claves y 10) PDF sin claves.
+  Todos los videos se rotulan «Ver antes de la clase».
+- Cada clase deja dos PDF: `dialogo_clase_NN_<tema>.pdf` (con claves, impreso desde la
+  página del docente) y `..._alumno.pdf` (sin claves). Se generan con Chrome
+  (`Page.printToPDF`) sobre el HTML, no a mano.
 - Para sumar una clase: deje sus archivos en `clases_generadas/clase_NN/` y ejecute
   `python3 build_site.py`. No hay que editar el HTML a mano.
 - Video de YouTube: deje `clases_generadas/clase_NN/video_youtube.txt` con una URL por
