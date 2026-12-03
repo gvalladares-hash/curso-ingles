@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clase 04 · At Pichasca</title>
+<style>
+  :root{
+    --verde:#1E4D33; --verde-caja:#245239; --terracota:#B04A28; --dorado:#C5A15A;
+    --papel:#FBF7EF; --papel2:#F3ECDD; --tinta:#1B2A22; --linea:#D9CFBC;
+    --azul:#2C4A6B;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--papel2);color:var(--tinta);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-size:16px;line-height:1.55}
+  .page{max-width:940px;margin:0 auto;background:var(--papel);padding:44px 56px 64px;box-shadow:0 2px 24px rgba(27,42,34,.12)}
+  header.top{border-bottom:3px double var(--dorado);padding-bottom:18px;margin-bottom:26px}
+  .eyebrow{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--terracota);font-weight:700}
+  h1{font-family:Georgia,"Times New Roman",serif;font-size:36px;line-height:1.1;margin:8px 0 6px;color:var(--verde);font-weight:400}
+  .sub{margin:0;color:#5A6B60;font-size:15px}
+  .setup{background:#fff;border:1px solid var(--linea);padding:14px 18px;margin:18px 0 22px;font-size:15px}
+  .setup b{color:var(--verde-caja)}
+  .audio{margin:0 0 20px;background:#fff;border:1px solid var(--linea);padding:12px 16px}
+  .audio p{margin:0 0 8px;font-size:13px;color:#6B7A70}
+  audio{width:100%}
+  .dialogo{background:#fff;border:1px solid var(--linea);padding:8px 22px 18px}
+  .turno{display:grid;grid-template-columns:96px 1fr;gap:14px;padding:9px 0;border-bottom:1px dotted #E4DBC9}
+  .turno:last-child{border-bottom:none}
+  .quien{font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:800;padding-top:3px}
+  .r .quien{color:var(--verde)}
+  .h .quien{color:var(--terracota)}
+  .b .quien{color:var(--azul)}
+  .dice{font-size:16.5px;line-height:1.5}
+  h2{font-family:Georgia,"Times New Roman",serif;font-size:23px;color:var(--verde);font-weight:400;
+     margin:36px 0 6px;padding-bottom:6px;border-bottom:1px solid var(--linea)}
+  ol.preguntas{margin:12px 0 0;padding-left:22px}
+  ol.preguntas li{margin:7px 0}
+  .nota{background:var(--papel2);border-left:4px solid var(--dorado);padding:14px 18px;margin:18px 0;font-size:15px}
+  footer{border-top:1px solid var(--linea);margin-top:40px;padding-top:16px;font-size:13px;color:#6B7A70}
+  footer a{color:var(--verde)}
+  @media (max-width:900px){
+    .page{padding:26px 18px 44px}
+    h1{font-size:28px}
+    .turno{grid-template-columns:78px 1fr;gap:10px}
+  }
+  @media print{
+    body{background:#fff}
+    .page{box-shadow:none;padding:0;max-width:none}
+    .audio{display:none !important}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+<header class="top">
+  <p class="eyebrow">Clase 04 · Dialogue</p>
+  <h1>At Pichasca</h1>
+  <p class="sub">Camila, Helen y Robert en el Monumento Natural Pichasca · English for Tourism · A1</p>
+</header>
+
+<div class="setup">
+  <b>La escena.</b> Camila es guía del <b>Monumento Natural Pichasca</b>. Es jueves, a las nueve y veinte de
+  la mañana, y Helen y Robert —que vienen de Estados Unidos— llegan a la entrada y preguntan por los
+  horarios y por la caminata guiada. Escucha el audio completo una vez, sin leer. Después sigue el diálogo
+  con el texto y escúchalo otra vez.
+</div>
+
+<div class="audio">
+  <p>El diálogo (MP3)</p>
+  <audio controls preload="none" src="clase_04_dialogo_pichasca.mp3"></audio>
+</div>
+
+<div class="dialogo">
+  <div class="turno r"><div class="quien">Camila</div><div class="dice">Good morning! Welcome to Pichasca.</div></div>
+  <div class="turno h"><div class="quien">Helen</div><div class="dice">Good morning! Is this the entrance?</div></div>
+  <div class="turno r"><div class="quien">Camila</div><div class="dice">Yes, it is. I'm Camila, the guide.</div></div>
+  <div class="turno b"><div class="quien">Robert</div><div class="dice">Nice to meet you, Camila. We're Helen and Robert.</div></div>
+  <div class="turno r"><div class="quien">Camila</div><div class="dice">Nice to meet you! Where are you from?</div></div>
+  <div class="turno b"><div class="quien">Robert</div><div class="dice">From the United States. What time do you open?</div></div>
+  <div class="turno r"><div class="quien">Camila</div><div class="dice">We open at nine and we close at half past five. We're open from Thursday to Sunday.</div></div>
+  <div class="turno h"><div class="quien">Helen</div><div class="dice">Perfect. Today is Thursday.</div></div>
+  <div class="turno r"><div class="quien">Camila</div><div class="dice">And the first guided walk starts at quarter past ten.</div></div>
+  <div class="turno h"><div class="quien">Helen</div><div class="dice">What time is it now?</div></div>
+  <div class="turno b"><div class="quien">Robert</div><div class="dice">It's twenty past nine. We have time.</div></div>
+  <div class="turno r"><div class="quien">Camila</div><div class="dice">Yes, you do. The walk to the Casa de Piedra takes fifty minutes.</div></div>
+  <div class="turno h"><div class="quien">Helen</div><div class="dice">Great. What time does the next walk start?</div></div>
+  <div class="turno r"><div class="quien">Camila</div><div class="dice">At half past twelve. We usually have two walks every day.</div></div>
+  <div class="turno h"><div class="quien">Helen</div><div class="dice">Quarter past ten is perfect for us.</div></div>
+  <div class="turno r"><div class="quien">Camila</div><div class="dice">Excellent. I always start with the fossil trees. They're eighty million years old.</div></div>
+  <div class="turno b"><div class="quien">Robert</div><div class="dice">Eighty million years! Do we need a ticket?</div></div>
+  <div class="turno r"><div class="quien">Camila</div><div class="dice">Yes, at the office. The office opens at nine and it closes at half past four.</div></div>
+  <div class="turno b"><div class="quien">Robert</div><div class="dice">OK. And what do you do after the walk?</div></div>
+  <div class="turno r"><div class="quien">Camila</div><div class="dice">I sometimes walk to the dinosaur trail with the group. It takes forty minutes.</div></div>
+  <div class="turno h"><div class="quien">Helen</div><div class="dice">We usually take a lot of photos!</div></div>
+  <div class="turno r"><div class="quien">Camila</div><div class="dice">Everyone does! But please don't touch the fossils.</div></div>
+  <div class="turno h"><div class="quien">Helen</div><div class="dice">Of course not. We always listen to the guide.</div></div>
+  <div class="turno r"><div class="quien">Camila</div><div class="dice">Thank you! And I never take a group without water.</div></div>
+  <div class="turno b"><div class="quien">Robert</div><div class="dice">See you at quarter past ten, Camila!</div></div>
+  <div class="turno r"><div class="quien">Camila</div><div class="dice">See you then. Have a good morning!</div></div>
+</div>
+
+<h2>Después de escuchar</h2>
+<ol class="preguntas">
+  <li>What time does the monument open?</li>
+  <li>Is it open on Monday?</li>
+  <li>What time does the first walk start?</li>
+  <li>How long does the walk take?</li>
+  <li>Where do Helen and Robert buy the tickets?</li>
+</ol>
+
+<div class="nota">
+  <b>Fíjate en tres cosas mientras escuchas.</b> Primero, cómo dice Camila el horario completo: <i>We open
+  at nine and we close at half past five</i>, y los días con <i>from Thursday to Sunday</i>. Segundo, la
+  ‑s de la rutina del lugar: <i>the walk starts</i>, <i>it takes fifty minutes</i>, <i>the office closes</i>.
+  Tercero, dónde pone el adverbio: <i>I always start…</i>, <i>we usually have…</i>, <i>I never take…</i>,
+  antes del verbo y no después.
+</div>
+
+<footer>
+  <p>Clase 04 · What Time Do You Open? · English for Tourism, Valle del Río Hurtado.<br>
+  Material del alumno: sin claves ni traducción. La gramática de la clase está en
+  <a href="gramatica_clase_04_hora_presente_simple.html">«The time, the present simple and frequency»</a>,
+  con 25 ejercicios.</p>
+</footer>
+
+</div>
+</body>
+</html>
