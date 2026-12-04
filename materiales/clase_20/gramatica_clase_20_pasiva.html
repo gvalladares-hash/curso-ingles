@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clase 20 · Passives and presentation</title>
+<style>
+  :root{
+    --verde:#1E4D33; --verde-caja:#245239; --terracota:#B04A28; --dorado:#C5A15A;
+    --papel:#FBF7EF; --papel2:#F3ECDD; --tinta:#1B2A22; --linea:#D9CFBC;
+    --ok:#2E7D4F; --mal:#B03A2E;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--papel2);color:var(--tinta);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-size:16px;line-height:1.55}
+  .page{max-width:1000px;margin:0 auto;background:var(--papel);padding:44px 56px 64px;box-shadow:0 2px 24px rgba(27,42,34,.12)}
+  header.top{border-bottom:3px double var(--dorado);padding-bottom:18px;margin-bottom:30px}
+  .eyebrow{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--terracota);font-weight:700}
+  h1{font-family:Georgia,"Times New Roman",serif;font-size:33px;line-height:1.12;margin:8px 0 6px;color:var(--verde);font-weight:400}
+  .sub{margin:0;color:#5A6B60;font-size:15px}
+  h2{font-family:Georgia,"Times New Roman",serif;font-size:24px;color:var(--verde);font-weight:400;
+     margin:38px 0 4px;padding-bottom:6px;border-bottom:1px solid var(--linea)}
+  h2 .num{color:var(--dorado);font-size:15px;letter-spacing:.1em;display:block;text-transform:uppercase;
+     font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-weight:700;margin-bottom:4px}
+  h3{font-size:16px;margin:22px 0 8px;color:var(--verde-caja)}
+  p{margin:10px 0}
+  .lead{font-size:17px;color:#3C4C42}
+  .tabla-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:14px 0}
+  table{border-collapse:collapse;width:100%;font-size:15px;background:#fff}
+  th,td{border:1px solid var(--linea);padding:9px 11px;text-align:left;vertical-align:top}
+  th{background:var(--verde-caja);color:#fff;font-weight:600;font-size:13px;letter-spacing:.04em;text-transform:uppercase}
+  tbody tr:nth-child(even){background:#FAF6ED}
+  .en{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;background:#F0E9D8;padding:1px 5px;border-radius:4px}
+  .caja{background:var(--papel2);border-left:4px solid var(--dorado);padding:14px 18px;margin:16px 0;font-size:15px}
+  .caja b{color:var(--verde-caja)}
+  .dos{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}
+  .tarjeta{background:#fff;border:1px solid var(--linea);padding:16px 18px}
+  .tarjeta h4{margin:0 0 6px;font-size:15px;color:var(--terracota);text-transform:uppercase;letter-spacing:.08em}
+  .item{background:#fff;border:1px solid var(--linea);padding:12px 14px;margin:10px 0}
+  .item.is-ok{border-color:var(--ok);background:#F2F8F4}
+  .item.is-mal{border-color:var(--mal);background:#FBF1F0}
+  .q{margin:0 0 8px;font-size:15.5px}
+  .q .n{color:var(--terracota);font-weight:700;margin-right:6px}
+  .fila{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  input[type=text],select{font-size:16px;padding:8px 10px;border:1px solid var(--linea);background:#fff;color:var(--tinta);border-radius:2px;min-width:150px}
+  input[type=text]{flex:1 1 200px}
+  select.ancho{min-width:100%;max-width:520px}
+  button{font-family:inherit;font-size:15px;padding:8px 16px;border:1px solid var(--verde);background:var(--verde);color:#fff;cursor:pointer;border-radius:2px}
+  button:hover{background:var(--verde-caja)}
+  button.sec{background:transparent;color:var(--verde)}
+  button.sec:hover{background:var(--papel2)}
+  .fb{font-size:14px;font-weight:600;min-height:20px}
+  .fb.ok{color:var(--ok)} .fb.mal{color:var(--mal)}
+  .marcador{position:sticky;top:0;background:var(--verde-caja);color:#fff;padding:10px 14px;font-size:14px;
+    display:flex;justify-content:space-between;align-items:center;z-index:5}
+  .marcador b{font-size:16px}
+  footer{border-top:1px solid var(--linea);margin-top:46px;padding-top:16px;font-size:13px;color:#6B7A70}
+  @media (max-width:760px){
+    .page{padding:26px 18px 44px}
+    h1{font-size:26px} h2{font-size:21px}
+    .dos{grid-template-columns:1fr}
+    body{font-size:15.5px}
+    .tabla-wrap table{min-width:520px}
+    th,td{padding:7px 9px}
+  }
+  @media print{
+    body{background:#fff}
+    .page{box-shadow:none;padding:0;max-width:none}
+    .marcador,.btnbar{display:none}
+    .item{break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+<div class="marcador">
+  <span>Clase 20 · práctica</span>
+  <span>Aciertos: <b id="score">0</b> / <b id="total">0</b></span>
+</div>
+
+<div class="page">
+
+<header class="top">
+  <p class="eyebrow">Clase 20 · Grammar</p>
+  <h1>Passives and presentation</h1>
+  <p class="sub">English for Tourism · B1 · Valle del Río Hurtado</p>
+</header>
+
+<p class="lead">En la feria final el producto importa más que quien lo hizo: «el queso se hace en Serón», «las
+uvas se cultivan junto al río». Para eso está la voz pasiva. Esta página la repasa, junto con el lenguaje
+de presentación del negocio, en veinticinco ejercicios que se corrigen solos. Los ejemplos son de la feria
+de cierre: el curso termina ahí.</p>
+
+<h2><span class="num">Parte 1 · la explicación</span>La voz pasiva</h2>
+
+<p>Se usa cuando importa más la acción o el producto que quien la hace. Se forma con <b>be + participio</b>.</p>
+
+<div class="tabla-wrap">
+<table>
+  <thead><tr><th>Tiempo</th><th>Forma</th><th>Ejemplo</th></tr></thead>
+  <tbody>
+    <tr><td>Presente</td><td class="en">is / are + participio</td><td class="en">The cheese is made in Serón.</td></tr>
+    <tr><td>Presente plural</td><td class="en">are + participio</td><td class="en">The grapes are grown near the river.</td></tr>
+    <tr><td>Pasado</td><td class="en">was / were + participio</td><td class="en">The menu was written by the restaurant.</td></tr>
+    <tr><td>Con agente</td><td class="en">by + persona</td><td class="en">The tour is guided by Nicolás.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="caja">
+  <b>Activa y pasiva dicen lo mismo con otro foco:</b> <span class="en">The family makes the cheese</span> →
+  <span class="en">The cheese is made by the family</span>. En la feria conviene la pasiva: el visitante
+  pregunta por el producto, no por la persona.
+</div>
+
+<h2><span class="num">Parte 2</span>Made in, grown in, served with</h2>
+
+<div class="dos">
+  <div class="tarjeta">
+    <h4>El origen</h4>
+    <p class="en">made in Serón</p>
+    <p class="en">grown in the valley</p>
+    <p class="en">picked in March</p>
+    <p class="en">produced by the family</p>
+  </div>
+  <div class="tarjeta">
+    <h4>El modo</h4>
+    <p class="en">served with honey</p>
+    <p class="en">made by hand</p>
+    <p class="en">written in English</p>
+    <p class="en">guided by a local guide</p>
+  </div>
+</div>
+
+<h2><span class="num">Parte 3</span>Presentar el negocio</h2>
+
+<div class="tabla-wrap">
+<table>
+  <thead><tr><th>Frase</th><th>Para qué</th></tr></thead>
+  <tbody>
+    <tr><td class="en">Welcome to our fair.</td><td>abrir</td></tr>
+    <tr><td class="en">This is my family's work.</td><td>presentar el oficio</td></tr>
+    <tr><td class="en">All the dishes are made with local products.</td><td>explicar el producto</td></tr>
+    <tr><td class="en">We're proud of it.</td><td>cerrar con orgullo</td></tr>
+    <tr><td class="en">Thank you for having me.</td><td>agradecer la visita</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="caja">
+  <b>La pasiva sin agente es más cortés en la feria:</b> <span class="en">the menu was written by the
+  restaurant</span> reconoce el trabajo; <span class="en">the cheese is made here</span> no necesita dueño.
+</div>
+
+<h2><span class="num">Parte 4 · práctica</span>Veinticinco ejercicios</h2>
+<p>Elige o escribe tu respuesta y aprieta <b>Comprobar</b>. Si está mal, puedes intentarlo otra vez.</p>
+
+<h3>Ejercicio 1 · Pasiva en presente</h3>
+<div class="item" data-answer="is">
+  <p class="q"><span class="n">1</span>The cheese ______ made in Serón.</p>
+  <div class="fila"><input type="text" class="campo" placeholder="is / are" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="are">
+  <p class="q"><span class="n">2</span>The grapes ______ grown near the river.</p>
+  <div class="fila"><input type="text" class="campo" placeholder="is / are" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="is">
+  <p class="q"><span class="n">3</span>It ______ served with honey from the valley.</p>
+  <div class="fila"><input type="text" class="campo" placeholder="is / are" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="are">
+  <p class="q"><span class="n">4</span>All the dishes ______ made with local products.</p>
+  <div class="fila"><input type="text" class="campo" placeholder="is / are" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="is">
+  <p class="q"><span class="n">5</span>The seal ______ given to businesses that welcome visitors.</p>
+  <div class="fila"><input type="text" class="campo" placeholder="is / are" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+
+<h3>Ejercicio 2 · Pasiva en pasado</h3>
+<div class="item" data-answer="was">
+  <p class="q"><span class="n">6</span>The menu ______ written by the restaurant of Serón.</p>
+  <div class="fila"><select class="campo"><option value="">—</option><option>was</option><option>were</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="were">
+  <p class="q"><span class="n">7</span>The certificates ______ given at the end.</p>
+  <div class="fila"><select class="campo"><option value="">—</option><option>were</option><option>was</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="were">
+  <p class="q"><span class="n">8</span>The photos ______ taken by Kate.</p>
+  <div class="fila"><select class="campo"><option value="">—</option><option>were</option><option>was</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="was">
+  <p class="q"><span class="n">9</span>The tour ______ guided by Nicolás.</p>
+  <div class="fila"><select class="campo"><option value="">—</option><option>was</option><option>were</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="was">
+  <p class="q"><span class="n">10</span>The course ______ designed for the valley.</p>
+  <div class="fila"><select class="campo"><option value="">—</option><option>was</option><option>were</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+
+<h3>Ejercicio 3 · De activa a pasiva</h3>
+<div class="item" data-answer="are grown">
+  <p class="q"><span class="n">11</span>"They grow the grapes near the river." → The grapes ______ near the river.</p>
+  <div class="fila"><select class="campo ancho"><option value="">—</option><option>are grown</option><option>are growing</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="was made">
+  <p class="q"><span class="n">12</span>"Someone made the cheese in Serón." → The cheese ______ in Serón.</p>
+  <div class="fila"><select class="campo ancho"><option value="">—</option><option>was made</option><option>is making</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="is served">
+  <p class="q"><span class="n">13</span>"They serve it with honey." → It ______ with honey.</p>
+  <div class="fila"><select class="campo ancho"><option value="">—</option><option>is served</option><option>is serving</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="is guided">
+  <p class="q"><span class="n">14</span>"Nicolás guides the tour." → The tour ______ by Nicolás.</p>
+  <div class="fila"><select class="campo ancho"><option value="">—</option><option>is guided</option><option>was guide</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="were picked">
+  <p class="q"><span class="n">15</span>"They picked the grapes in March." → The grapes ______ in March.</p>
+  <div class="fila"><select class="campo ancho"><option value="">—</option><option>were picked</option><option>were picking</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+
+<h3>Ejercicio 4 · El agente</h3>
+<div class="item" data-answer="by">
+  <p class="q"><span class="n">16</span>The menu was written ______ the restaurant.</p>
+  <div class="fila"><input type="text" class="campo" placeholder="preposición" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="by">
+  <p class="q"><span class="n">17</span>The tour is guided ______ Nicolás.</p>
+  <div class="fila"><input type="text" class="campo" placeholder="preposición" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="by">
+  <p class="q"><span class="n">18</span>The photos were taken ______ Kate.</p>
+  <div class="fila"><input type="text" class="campo" placeholder="preposición" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="in">
+  <p class="q"><span class="n">19</span>The cheese is made ______ Serón.</p>
+  <div class="fila"><input type="text" class="campo" placeholder="preposición de lugar" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="with">
+  <p class="q"><span class="n">20</span>It's served ______ honey.</p>
+  <div class="fila"><input type="text" class="campo" placeholder="preposición" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+
+<h3>Ejercicio 5 · El vocabulario de la feria</h3>
+<div class="item" data-answer="welcome">
+  <p class="q"><span class="n">21</span>______ to our fair! (bienvenidos)</p>
+  <div class="fila"><input type="text" class="campo" placeholder="palabra" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="proud">
+  <p class="q"><span class="n">22</span>We're ______ of it. (orgullosos)</p>
+  <div class="fila"><input type="text" class="campo" placeholder="adjetivo" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="heritage">
+  <p class="q"><span class="n">23</span>El patrimonio del valle.</p>
+  <div class="fila"><input type="text" class="campo" placeholder="sustantivo" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="seal">
+  <p class="q"><span class="n">24</span>El sello English-friendly.</p>
+  <div class="fila"><input type="text" class="campo" placeholder="sustantivo" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="together">
+  <p class="q"><span class="n">25</span>We did it ______. (juntos)</p>
+  <div class="fila"><input type="text" class="campo" placeholder="palabra" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+
+<div class="btnbar" style="margin:26px 0 0">
+  <button class="sec" id="reiniciar">Reiniciar la práctica</button>
+</div>
+
+<h2><span class="num">Para seguir practicando</span>El diálogo de la clase</h2>
+<p>En la página del diálogo está la feria final: Camila recibe a Kate, Nicolás presenta el oficio de su
+familia y el recorrido termina con el certificado y el sello English-friendly, con el audio y el video para
+escucharlo otra vez.</p>
+
+<footer>
+  <p>Clase 20 · Welcome the World · English for Tourism, Valle del Río Hurtado.<br>
+  Este material es del alumno: no incluye las claves. Si una respuesta no te cuadra, vuelve a la tabla
+  de la parte 1 y compárala con tu oración.</p>
+</footer>
+
+</div>
+
+<script>
+(function(){
+  var items = Array.prototype.slice.call(document.querySelectorAll('.item'));
+  var scoreEl = document.getElementById('score');
+  document.getElementById('total').textContent = items.length;
+
+  function norm(s){
+    return (s || '').toLowerCase().replace(/[’‘`]/g, "'").replace(/[.,!?¿¡]/g, '').replace(/\s+/g, ' ').trim();
+  }
+  function actualizar(){
+    scoreEl.textContent = items.filter(function(i){ return i.classList.contains('is-ok'); }).length;
+  }
+  items.forEach(function(item){
+    var campo = item.querySelector('.campo');
+    var boton = item.querySelector('.check');
+    var fb = item.querySelector('.fb');
+    boton.addEventListener('click', function(){
+      var respuestas = item.getAttribute('data-answer').split('|').map(norm);
+      var valor = norm(campo.value);
+      item.classList.remove('is-ok','is-mal');
+      if (!valor){
+        fb.className = 'fb mal'; fb.textContent = 'Escribe o elige una respuesta.'; return;
+      }
+      if (respuestas.indexOf(valor) !== -1){
+        item.classList.add('is-ok');
+        fb.className = 'fb ok'; fb.textContent = '✓ Correcto';
+        campo.disabled = true; boton.disabled = true;
+      } else {
+        item.classList.add('is-mal');
+        fb.className = 'fb mal'; fb.textContent = '✗ Todavía no. Revisa la tabla y prueba otra vez.';
+      }
+      actualizar();
+    });
+    campo.addEventListener('keydown', function(e){
+      if (e.key === 'Enter'){ e.preventDefault(); boton.click(); }
+    });
+  });
+  document.getElementById('reiniciar').addEventListener('click', function(){
+    items.forEach(function(item){
+      item.classList.remove('is-ok','is-mal');
+      var campo = item.querySelector('.campo');
+      var boton = item.querySelector('.check');
+      campo.disabled = false; boton.disabled = false; campo.value = '';
+      var fb = item.querySelector('.fb'); fb.textContent = ''; fb.className = 'fb';
+    });
+    actualizar();
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
