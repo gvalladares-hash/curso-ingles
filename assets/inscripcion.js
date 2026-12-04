@@ -363,7 +363,7 @@ function iniciarFormulario() {
     }
 
     const registro = {
-      fecha: new Date().toLocaleString("es-CL", { dateStyle: "short", timeStyle: "short" }),
+      fecha: new Date().toISOString(),
       nombre: datos.nombre.trim(),
       grupo: grupo,
       negocio: datos.negocio.trim(),
