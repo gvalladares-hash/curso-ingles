@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clase 08 · Ingredients, quantities and restrictions</title>
+<style>
+  :root{
+    --verde:#1E4D33; --verde-caja:#245239; --terracota:#B04A28; --dorado:#C5A15A;
+    --papel:#FBF7EF; --papel2:#F3ECDD; --tinta:#1B2A22; --linea:#D9CFBC;
+    --ok:#2E7D4F; --mal:#B03A2E;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--papel2);color:var(--tinta);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-size:16px;line-height:1.55}
+  .page{max-width:1000px;margin:0 auto;background:var(--papel);padding:44px 56px 64px;box-shadow:0 2px 24px rgba(27,42,34,.12)}
+  header.top{border-bottom:3px double var(--dorado);padding-bottom:18px;margin-bottom:30px}
+  .eyebrow{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--terracota);font-weight:700}
+  h1{font-family:Georgia,"Times New Roman",serif;font-size:33px;line-height:1.12;margin:8px 0 6px;color:var(--verde);font-weight:400}
+  .sub{margin:0;color:#5A6B60;font-size:15px}
+  h2{font-family:Georgia,"Times New Roman",serif;font-size:24px;color:var(--verde);font-weight:400;
+     margin:38px 0 4px;padding-bottom:6px;border-bottom:1px solid var(--linea)}
+  h2 .num{color:var(--dorado);font-size:15px;letter-spacing:.1em;display:block;text-transform:uppercase;
+     font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-weight:700;margin-bottom:4px}
+  h3{font-size:16px;margin:22px 0 8px;color:var(--verde-caja)}
+  p{margin:10px 0}
+  .lead{font-size:17px;color:#3C4C42}
+  .tabla-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:14px 0}
+  table{border-collapse:collapse;width:100%;font-size:15px;background:#fff}
+  th,td{border:1px solid var(--linea);padding:9px 11px;text-align:left;vertical-align:top}
+  th{background:var(--verde-caja);color:#fff;font-weight:600;font-size:13px;letter-spacing:.04em;text-transform:uppercase}
+  tbody tr:nth-child(even){background:#FAF6ED}
+  .en{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;background:#F0E9D8;padding:1px 5px;border-radius:4px}
+  .caja{background:var(--papel2);border-left:4px solid var(--dorado);padding:14px 18px;margin:16px 0;font-size:15px}
+  .caja b{color:var(--verde-caja)}
+  .dos{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}
+  .tarjeta{background:#fff;border:1px solid var(--linea);padding:16px 18px}
+  .tarjeta h4{margin:0 0 6px;font-size:15px;color:var(--terracota);text-transform:uppercase;letter-spacing:.08em}
+  .item{background:#fff;border:1px solid var(--linea);padding:12px 14px;margin:10px 0}
+  .item.is-ok{border-color:var(--ok);background:#F2F8F4}
+  .item.is-mal{border-color:var(--mal);background:#FBF1F0}
+  .q{margin:0 0 8px;font-size:15.5px}
+  .q .n{color:var(--terracota);font-weight:700;margin-right:6px}
+  .fila{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  input[type=text],select{font-size:16px;padding:8px 10px;border:1px solid var(--linea);background:#fff;color:var(--tinta);border-radius:2px;min-width:150px}
+  input[type=text]{flex:1 1 200px}
+  select.ancho{min-width:100%;max-width:520px}
+  button{font-family:inherit;font-size:15px;padding:8px 16px;border:1px solid var(--verde);background:var(--verde);color:#fff;cursor:pointer;border-radius:2px}
+  button:hover{background:var(--verde-caja)}
+  button.sec{background:transparent;color:var(--verde)}
+  button.sec:hover{background:var(--papel2)}
+  .fb{font-size:14px;font-weight:600;min-height:20px}
+  .fb.ok{color:var(--ok)} .fb.mal{color:var(--mal)}
+  .marcador{position:sticky;top:0;background:var(--verde-caja);color:#fff;padding:10px 14px;font-size:14px;
+    display:flex;justify-content:space-between;align-items:center;z-index:5}
+  .marcador b{font-size:16px}
+  footer{border-top:1px solid var(--linea);margin-top:46px;padding-top:16px;font-size:13px;color:#6B7A70}
+  @media (max-width:760px){
+    .page{padding:26px 18px 44px}
+    h1{font-size:26px} h2{font-size:21px}
+    .dos{grid-template-columns:1fr}
+    body{font-size:15.5px}
+    .tabla-wrap table{min-width:520px}
+    th,td{padding:7px 9px}
+  }
+  @media print{
+    body{background:#fff}
+    .page{box-shadow:none;padding:0;max-width:none}
+    .marcador,.btnbar{display:none}
+    .item{break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+<div class="marcador">
+  <span>Clase 08 · práctica</span>
+  <span>Aciertos: <b id="score">0</b> / <b id="total">0</b></span>
+</div>
+
+<div class="page">
+
+<header class="top">
+  <p class="eyebrow">Clase 08 · Grammar</p>
+  <h1>Ingredients, quantities and restrictions</h1>
+  <p class="sub">English for Tourism · A1+ · Valle del Río Hurtado</p>
+</header>
+
+<p class="lead">Cuando un visitante dice «no puedo comer esto», la respuesta tiene que ser rápida y exacta:
+qué lleva el plato, cuánta azúcar, cuántas empanadas y si se puede hacer sin cebolla. Esta página tiene
+las piezas —<i>some / any</i>, <i>How much / How many</i>, <i>a little / a lot of</i>, <i>without</i>— y
+veinticinco ejercicios que se corrigen solos. Los ejemplos son de la cocina de Samo Alto: la clase empieza
+ahí.</p>
+
+<h2><span class="num">Parte 1 · la explicación</span>Lo que se cuenta y lo que no</h2>
+
+<p>Unos alimentos se cuentan uno por uno (<b>empanadas, onions, eggs</b>) y otros se miden (<b>sugar,
+flour, milk, water</b>). Esa diferencia decide qué palabra usar.</p>
+
+<div class="tabla-wrap">
+<table>
+  <thead><tr><th>Tipo</th><th>Qué se usa</th><th>Ejemplo</th></tr></thead>
+  <tbody>
+    <tr><td>Se cuenta, singular</td><td class="en">a / an</td><td class="en">an empanada · a tomato</td></tr>
+    <tr><td>Se cuenta, plural</td><td class="en">número, some, any, a few</td><td class="en">three onions · some onions · a few eggs</td></tr>
+    <tr><td>No se cuenta</td><td class="en">some, any, a little, a lot of</td><td class="en">some sugar · a little salt · a lot of work</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="caja">
+  <b>Some en afirmativas, any en negativas y preguntas:</b> <span class="en">There are some onions.</span> ·
+  <span class="en">Are there any onions?</span> · <span class="en">There isn't any sugar.</span>
+</div>
+
+<h2><span class="num">Parte 2</span>How much y How many</h2>
+
+<div class="dos">
+  <div class="tarjeta">
+    <h4>How much…? → lo que no se cuenta</h4>
+    <p class="en">How much sugar is there?</p>
+    <p class="en">How much milk do you need?</p>
+    <p class="en">How much is the cazuela?</p>
+  </div>
+  <div class="tarjeta">
+    <h4>How many…? → lo que se cuenta</h4>
+    <p class="en">How many empanadas are there?</p>
+    <p class="en">How many colours do you have?</p>
+    <p class="en">How many people are coming?</p>
+  </div>
+</div>
+
+<div class="caja">
+  <b>How much + is</b> también sirve para el precio: <span class="en">How much is it?</span> Y la respuesta
+  lleva <b>a little</b> o <b>a lot of</b>: <span class="en">a little sugar on top</span> ·
+  <span class="en">a lot of vegetables</span>.
+</div>
+
+<h2><span class="num">Parte 3</span>Pedir sin un ingrediente</h2>
+
+<div class="tabla-wrap">
+<table>
+  <thead><tr><th>Frase</th><th>Uso</th></tr></thead>
+  <tbody>
+    <tr><td class="en">without onions</td><td>sin cebolla: la más común en la mesa</td></tr>
+    <tr><td class="en">without sugar</td><td>sin azúcar</td></tr>
+    <tr><td class="en">without gas</td><td>agua sin gas (también <i>still</i>)</td></tr>
+    <tr><td class="en">gluten-free · sugar-free</td><td>sin gluten · sin azúcar, en productos envasados</td></tr>
+    <tr><td class="en">I can't eat wheat.</td><td>declarar la restricción con claridad</td></tr>
+    <tr><td class="en">It has… / It doesn't have…</td><td>describir los ingredientes</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="caja">
+  <b>Para la alergia se usa el verbo can:</b> <span class="en">I can't eat nuts.</span> ·
+  <span class="en">Can you make it without onions?</span> Es más claro que «I don't want», que suena a
+  preferencia y no a alergia.
+</div>
+
+<h2><span class="num">Parte 4</span>El vocabulario de los alérgenos</h2>
+
+<div class="tabla-wrap">
+<table>
+  <thead><tr><th>English</th><th>Español</th></tr></thead>
+  <tbody>
+    <tr><td class="en">allergy · allergic to…</td><td>alergia · alérgico a…</td></tr>
+    <tr><td class="en">gluten / wheat flour</td><td>gluten / harina de trigo</td></tr>
+    <tr><td class="en">milk · dairy · eggs</td><td>leche · lácteos · huevos</td></tr>
+    <tr><td class="en">nuts · shellfish</td><td>frutos secos · mariscos</td></tr>
+    <tr><td class="en">vegetarian · vegan</td><td>vegetariano · vegano</td></tr>
+    <tr><td class="en">spicy · soft</td><td>picante · suave</td></tr>
+    <tr><td class="en">ingredients</td><td>ingredientes</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2><span class="num">Parte 5 · práctica</span>Veinticinco ejercicios</h2>
+<p>Elige o escribe tu respuesta y aprieta <b>Comprobar</b>. Si está mal, puedes intentarlo otra vez.</p>
+
+<h3>Ejercicio 1 · some, any, a, an</h3>
+<div class="item" data-answer="any">
+  <p class="q"><span class="n">1</span>Is there ______ gluten in the bread?</p>
+  <div class="fila"><select class="campo"><option value="">—</option><option>some</option><option>any</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="some">
+  <p class="q"><span class="n">2</span>There are ______ onions in the cazuela.</p>
+  <div class="fila"><select class="campo"><option value="">—</option><option>some</option><option>any</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="a">
+  <p class="q"><span class="n">3</span>I'd like ______ glass of water, please.</p>
+  <div class="fila"><select class="campo"><option value="">—</option><option>a</option><option>an</option><option>some</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="any">
+  <p class="q"><span class="n">4</span>Do you have ______ vegetarian dishes?</p>
+  <div class="fila"><select class="campo"><option value="">—</option><option>some</option><option>any</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="any">
+  <p class="q"><span class="n">5</span>There isn't ______ sugar in the cazuela.</p>
+  <div class="fila"><select class="campo"><option value="">—</option><option>some</option><option>any</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+
+<h3>Ejercicio 2 · How much o How many</h3>
+<div class="item" data-answer="how much">
+  <p class="q"><span class="n">6</span>______ sugar is there in the pastel?</p>
+  <div class="fila"><select class="campo"><option value="">—</option><option>How much</option><option>How many</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="how many">
+  <p class="q"><span class="n">7</span>______ empanadas are there in a portion?</p>
+  <div class="fila"><select class="campo"><option value="">—</option><option>How much</option><option>How many</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="how much">
+  <p class="q"><span class="n">8</span>______ milk do you need for the pastel?</p>
+  <div class="fila"><select class="campo"><option value="">—</option><option>How much</option><option>How many</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="how many">
+  <p class="q"><span class="n">9</span>______ colours do you have?</p>
+  <div class="fila"><select class="campo"><option value="">—</option><option>How much</option><option>How many</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="how much">
+  <p class="q"><span class="n">10</span>______ is the cazuela?</p>
+  <div class="fila"><select class="campo"><option value="">—</option><option>How much</option><option>How many</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+
+<h3>Ejercicio 3 · a little o a lot of</h3>
+<div class="item" data-answer="a little">
+  <p class="q"><span class="n">11</span>There is ______ sugar on top. (un poco)</p>
+  <div class="fila"><select class="campo"><option value="">—</option><option>a little</option><option>a lot of</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="a lot of">
+  <p class="q"><span class="n">12</span>The cazuela has ______ vegetables. (muchas)</p>
+  <div class="fila"><select class="campo"><option value="">—</option><option>a little</option><option>a lot of</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="a little">
+  <p class="q"><span class="n">13</span>I have ______ time this morning. (poco)</p>
+  <div class="fila"><select class="campo"><option value="">—</option><option>a little</option><option>a lot of</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="a lot of">
+  <p class="q"><span class="n">14</span>There are ______ tourists at the fair. (muchos)</p>
+  <div class="fila"><select class="campo"><option value="">—</option><option>a little</option><option>a lot of</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="a little">
+  <p class="q"><span class="n">15</span>We need ______ salt for the cazuela. (un poco)</p>
+  <div class="fila"><select class="campo"><option value="">—</option><option>a little</option><option>a lot of</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+
+<h3>Ejercicio 4 · Do o Does</h3>
+<div class="item" data-answer="does">
+  <p class="q"><span class="n">16</span>______ the pastel have sugar?</p>
+  <div class="fila"><input type="text" class="campo" placeholder="do / does" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="do">
+  <p class="q"><span class="n">17</span>______ you have any gluten-free bread?</p>
+  <div class="fila"><input type="text" class="campo" placeholder="do / does" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="does">
+  <p class="q"><span class="n">18</span>______ the salad have onions?</p>
+  <div class="fila"><input type="text" class="campo" placeholder="do / does" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="do">
+  <p class="q"><span class="n">19</span>______ they have any vegetarian dishes?</p>
+  <div class="fila"><input type="text" class="campo" placeholder="do / does" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="do">
+  <p class="q"><span class="n">20</span>______ we need to ask the kitchen?</p>
+  <div class="fila"><input type="text" class="campo" placeholder="do / does" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+
+<h3>Ejercicio 5 · La palabra que falta</h3>
+<div class="item" data-answer="without">
+  <p class="q"><span class="n">21</span>______ onions, please. (sin)</p>
+  <div class="fila"><input type="text" class="campo" placeholder="preposición" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="gluten">
+  <p class="q"><span class="n">22</span>The bread is ______-free. (sin gluten)</p>
+  <div class="fila"><input type="text" class="campo" placeholder="palabra" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="spicy">
+  <p class="q"><span class="n">23</span>Is the cheese ______? (picante)</p>
+  <div class="fila"><input type="text" class="campo" placeholder="adjetivo" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="allergy">
+  <p class="q"><span class="n">24</span>I have an ______ to wheat. (alergia)</p>
+  <div class="fila"><input type="text" class="campo" placeholder="sustantivo" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="pumpkin">
+  <p class="q"><span class="n">25</span>It has chicken, potato and ______. (zapallo)</p>
+  <div class="fila"><input type="text" class="campo" placeholder="verdura" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+
+<div class="btnbar" style="margin:26px 0 0">
+  <button class="sec" id="reiniciar">Reiniciar la práctica</button>
+</div>
+
+<h2><span class="num">Para seguir practicando</span>El diálogo de la clase</h2>
+<p>En la página del diálogo está Helen en el restaurante de Elba, preguntando qué lleva cada plato y
+pidiendo la cazuela sin cebolla, con el audio y el video para escucharlo otra vez.</p>
+
+<footer>
+  <p>Clase 08 · No Onions, Please · English for Tourism, Valle del Río Hurtado.<br>
+  Este material es del alumno: no incluye las claves. Si una respuesta no te cuadra, vuelve a la tabla
+  de la parte 1 y compárala con tu oración.</p>
+</footer>
+
+</div>
+
+<script>
+(function(){
+  var items = Array.prototype.slice.call(document.querySelectorAll('.item'));
+  var scoreEl = document.getElementById('score');
+  document.getElementById('total').textContent = items.length;
+
+  function norm(s){
+    return (s || '').toLowerCase().replace(/[’‘`]/g, "'").replace(/[.,!?¿¡]/g, '').replace(/\s+/g, ' ').trim();
+  }
+  function actualizar(){
+    scoreEl.textContent = items.filter(function(i){ return i.classList.contains('is-ok'); }).length;
+  }
+  items.forEach(function(item){
+    var campo = item.querySelector('.campo');
+    var boton = item.querySelector('.check');
+    var fb = item.querySelector('.fb');
+    boton.addEventListener('click', function(){
+      var respuestas = item.getAttribute('data-answer').split('|').map(norm);
+      var valor = norm(campo.value);
+      item.classList.remove('is-ok','is-mal');
+      if (!valor){
+        fb.className = 'fb mal'; fb.textContent = 'Escribe o elige una respuesta.'; return;
+      }
+      if (respuestas.indexOf(valor) !== -1){
+        item.classList.add('is-ok');
+        fb.className = 'fb ok'; fb.textContent = '✓ Correcto';
+        campo.disabled = true; boton.disabled = true;
+      } else {
+        item.classList.add('is-mal');
+        fb.className = 'fb mal'; fb.textContent = '✗ Todavía no. Revisa la tabla y prueba otra vez.';
+      }
+      actualizar();
+    });
+    campo.addEventListener('keydown', function(e){
+      if (e.key === 'Enter'){ e.preventDefault(); boton.click(); }
+    });
+  });
+  document.getElementById('reiniciar').addEventListener('click', function(){
+    items.forEach(function(item){
+      item.classList.remove('is-ok','is-mal');
+      var campo = item.querySelector('.campo');
+      var boton = item.querySelector('.check');
+      campo.disabled = false; boton.disabled = false; campo.value = '';
+      var fb = item.querySelector('.fb'); fb.textContent = ''; fb.className = 'fb';
+    });
+    actualizar();
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>

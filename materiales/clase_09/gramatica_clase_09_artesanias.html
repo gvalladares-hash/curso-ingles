@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clase 09 · Made of, quantities and describing</title>
+<style>
+  :root{
+    --verde:#1E4D33; --verde-caja:#245239; --terracota:#B04A28; --dorado:#C5A15A;
+    --papel:#FBF7EF; --papel2:#F3ECDD; --tinta:#1B2A22; --linea:#D9CFBC;
+    --ok:#2E7D4F; --mal:#B03A2E;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--papel2);color:var(--tinta);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-size:16px;line-height:1.55}
+  .page{max-width:1000px;margin:0 auto;background:var(--papel);padding:44px 56px 64px;box-shadow:0 2px 24px rgba(27,42,34,.12)}
+  header.top{border-bottom:3px double var(--dorado);padding-bottom:18px;margin-bottom:30px}
+  .eyebrow{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--terracota);font-weight:700}
+  h1{font-family:Georgia,"Times New Roman",serif;font-size:33px;line-height:1.12;margin:8px 0 6px;color:var(--verde);font-weight:400}
+  .sub{margin:0;color:#5A6B60;font-size:15px}
+  h2{font-family:Georgia,"Times New Roman",serif;font-size:24px;color:var(--verde);font-weight:400;
+     margin:38px 0 4px;padding-bottom:6px;border-bottom:1px solid var(--linea)}
+  h2 .num{color:var(--dorado);font-size:15px;letter-spacing:.1em;display:block;text-transform:uppercase;
+     font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-weight:700;margin-bottom:4px}
+  h3{font-size:16px;margin:22px 0 8px;color:var(--verde-caja)}
+  p{margin:10px 0}
+  .lead{font-size:17px;color:#3C4C42}
+  .tabla-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:14px 0}
+  table{border-collapse:collapse;width:100%;font-size:15px;background:#fff}
+  th,td{border:1px solid var(--linea);padding:9px 11px;text-align:left;vertical-align:top}
+  th{background:var(--verde-caja);color:#fff;font-weight:600;font-size:13px;letter-spacing:.04em;text-transform:uppercase}
+  tbody tr:nth-child(even){background:#FAF6ED}
+  .en{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;background:#F0E9D8;padding:1px 5px;border-radius:4px}
+  .caja{background:var(--papel2);border-left:4px solid var(--dorado);padding:14px 18px;margin:16px 0;font-size:15px}
+  .caja b{color:var(--verde-caja)}
+  .dos{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}
+  .tarjeta{background:#fff;border:1px solid var(--linea);padding:16px 18px}
+  .tarjeta h4{margin:0 0 6px;font-size:15px;color:var(--terracota);text-transform:uppercase;letter-spacing:.08em}
+  .item{background:#fff;border:1px solid var(--linea);padding:12px 14px;margin:10px 0}
+  .item.is-ok{border-color:var(--ok);background:#F2F8F4}
+  .item.is-mal{border-color:var(--mal);background:#FBF1F0}
+  .q{margin:0 0 8px;font-size:15.5px}
+  .q .n{color:var(--terracota);font-weight:700;margin-right:6px}
+  .fila{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  input[type=text],select{font-size:16px;padding:8px 10px;border:1px solid var(--linea);background:#fff;color:var(--tinta);border-radius:2px;min-width:150px}
+  input[type=text]{flex:1 1 200px}
+  select.ancho{min-width:100%;max-width:520px}
+  button{font-family:inherit;font-size:15px;padding:8px 16px;border:1px solid var(--verde);background:var(--verde);color:#fff;cursor:pointer;border-radius:2px}
+  button:hover{background:var(--verde-caja)}
+  button.sec{background:transparent;color:var(--verde)}
+  button.sec:hover{background:var(--papel2)}
+  .fb{font-size:14px;font-weight:600;min-height:20px}
+  .fb.ok{color:var(--ok)} .fb.mal{color:var(--mal)}
+  .marcador{position:sticky;top:0;background:var(--verde-caja);color:#fff;padding:10px 14px;font-size:14px;
+    display:flex;justify-content:space-between;align-items:center;z-index:5}
+  .marcador b{font-size:16px}
+  footer{border-top:1px solid var(--linea);margin-top:46px;padding-top:16px;font-size:13px;color:#6B7A70}
+  @media (max-width:760px){
+    .page{padding:26px 18px 44px}
+    h1{font-size:26px} h2{font-size:21px}
+    .dos{grid-template-columns:1fr}
+    body{font-size:15.5px}
+    .tabla-wrap table{min-width:520px}
+    th,td{padding:7px 9px}
+  }
+  @media print{
+    body{background:#fff}
+    .page{box-shadow:none;padding:0;max-width:none}
+    .marcador,.btnbar{display:none}
+    .item{break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+<div class="marcador">
+  <span>Clase 09 · práctica</span>
+  <span>Aciertos: <b id="score">0</b> / <b id="total">0</b></span>
+</div>
+
+<div class="page">
+
+<header class="top">
+  <p class="eyebrow">Clase 09 · Grammar</p>
+  <h1>Made of, quantities and describing</h1>
+  <p class="sub">English for Tourism · A1+ · Valle del Río Hurtado</p>
+</header>
+
+<p class="lead">En un puesto de feria, el visitante quiere saber de qué está hecho, quién lo hizo, cuánto
+cuesta y si hay más colores. Esta página tiene las cuatro piezas —<i>made of</i>, el orden de los
+adjetivos, el presente continuo para mostrar lo que se está haciendo y los cuantificadores— con
+veinticinco ejercicios que se corrigen solos. Los ejemplos son del puesto de Margarita en la feria de Samo
+Alto: la clase empieza ahí.</p>
+
+<h2><span class="num">Parte 1 · la explicación</span>Made of</h2>
+
+<p><b>Made of</b> dice el material; <b>made in</b> dice el lugar.</p>
+
+<div class="tabla-wrap">
+<table>
+  <thead><tr><th>Frase</th><th>Qué responde</th><th>Ejemplo</th></tr></thead>
+  <tbody>
+    <tr><td class="en">What is it made of?</td><td>el material</td><td class="en">It's made of stone and silver.</td></tr>
+    <tr><td class="en">It's made of wood.</td><td>singular</td><td class="en">This bowl is made of wood.</td></tr>
+    <tr><td class="en">They're made of wool.</td><td>plural</td><td class="en">These hats are made of wool.</td></tr>
+    <tr><td class="en">Made in Chile.</td><td>el lugar</td><td class="en">Made in the valley, in Chile.</td></tr>
+    <tr><td class="en">Handmade.</td><td>el modo</td><td class="en">It's handmade: one by one.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="caja">
+  <b>El material no lleva artículo ni plural:</b> <span class="en">made of stone</span>, nunca «made of the
+  stones». Y el pronombre concuerda: <span class="en">It's made of stone</span> ·
+  <span class="en">They're made of stone</span>.
+</div>
+
+<h2><span class="num">Parte 2</span>El orden de los adjetivos</h2>
+
+<p>Cuando hay dos o tres adjetivos, van en este orden: <b>opinión → tamaño → material → sustantivo</b>.
+En la práctica, si dudas, el material va siempre pegado al sustantivo.</p>
+
+<div class="tabla-wrap">
+<table>
+  <thead><tr><th>Opinión</th><th>Tamaño</th><th>Material</th><th>Sustantivo</th></tr></thead>
+  <tbody>
+    <tr><td class="en">beautiful</td><td class="en">small</td><td class="en">stone</td><td class="en">necklace</td></tr>
+    <tr><td class="en">lovely</td><td class="en">little</td><td class="en">wooden</td><td class="en">bowl</td></tr>
+    <tr><td class="en">handmade</td><td class="en">large</td><td class="en">wool</td><td class="en">blanket</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="caja">
+  <b>Un truco para la feria:</b> el visitante casi siempre pide <span class="en">a beautiful small stone
+  necklace</span> o <span class="en">a small wooden bowl</span>. Con esas dos fórmulas se resuelve casi
+  todo el puesto.
+</div>
+
+<h2><span class="num">Parte 3</span>El presente continuo al mostrar</h2>
+
+<p>Se usa para lo que está pasando ahora: para mostrar el oficio mientras se trabaja, o para decir que no
+se puede atender en ese momento.</p>
+
+<div class="tabla-wrap">
+<table>
+  <thead><tr><th>Persona</th><th>Forma</th><th>Ejemplo</th></tr></thead>
+  <tbody>
+    <tr><td>I</td><td class="en">am / 'm + -ing</td><td class="en">I'm making a bracelet now.</td></tr>
+    <tr><td>he / she / it</td><td class="en">is + -ing</td><td class="en">She's working on a necklace.</td></tr>
+    <tr><td>you / we / they</td><td class="en">are + -ing</td><td class="en">We're selling at the fair today.</td></tr>
+    <tr><td>Pregunta</td><td class="en">Are you + -ing…?</td><td class="en">Are you working today?</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="caja">
+  <b>Contraste útil:</b> <span class="en">I make necklaces</span> (mi oficio, siempre) ·
+  <span class="en">I'm making a necklace</span> (ahora, en este momento). Las dos son correctas y dicen
+  cosas distintas.
+</div>
+
+<h2><span class="num">Parte 4</span>Los cuantificadores del puesto</h2>
+
+<div class="tabla-wrap">
+<table>
+  <thead><tr><th>Cuantificador</th><th>Con qué va</th><th>Ejemplo</th></tr></thead>
+  <tbody>
+    <tr><td class="en">a few</td><td>plural contable</td><td class="en">a few earrings</td></tr>
+    <tr><td class="en">a little</td><td>lo que no se cuenta</td><td class="en">a little honey</td></tr>
+    <tr><td class="en">a lot of</td><td>los dos</td><td class="en">a lot of work · a lot of tourists</td></tr>
+    <tr><td class="en">many / much</td><td>preguntas y negativas</td><td class="en">How many colours? · not much time</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="caja">
+  <b>En las respuestas afirmativas suena mejor</b> <span class="en">a lot of</span> que <i>much</i>:
+  <span class="en">We have a lot of colours</span>, no «We have much colours».
+</div>
+
+<h2><span class="num">Parte 4b</span>El precio justo</h2>
+
+<div class="tabla-wrap">
+<table>
+  <thead><tr><th>Frase</th><th>Uso</th></tr></thead>
+  <tbody>
+    <tr><td class="en">How much is it? / How much are they?</td><td>una pieza / varias</td></tr>
+    <tr><td class="en">Fifteen thousand pesos.</td><td>el precio completo, sin abreviar</td></tr>
+    <tr><td class="en">Eight thousand a pair.</td><td>por par o por kilo</td></tr>
+    <tr><td class="en">It's handmade.</td><td>justifica el precio</td></tr>
+    <tr><td class="en">by card / by transfer / cash</td><td>los medios de pago</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2><span class="num">Parte 5 · práctica</span>Veinticinco ejercicios</h2>
+<p>Elige o escribe tu respuesta y aprieta <b>Comprobar</b>. Si está mal, puedes intentarlo otra vez.</p>
+
+<h3>Ejercicio 1 · Made of</h3>
+<div class="item" data-answer="made">
+  <p class="q"><span class="n">1</span>What is it ______ of?</p>
+  <div class="fila"><input type="text" class="campo" placeholder="made / make" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="of">
+  <p class="q"><span class="n">2</span>It's made ______ stone and silver.</p>
+  <div class="fila"><input type="text" class="campo" placeholder="preposición" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="of">
+  <p class="q"><span class="n">3</span>These hats are made ______ wool.</p>
+  <div class="fila"><input type="text" class="campo" placeholder="preposición" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="stone">
+  <p class="q"><span class="n">4</span>It's made of ______ and silver. (piedra)</p>
+  <div class="fila"><input type="text" class="campo" placeholder="material" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="leather">
+  <p class="q"><span class="n">5</span>Is the bag made of ______? (cuero)</p>
+  <div class="fila"><input type="text" class="campo" placeholder="material" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+
+<h3>Ejercicio 2 · El orden de los adjetivos</h3>
+<div class="item" data-answer="a beautiful small stone necklace|beautiful small stone necklace">
+  <p class="q"><span class="n">6</span>Ordena: necklace / small / stone / beautiful (con artículo)</p>
+  <div class="fila"><input type="text" class="campo" placeholder="a … necklace" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="a small wooden bowl|small wooden bowl">
+  <p class="q"><span class="n">7</span>Ordena: bowl / wooden / small</p>
+  <div class="fila"><input type="text" class="campo" placeholder="a … bowl" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="beautiful|opinión">
+  <p class="q"><span class="n">8</span>______ small stone earrings. ¿Cuál de estos adjetivos va primero: beautiful, stone o small?</p>
+  <div class="fila"><input type="text" class="campo" placeholder="adjetivo" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="wool">
+  <p class="q"><span class="n">9</span>a large ______ blanket: el material va pegado al sustantivo. (lana)</p>
+  <div class="fila"><input type="text" class="campo" placeholder="material" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="handmade">
+  <p class="q"><span class="n">10</span>The word that means «hecho a mano»:</p>
+  <div class="fila"><input type="text" class="campo" placeholder="adjetivo" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+
+<h3>Ejercicio 3 · El presente continuo</h3>
+<div class="item" data-answer="'m|am">
+  <p class="q"><span class="n">11</span>I ______ making a bracelet now.</p>
+  <div class="fila"><input type="text" class="campo" placeholder="am / are" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="is">
+  <p class="q"><span class="n">12</span>She ______ working on a necklace.</p>
+  <div class="fila"><input type="text" class="campo" placeholder="is / are" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="are">
+  <p class="q"><span class="n">13</span>We ______ selling at the fair today.</p>
+  <div class="fila"><input type="text" class="campo" placeholder="is / are" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="are">
+  <p class="q"><span class="n">14</span>______ you working today?</p>
+  <div class="fila"><input type="text" class="campo" placeholder="Is / Are" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="making">
+  <p class="q"><span class="n">15</span>They are ______ bread in the kitchen. (haciendo)</p>
+  <div class="fila"><input type="text" class="campo" placeholder="verbo + ing" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+
+<h3>Ejercicio 4 · Los cuantificadores</h3>
+<div class="item" data-answer="few">
+  <p class="q"><span class="n">16</span>Do you have any small earrings? — Yes, I have a ______.</p>
+  <div class="fila"><select class="campo"><option value="">—</option><option>few</option><option>little</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="a lot of">
+  <p class="q"><span class="n">17</span>There are ______ tourists at the fair today.</p>
+  <div class="fila"><select class="campo"><option value="">—</option><option>a lot of</option><option>much</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="much">
+  <p class="q"><span class="n">18</span>I don't have ______ time this morning.</p>
+  <div class="fila"><select class="campo"><option value="">—</option><option>much</option><option>many</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="many">
+  <p class="q"><span class="n">19</span>How ______ colours do you have?</p>
+  <div class="fila"><select class="campo"><option value="">—</option><option>many</option><option>much</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="little">
+  <p class="q"><span class="n">20</span>There is a ______ honey on the cheese.</p>
+  <div class="fila"><select class="campo"><option value="">—</option><option>little</option><option>few</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+
+<h3>Ejercicio 5 · El precio y la venta</h3>
+<div class="item" data-answer="much">
+  <p class="q"><span class="n">21</span>How ______ is this necklace?</p>
+  <div class="fila"><input type="text" class="campo" placeholder="much / many" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="pair">
+  <p class="q"><span class="n">22</span>Eight thousand pesos a ______. (par)</p>
+  <div class="fila"><input type="text" class="campo" placeholder="sustantivo" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="by">
+  <p class="q"><span class="n">23</span>Can I pay ______ card?</p>
+  <div class="fila"><input type="text" class="campo" placeholder="preposición" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="coming">
+  <p class="q"><span class="n">24</span>We're ______ back next week. (volviendo)</p>
+  <div class="fila"><input type="text" class="campo" placeholder="verbo + ing" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="choice">
+  <p class="q"><span class="n">25</span>Good ______. (buena elección)</p>
+  <div class="fila"><input type="text" class="campo" placeholder="sustantivo" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+
+<div class="btnbar" style="margin:26px 0 0">
+  <button class="sec" id="reiniciar">Reiniciar la práctica</button>
+</div>
+
+<h2><span class="num">Para seguir practicando</span>El diálogo de la clase</h2>
+<p>En la página del diálogo está Margarita en su puesto de la feria, explicando de qué está hecha cada
+pieza, cómo la trabaja y cuánto cuesta, con el audio y el video para escucharlo otra vez.</p>
+
+<footer>
+  <p>Clase 09 · At the Market · English for Tourism, Valle del Río Hurtado.<br>
+  Este material es del alumno: no incluye las claves. Si una respuesta no te cuadra, vuelve a la tabla
+  de la parte 1 y compárala con tu oración.</p>
+</footer>
+
+</div>
+
+<script>
+(function(){
+  var items = Array.prototype.slice.call(document.querySelectorAll('.item'));
+  var scoreEl = document.getElementById('score');
+  document.getElementById('total').textContent = items.length;
+
+  function norm(s){
+    return (s || '').toLowerCase().replace(/[’‘`]/g, "'").replace(/[.,!?¿¡]/g, '').replace(/\s+/g, ' ').trim();
+  }
+  function actualizar(){
+    scoreEl.textContent = items.filter(function(i){ return i.classList.contains('is-ok'); }).length;
+  }
+  items.forEach(function(item){
+    var campo = item.querySelector('.campo');
+    var boton = item.querySelector('.check');
+    var fb = item.querySelector('.fb');
+    boton.addEventListener('click', function(){
+      var respuestas = item.getAttribute('data-answer').split('|').map(norm);
+      var valor = norm(campo.value);
+      item.classList.remove('is-ok','is-mal');
+      if (!valor){
+        fb.className = 'fb mal'; fb.textContent = 'Escribe o elige una respuesta.'; return;
+      }
+      if (respuestas.indexOf(valor) !== -1){
+        item.classList.add('is-ok');
+        fb.className = 'fb ok'; fb.textContent = '✓ Correcto';
+        campo.disabled = true; boton.disabled = true;
+      } else {
+        item.classList.add('is-mal');
+        fb.className = 'fb mal'; fb.textContent = '✗ Todavía no. Revisa la tabla y prueba otra vez.';
+      }
+      actualizar();
+    });
+    campo.addEventListener('keydown', function(e){
+      if (e.key === 'Enter'){ e.preventDefault(); boton.click(); }
+    });
+  });
+  document.getElementById('reiniciar').addEventListener('click', function(){
+    items.forEach(function(item){
+      item.classList.remove('is-ok','is-mal');
+      var campo = item.querySelector('.campo');
+      var boton = item.querySelector('.check');
+      campo.disabled = false; boton.disabled = false; campo.value = '';
+      var fb = item.querySelector('.fb'); fb.textContent = ''; fb.className = 'fb';
+    });
+    actualizar();
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clase 08 · No Onions, Please</title>
+<style>
+:root{
+    --verde:#1E4D33;
+    --verde-caja:#245239;
+    --terracota:#B04A28;
+    --dorado:#C5A15A;
+    --papel:#FBF7EF;
+    --papel2:#F3ECDD;
+    --tinta:#1B2A22;
+    --linea:#D9CFBC;
+    --ok:#2E7D4F;
+    --mal:#B03A2E;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--papel2);
+    color:var(--tinta);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+    font-size:16px;
+    line-height:1.55;
+  }
+  .page{
+    max-width:1000px;
+    margin:0 auto;
+    background:var(--papel);
+    padding:44px 56px 64px;
+    box-shadow:0 2px 24px rgba(27,42,34,.12);
+  }
+  .tabla-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  @media (max-width:700px){
+    .page{padding:26px 20px 44px}
+    body{font-size:15px}
+    .top-actions{float:none;margin:0 0 12px}
+    .turno{grid-template-columns:74px 1fr;gap:10px}
+    h1{font-size:30px}
+  }
+
+  /* ---------- Cabecera ---------- */
+  header.top{
+    border-bottom:3px double var(--dorado);
+    padding-bottom:18px;
+    margin-bottom:34px;
+  }
+  .eyebrow{
+    font-size:11px;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    color:var(--terracota);
+    font-weight:700;
+  }
+  h1{
+    font-family:Georgia,"Times New Roman",serif;
+    font-size:38px;
+    line-height:1.12;
+    margin:8px 0 6px;
+    color:var(--verde);
+    font-weight:400;
+  }
+  .sub{
+    margin:0;
+    color:#5A6B60;
+    font-size:15px;
+    font-style:italic;
+  }
+  .top-actions{float:right;margin-top:-6px}
+  .top-actions button{
+    background:none;border:1px solid var(--linea);color:#5A6B60;
+    border-radius:3px;padding:6px 12px;font-size:12px;cursor:pointer;letter-spacing:.04em;
+  }
+  .top-actions button:hover{border-color:var(--dorado);color:var(--verde)}
+
+  /* ---------- video junto al diálogo ---------- */
+  .dialogo-grid{display:grid;grid-template-columns:370px minmax(0,1fr);gap:26px;align-items:start}
+  .video-lado{position:sticky;top:14px}
+  .video-dialogo{width:100%;aspect-ratio:1/1;background:#000;border:1px solid var(--linea);display:block}
+  .video-pie{font-size:12px;color:#5A6B60;margin-top:8px;line-height:1.5}
+  .video-pie a{color:var(--terracota)}
+  @media (max-width:900px){
+    .dialogo-grid{grid-template-columns:1fr;gap:16px}
+    .video-lado{position:static}
+  }
+
+  /* ---------- Secciones ---------- */
+  section{margin-bottom:46px}
+  .sec-head{display:flex;align-items:baseline;gap:12px;margin-bottom:16px}
+  .sec-num{
+    font-family:Georgia,serif;
+    font-size:15px;
+    color:var(--dorado);
+    border:1.5px solid var(--dorado);
+    border-radius:50%;
+    width:30px;height:30px;
+    display:inline-flex;align-items:center;justify-content:center;
+    flex:0 0 auto;
+    font-variant-numeric:tabular-nums;
+  }
+  h2{
+    font-family:Georgia,"Times New Roman",serif;
+    font-size:23px;
+    font-weight:400;
+    color:var(--verde);
+    margin:0;
+    line-height:1.2;
+  }
+  .hint{font-size:14px;color:#5A6B60;margin:0 0 14px}
+
+  /* ---------- Diálogo ---------- */
+  .dialogo{
+    background:#fff;
+    border:1px solid var(--linea);
+    border-left:4px solid var(--verde);
+    padding:22px 26px 18px;
+  }
+  .turno{
+    display:grid;
+    grid-template-columns:96px 1fr;
+    gap:14px;
+    padding:7px 0;
+    border-bottom:1px dotted #E7DFD0;
+  }
+  .turno:last-child{border-bottom:none}
+  .quien{
+    font-size:11px;
+    font-weight:700;
+    letter-spacing:.12em;
+    padding-top:4px;
+  }
+  .maria .quien{color:var(--terracota)}
+  .sophie .quien{color:var(--verde)}
+  .dice{font-size:17px;line-height:1.5}
+  .nota-escena{
+    font-size:13px;
+    color:#6B7A70;
+    font-style:italic;
+    margin:0 0 14px;
+  }
+
+  /* ---------- Huecos para completar ---------- */
+  input.blank{
+    font:inherit;
+    font-size:15px;
+    color:var(--verde);
+    background:transparent;
+    border:none;
+    border-bottom:1.5px dashed var(--dorado);
+    border-radius:0;
+    padding:1px 6px 2px;
+    min-width:110px;
+    width:150px;
+    outline:none;
+    transition:border-color .15s, background .15s;
+  }
+  input.blank:focus{border-bottom-color:var(--terracota);background:#FFFDF7}
+  input.blank.ancho{width:230px}
+  .nw{white-space:nowrap}
+  input.blank.corto{width:132px;min-width:96px}
+  input.blank.largo{width:352px;max-width:100%}
+  .items .blank{width:92px;min-width:64px}
+  input.blank.ok{border-bottom-color:var(--ok);background:#EAF5EE;color:var(--ok)}
+  input.blank.mal{border-bottom-color:var(--mal);background:#FBE9E7;color:var(--mal)}
+
+  /* ---------- Ejercicios ---------- */
+  .card{
+    background:#fff;
+    border:1px solid var(--linea);
+    padding:22px 26px 20px;
+    margin-bottom:22px;
+  }
+  .card h3{
+    font-size:12px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--terracota);
+    margin:0 0 4px;
+    font-weight:700;
+  }
+  .card .enunciado{font-size:15px;color:#42524A;margin:0 0 16px}
+  .items{list-style:none;margin:0;padding:0;counter-reset:item}
+  .items li{
+    counter-increment:item;
+    padding:7px 0 7px 30px;
+    position:relative;
+    font-size:16px;
+    line-height:1.7;
+  }
+  .items li::before{
+    content:counter(item)".";
+    position:absolute;left:0;top:7px;
+    color:var(--dorado);
+    font-size:13px;
+    font-weight:700;
+    width:22px;
+  }
+  .items li .en{color:#33453C}
+  #ex3 .items li{padding-top:9px;padding-bottom:9px;line-height:1.5}
+  #ex3 .chips{margin:0 14px 0 0;vertical-align:middle}
+  #ex3 input.blank{width:320px;vertical-align:middle}
+  #ex4 select.blank{
+    width:300px;
+    border:1px solid var(--linea);
+    background:#fff;
+    padding:6px 8px;
+    border-radius:2px;
+    font-size:15px;
+  }
+  #ex4 select.blank:focus{border-color:var(--terracota);outline:none}
+  #ex4 select.blank.ok{border-color:var(--ok);background:#EAF5EE;color:var(--ok)}
+  #ex4 select.blank.mal{border-color:var(--mal);background:#FBE9E7;color:var(--mal)}
+  #ex5 input.blank{width:104px;min-width:72px}
+  .two-col{columns:2;column-gap:40px}
+  @media (max-width:700px){.two-col{columns:1}}
+
+  .instruccion-en{font-size:14px;color:#6B7A70;margin:0 0 12px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin:-4px 0 8px}
+  .chip{
+    font-size:12.5px;color:#5A6B60;background:var(--papel2);
+    border:1px solid #E4DAC7;border-radius:20px;padding:2px 10px;
+  }
+
+  /* ---------- Tabla to be ---------- */
+  table.gram{
+    width:100%;
+    border-collapse:collapse;
+    background:#fff;
+    border:1px solid var(--linea);
+    font-size:15px;
+    margin-bottom:8px;
+  }
+  table.gram th{
+    background:var(--verde-caja);
+    color:#F3ECDD;
+    font-size:11px;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    text-align:left;
+    padding:9px 14px;
+    font-weight:600;
+  }
+  table.gram td{
+    padding:9px 14px;
+    border-top:1px solid #EDE6D8;
+    vertical-align:top;
+  }
+  table.gram td:first-child{color:var(--terracota);font-weight:600;white-space:nowrap}
+  table.gram tr:nth-child(even) td{background:#FDFBF5}
+  .gram-mini{font-size:14px;color:#5A6B60;margin:0 0 18px}
+  .gram-mini b{color:var(--verde)}
+
+  /* ---------- Botones y clave ---------- */
+  .acciones{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:18px}
+  button.check{
+    background:var(--verde);
+    color:#FBF7EF;
+    border:none;
+    padding:9px 20px;
+    font-size:13px;
+    letter-spacing:.06em;
+    border-radius:2px;
+    cursor:pointer;
+    font-family:inherit;
+  }
+  button.check:hover{background:var(--verde-caja)}
+  button.ghost{
+    background:none;
+    border:1px solid var(--linea);
+    color:#5A6B60;
+    padding:8px 16px;
+    font-size:13px;
+    border-radius:2px;
+    cursor:pointer;
+    font-family:inherit;
+  }
+  button.ghost:hover{border-color:var(--dorado);color:var(--verde)}
+  .score{font-size:13.5px;color:#5A6B60;font-weight:600}
+  .score.bien{color:var(--ok)}
+  .score.regular{color:var(--terracota)}
+  .clave{
+    margin-top:16px;
+    background:var(--papel2);
+    border-left:3px solid var(--dorado);
+    padding:14px 18px;
+    font-size:14px;
+    line-height:1.7;
+  }
+  .clave strong{color:var(--verde);font-size:12px;letter-spacing:.1em;text-transform:uppercase;display:block;margin-bottom:6px}
+  .clave ol{margin:0;padding-left:20px}
+  .clave .var{color:#7A877E;font-size:13px}
+
+  /* ---------- Producción ---------- */
+  .produccion{
+    background:var(--verde);
+    color:#F3ECDD;
+    padding:28px 32px;
+  }
+  .produccion h3{
+    font-family:Georgia,serif;
+    font-size:21px;
+    font-weight:400;
+    margin:0 0 6px;
+    color:#fff;
+    letter-spacing:0;
+    text-transform:none;
+  }
+  .produccion p{font-size:14.5px;margin:0 0 14px;color:#D8E4DA}
+  .produccion ul{margin:0 0 16px;padding-left:20px;font-size:15px;color:#F3ECDD}
+  .produccion li{margin-bottom:6px}
+  .produccion .ejemplo{
+    border-top:1px solid rgba(251,247,239,.25);
+    padding-top:14px;
+    font-size:14.5px;
+    font-style:italic;
+    color:#C5A15A;
+  }
+  .prod-lines{margin-top:16px}
+  .prod-lines div{
+    border-bottom:1px solid rgba(251,247,239,.35);
+    height:34px;
+  }
+
+  footer.pie{
+    margin-top:50px;
+    border-top:1px solid var(--linea);
+    padding-top:14px;
+    font-size:12px;
+    color:#7A877E;
+    display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  }
+
+  /* ---------- Impresión ---------- */
+  @page{size:A4 portrait;margin:14mm}
+  @media print{
+    body{background:#fff;font-size:11.5pt}
+    .page{max-width:none;box-shadow:none;padding:0;background:#fff}
+    .top-actions,.acciones,button{display:none !important}
+    .clave{display:block !important}
+    section{margin-bottom:24px;break-inside:auto}
+    .turno{break-inside:avoid}
+    .card{break-inside:avoid;padding:14px 16px}
+    .dialogo{padding:14px 16px}
+    .video-lado{display:none !important}
+    .dialogo-grid{display:block !important}
+    .produccion{background:#fff !important;color:#1B2A22 !important;border:1px solid var(--linea);padding:18px}
+    .produccion h3{color:var(--verde)}
+    .produccion p,.produccion ul{color:#33453C}
+    .produccion .ejemplo{color:var(--terracota);border-top-color:var(--linea)}
+    .prod-lines div{border-bottom-color:var(--linea)}
+    input.blank{width:120px}
+    h1{font-size:26pt}
+    .two-col{columns:2}
+  }
+
+  /* ---------- Ajustes móviles (al final para que ganen) ---------- */
+  @media (max-width:700px){
+    .top-actions{float:none;margin:0 0 14px}
+    .turno{grid-template-columns:74px 1fr;gap:10px}
+    h1{font-size:30px;word-wrap:break-word}
+    .dialogo{padding:16px 14px}
+    .card{padding:16px 14px}
+    .item, .items li{padding-right:0}
+    .produccion{padding:22px 18px}
+    .clave{padding:12px 14px}
+    input.blank{max-width:100%}
+    input.blank.largo{width:100%}
+    .turno > *{min-width:0}
+    .dice{min-width:0}
+    table.gram{min-width:560px}
+  }
+
+  /* ---------- Colores de los hablantes ---------- */
+  .spk1 .quien{color:var(--terracota)}
+  .spk2 .quien{color:var(--verde)}
+  .spk3 .quien{color:#2C4A6B}
+  /* ---------- Versión alumno: sin claves ---------- */
+  .alumno .clave{display:none !important}
+  .alumno .acciones .ghost{display:none !important}
+</style>
+</head>
+<body class="alumno">
+<div class="page">
+
+  <header class="top">
+    <div class="top-actions"><button onclick="window.print()">Imprimir / PDF</button></div>
+    <div class="eyebrow">Clase 08 · Nivel A1+ · Módulo 2</div>
+    <h1>No Onions, Please</h1>
+    <p class="sub">Elba, cocinera y dueña del restaurante de la clase anterior · Helen, visitante con intolerancia al trigo · Robert, su pareja · un martes a la una y media</p>
+  </header>
+
+  <!-- ============ 1. DIÁLOGO ============ -->
+  <section>
+    <div class="sec-head">
+      <span class="sec-num">1</span>
+      <h2>El diálogo</h2>
+    </div>
+    <p class="hint">Escucha el audio una vez, sin leer. Después léelo en voz alta dos veces: primero a
+    velocidad normal, después lento. Al final, repítelo con un compañero cambiando los papeles.</p>
+
+    <div class="dialogo-grid">
+    <aside class="video-lado">
+      <video class="video-dialogo" controls preload="metadata" playsinline poster="poster_video_alergias.jpg">
+        <source src="video_dialogo_alergias_cuadrado.mp4" type="video/mp4">
+        Tu navegador no reproduce el video. <a href="video_dialogo_alergias_cuadrado.mp4">Descárgalo aquí</a>.
+      </video>
+      <p class="video-pie">El diálogo completo. Para proyectar, <a href="video_dialogo_alergias_16x9.mp4">versión 16:9</a>.</p>
+      <div class="audio">
+        <p>Solo el audio (MP3, 1,5 minutos)</p>
+        <audio controls preload="none" src="clase_08_dialogo_alergias.mp3"></audio>
+      </div>
+    </aside>
+
+      <div class="dialogo">
+      <div class="turno spk1">
+        <div class="quien">ELBA</div>
+        <div class="dice">Good afternoon! Welcome back. A table for two?</div>
+      </div>
+      <div class="turno spk2">
+        <div class="quien">HELEN</div>
+        <div class="dice">Yes, please. Next to the window, if possible.</div>
+      </div>
+      <div class="turno spk1">
+        <div class="quien">ELBA</div>
+        <div class="dice">Of course. Here is the menu.</div>
+      </div>
+      <div class="turno spk3">
+        <div class="quien">ROBERT</div>
+        <div class="dice">Thank you. What is in the pastel de choclo today?</div>
+      </div>
+      <div class="turno spk1">
+        <div class="quien">ELBA</div>
+        <div class="dice">It has corn, chicken, milk and a little sugar on top.</div>
+      </div>
+      <div class="turno spk2">
+        <div class="quien">HELEN</div>
+        <div class="dice">I have an allergy. Is there any gluten in the empanadas?</div>
+      </div>
+      <div class="turno spk1">
+        <div class="quien">ELBA</div>
+        <div class="dice">Yes, there is. The empanadas have wheat flour.</div>
+      </div>
+      <div class="turno spk2">
+        <div class="quien">HELEN</div>
+        <div class="dice">Then I can't eat them. What about the cazuela?</div>
+      </div>
+      <div class="turno spk1">
+        <div class="quien">ELBA</div>
+        <div class="dice">The cazuela has no gluten. It has chicken, potato, pumpkin and corn.</div>
+      </div>
+      <div class="turno spk2">
+        <div class="quien">HELEN</div>
+        <div class="dice">Are there any onions in the cazuela?</div>
+      </div>
+      <div class="turno spk1">
+        <div class="quien">ELBA</div>
+        <div class="dice">Yes, there are some onions, but I can make it without onions.</div>
+      </div>
+      <div class="turno spk2">
+        <div class="quien">HELEN</div>
+        <div class="dice">Perfect. I'd like the cazuela without onions, please.</div>
+      </div>
+      <div class="turno spk3">
+        <div class="quien">ROBERT</div>
+        <div class="dice">And I'd like the pastel de choclo.</div>
+      </div>
+      <div class="turno spk1">
+        <div class="quien">ELBA</div>
+        <div class="dice">Very good. Is it a serious allergy?</div>
+      </div>
+      <div class="turno spk2">
+        <div class="quien">HELEN</div>
+        <div class="dice">Not serious, but I can't eat wheat.</div>
+      </div>
+      <div class="turno spk1">
+        <div class="quien">ELBA</div>
+        <div class="dice">I understand. I write it for the kitchen.</div>
+      </div>
+      <div class="turno spk3">
+        <div class="quien">ROBERT</div>
+        <div class="dice">What vegetables do you have?</div>
+      </div>
+      <div class="turno spk1">
+        <div class="quien">ELBA</div>
+        <div class="dice">We have tomatoes, pumpkin, green beans and salad.</div>
+      </div>
+      <div class="turno spk2">
+        <div class="quien">HELEN</div>
+        <div class="dice">How much sugar is there in the pastel?</div>
+      </div>
+      <div class="turno spk1">
+        <div class="quien">ELBA</div>
+        <div class="dice">Very little. Only a little on top.</div>
+      </div>
+      <div class="turno spk3">
+        <div class="quien">ROBERT</div>
+        <div class="dice">How many empanadas are there in a portion?</div>
+      </div>
+      <div class="turno spk1">
+        <div class="quien">ELBA</div>
+        <div class="dice">Two empanadas in a portion.</div>
+      </div>
+      <div class="turno spk2">
+        <div class="quien">HELEN</div>
+        <div class="dice">Do you have any vegetarian dishes?</div>
+      </div>
+      <div class="turno spk1">
+        <div class="quien">ELBA</div>
+        <div class="dice">Yes, we have a vegetable casserole and a cheese salad.</div>
+      </div>
+      <div class="turno spk2">
+        <div class="quien">HELEN</div>
+        <div class="dice">Good to know. And is the goat cheese spicy?</div>
+      </div>
+      <div class="turno spk1">
+        <div class="quien">ELBA</div>
+        <div class="dice">No, it isn't. It's soft, with a little honey.</div>
+      </div>
+      <div class="turno spk3">
+        <div class="quien">ROBERT</div>
+        <div class="dice">I'd like some bread, please.</div>
+      </div>
+      <div class="turno spk1">
+        <div class="quien">ELBA</div>
+        <div class="dice">Of course. And something to drink?</div>
+      </div>
+      <div class="turno spk2">
+        <div class="quien">HELEN</div>
+        <div class="dice">Water without gas, please.</div>
+      </div>
+      <div class="turno spk3">
+        <div class="quien">ROBERT</div>
+        <div class="dice">A glass of red wine for me.</div>
+      </div>
+      <div class="turno spk1">
+        <div class="quien">ELBA</div>
+        <div class="dice">Perfect. One cazuela without onions, one pastel de choclo, some bread, one water and one wine.</div>
+      </div>
+      <div class="turno spk2">
+        <div class="quien">HELEN</div>
+        <div class="dice">That's right. Thank you very much.</div>
+      </div>
+      <div class="turno spk1">
+        <div class="quien">ELBA</div>
+        <div class="dice">Enjoy your lunch!</div>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 2. DIÁLOGO DE EJERCICIO ============ -->
+  <section>
+    <div class="sec-head">
+      <span class="sec-num">2</span>
+      <h2>Diálogo de ejercicio: explica tus platos</h2>
+    </div>
+    <p class="hint">Completa con los ingredientes reales de tu cocina y con una restricción de un cliente. Después represéntalo en parejas: uno pregunta por la alergia y el otro responde con los ingredientes.</p>
+
+    <div class="dialogo">
+      <div class="turno spk1">
+        <div class="quien">ELBA</div>
+        <div class="dice">Good afternoon! Welcome back. A table for <input class="blank corto" data-free="1" aria-label="cuántas personas">?</div>
+      </div>
+      <div class="turno spk2">
+        <div class="quien">HELEN</div>
+        <div class="dice">Yes, please. Next to the <input class="blank corto" data-free="1" aria-label="lugar">, if possible.</div>
+      </div>
+      <div class="turno spk3">
+        <div class="quien">ROBERT</div>
+        <div class="dice">Thank you. What is in <input class="blank" data-free="1" aria-label="plato"> today?</div>
+      </div>
+      <div class="turno spk1">
+        <div class="quien">ELBA</div>
+        <div class="dice">It has <input class="blank" data-free="1" aria-label="ingrediente">, <input class="blank" data-free="1" aria-label="ingrediente"> and a little <input class="blank corto" data-free="1" aria-label="ingrediente">.</div>
+      </div>
+      <div class="turno spk2">
+        <div class="quien">HELEN</div>
+        <div class="dice">I have an allergy. Is there any <input class="blank corto" data-free="1" aria-label="alérgeno"> in the <input class="blank corto" data-free="1" aria-label="plato">?</div>
+      </div>
+      <div class="turno spk1">
+        <div class="quien">ELBA</div>
+        <div class="dice">Yes, there is. The <input class="blank corto" data-free="1" aria-label="plato"> has <input class="blank" data-free="1" aria-label="ingrediente">.</div>
+      </div>
+      <div class="turno spk2">
+        <div class="quien">HELEN</div>
+        <div class="dice">Then I can't eat it. What about the <input class="blank corto" data-free="1" aria-label="plato">?</div>
+      </div>
+      <div class="turno spk1">
+        <div class="quien">ELBA</div>
+        <div class="dice">That one has no gluten. It has <input class="blank" data-free="1" aria-label="ingrediente"> and <input class="blank" data-free="1" aria-label="ingrediente">.</div>
+      </div>
+      <div class="turno spk2">
+        <div class="quien">HELEN</div>
+        <div class="dice">Are there any <input class="blank corto" data-free="1" aria-label="ingrediente"> in it?</div>
+      </div>
+      <div class="turno spk1">
+        <div class="quien">ELBA</div>
+        <div class="dice">Yes, there are some, but I can make it <input class="blank corto" data-free="1" aria-label="sin">.</div>
+      </div>
+      <div class="turno spk2">
+        <div class="quien">HELEN</div>
+        <div class="dice">Perfect. I'd like it without <input class="blank corto" data-free="1" aria-label="ingrediente">, please.</div>
+      </div>
+      <div class="turno spk1">
+        <div class="quien">ELBA</div>
+        <div class="dice">Very good. Is it a serious <input class="blank corto" data-free="1" aria-label="sustantivo">?</div>
+      </div>
+      <div class="turno spk2">
+        <div class="quien">HELEN</div>
+        <div class="dice">Not serious, but I can't eat <input class="blank corto" data-free="1" aria-label="alimento">.</div>
+      </div>
+      <div class="turno spk3">
+        <div class="quien">ROBERT</div>
+        <div class="dice">How <input class="blank corto" data-free="1" aria-label="much o many"> sugar is there?</div>
+      </div>
+      <div class="turno spk1">
+        <div class="quien">ELBA</div>
+        <div class="dice">Only a <input class="blank corto" data-free="1" aria-label="little o few"> on top.</div>
+      </div>
+      <div class="turno spk3">
+        <div class="quien">ROBERT</div>
+        <div class="dice">How <input class="blank corto" data-free="1" aria-label="much o many"> empanadas are there in a portion?</div>
+      </div>
+      <div class="turno spk1">
+        <div class="quien">ELBA</div>
+        <div class="dice">Two in a portion. And we have a vegetarian dish, if you like.</div>
+      </div>
+    </div>
+
+    <p class="instruccion-en" style="margin-top:14px">Ingredientes y alérgenos para la sustitución:</p>
+    <div class="chips">
+      <span class="chip">gluten</span>
+      <span class="chip">wheat flour</span>
+      <span class="chip">onions</span>
+      <span class="chip">sugar</span>
+      <span class="chip">milk</span>
+      <span class="chip">eggs</span>
+      <span class="chip">nuts</span>
+      <span class="chip">shellfish</span>
+      <span class="chip">spicy</span>
+      <span class="chip">vegetarian</span>
+      <span class="chip">without sugar</span>
+      <span class="chip">without gas</span>
+    </div>
+
+    <div class="acciones">
+    </div>
+
+  </section>
+
+  <!-- ============ 3. COMPRENSIÓN ============ -->
+  <section>
+    <div class="sec-head">
+      <span class="sec-num">3</span>
+      <h2>Después de escuchar</h2>
+    </div>
+    <p class="hint">Responde en voz alta, con la oración completa, sin volver a mirar el diálogo.</p>
+    <ol class="items">
+        <li>What does the pastel de choclo have?</li>
+        <li>Can Helen eat the empanadas? Why?</li>
+        <li>What does Helen order, and how?</li>
+        <li>How many empanadas are there in a portion?</li>
+        <li>Is the goat cheese spicy?</li>
+    </ol>
+  </section>
+
+  <!-- ============ 4. LA GRAMÁTICA, EN UNA TABLA ============ -->
+  <section>
+    <div class="sec-head">
+      <span class="sec-num">4</span>
+      <h2>La gramática de la clase, en una tabla</h2>
+    </div>
+    <p class="hint">Lo que el diálogo pone en uso. Si algo no cuadra, vuelve a la tabla antes de seguir.</p>
+
+    <div class="tabla-wrap">
+    <table class="gram">
+      <tr><th>Pieza</th><th>Para qué</th><th>Ejemplo del diálogo</th></tr>
+      <tr><td>Some / any</td><td>con plurales y cosas que no se cuentan</td><td>There are <b>some</b> onions. · Is there <b>any</b> gluten?</td></tr>
+      <tr><td>How much / How many</td><td>cantidad contable e incontable</td><td><b>How much</b> sugar? · <b>How many</b> empanadas?</td></tr>
+      <tr><td>a little / a lot of</td><td>medir sin números</td><td>a <b>little</b> sugar · <b>a lot of</b> vegetables</td></tr>
+      <tr><td>Preguntas con do / does</td><td>preguntar por el plato</td><td><b>Does</b> the pastel have sugar? · <b>Do</b> you have any vegetarian dishes?</td></tr>
+      <tr><td>Without / with</td><td>pedir sin un ingrediente</td><td>without <b>onions</b> · with a little <b>honey</b></td></tr>
+      <tr><td>Can / can't</td><td>declarar la restricción</td><td>I <b>can't</b> eat wheat.</td></tr>
+    </table>
+    </div>
+
+    <p class="gram-mini">Para la alergia se usa <b>can't</b>, no «I don't want»: <i>I can't eat wheat</i> se entiende como restricción, no como preferencia.</p>
+
+    <p class="hint">La explicación completa y los ejercicios están en <a href="gramatica_clase_08_ingredientes.html">«Ingredients, quantities and restrictions»</a>, con 25 ejercicios que se corrigen solos. Esta página es para <b>repetir el diálogo</b>.</p>  </section>
+
+  <!-- ============ 5. TU TURNO ============ -->
+  <section>
+    <div class="sec-head">
+      <span class="sec-num">5</span>
+      <h2>Tu turno</h2>
+    </div>
+    <div class="produccion">
+      <h3>Con tu propio negocio</h3>
+      <p>Escribe las oraciones y dilas en voz alta; después grábate en el teléfono y escúchate.</p>
+      <ul>
+        <li>Un plato con sus ingredientes: <b>it has…</b></li>
+        <li>Una restricción con <b>can't</b> o <b>allergy</b></li>
+        <li>Una pregunta con <b>How much</b> o <b>How many</b></li>
+      </ul>
+      <div class="prod-lines">
+        <div></div>
+        <div></div>
+        <div></div>
+      </div>
+      <p class="ejemplo">The cazuela has chicken, potato and pumpkin. I can't eat gluten. How many empanadas are there in a portion? I'd like it without onions, please.</p>
+    </div>
+  </section>
+
+  <footer class="pie">
+    <span>Curso de inglés para emprendedores · Valle del Río Hurtado</span>
+    <span>Clase 08 · A1+ · Ingredientes, alergias y cantidades</span>
+  </footer>
+
+</div>
+
+<script>
+  function norm(s){
+    return (s || "")
+      .toLowerCase()
+      .replace(/[’‘]/g, "'")
+      .replace(/[.,!¿?;:]/g, "")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
+  function checkEx(id){
+    var box = document.getElementById(id);
+    var fields = box.querySelectorAll("input.blank, select.blank");
+    var total = 0, right = 0;
+
+    fields.forEach(function(f){
+      if (f.dataset.free) return;
+      var answers = (f.dataset.answer || "").split("|").map(norm);
+      var value = norm(f.value);
+      total++;
+      if (value && answers.indexOf(value) !== -1){
+        right++;
+        f.classList.add("ok");
+        f.classList.remove("mal");
+      } else {
+        f.classList.add("mal");
+        f.classList.remove("ok");
+      }
+    });
+
+    var out = document.getElementById("score-" + id);
+    out.textContent = right + " / " + total + " correctas";
+    out.className = "score " + (right === total ? "bien" : "regular");
+    if (right === total) out.textContent += " · todo correcto";
+  }
+
+  function toggleKey(id){
+    var el = document.getElementById(id);
+    el.hidden = !el.hidden;
+  }
+</script>
+</body>
+</html>
