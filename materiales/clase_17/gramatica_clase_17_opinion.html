@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clase 17 · Opinions and connectors</title>
+<style>
+  :root{
+    --verde:#1E4D33; --verde-caja:#245239; --terracota:#B04A28; --dorado:#C5A15A;
+    --papel:#FBF7EF; --papel2:#F3ECDD; --tinta:#1B2A22; --linea:#D9CFBC;
+    --ok:#2E7D4F; --mal:#B03A2E;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--papel2);color:var(--tinta);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-size:16px;line-height:1.55}
+  .page{max-width:1000px;margin:0 auto;background:var(--papel);padding:44px 56px 64px;box-shadow:0 2px 24px rgba(27,42,34,.12)}
+  header.top{border-bottom:3px double var(--dorado);padding-bottom:18px;margin-bottom:30px}
+  .eyebrow{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--terracota);font-weight:700}
+  h1{font-family:Georgia,"Times New Roman",serif;font-size:33px;line-height:1.12;margin:8px 0 6px;color:var(--verde);font-weight:400}
+  .sub{margin:0;color:#5A6B60;font-size:15px}
+  h2{font-family:Georgia,"Times New Roman",serif;font-size:24px;color:var(--verde);font-weight:400;
+     margin:38px 0 4px;padding-bottom:6px;border-bottom:1px solid var(--linea)}
+  h2 .num{color:var(--dorado);font-size:15px;letter-spacing:.1em;display:block;text-transform:uppercase;
+     font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-weight:700;margin-bottom:4px}
+  h3{font-size:16px;margin:22px 0 8px;color:var(--verde-caja)}
+  p{margin:10px 0}
+  .lead{font-size:17px;color:#3C4C42}
+  .tabla-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:14px 0}
+  table{border-collapse:collapse;width:100%;font-size:15px;background:#fff}
+  th,td{border:1px solid var(--linea);padding:9px 11px;text-align:left;vertical-align:top}
+  th{background:var(--verde-caja);color:#fff;font-weight:600;font-size:13px;letter-spacing:.04em;text-transform:uppercase}
+  tbody tr:nth-child(even){background:#FAF6ED}
+  .en{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;background:#F0E9D8;padding:1px 5px;border-radius:4px}
+  .caja{background:var(--papel2);border-left:4px solid var(--dorado);padding:14px 18px;margin:16px 0;font-size:15px}
+  .caja b{color:var(--verde-caja)}
+  .dos{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}
+  .tarjeta{background:#fff;border:1px solid var(--linea);padding:16px 18px}
+  .tarjeta h4{margin:0 0 6px;font-size:15px;color:var(--terracota);text-transform:uppercase;letter-spacing:.08em}
+  .item{background:#fff;border:1px solid var(--linea);padding:12px 14px;margin:10px 0}
+  .item.is-ok{border-color:var(--ok);background:#F2F8F4}
+  .item.is-mal{border-color:var(--mal);background:#FBF1F0}
+  .q{margin:0 0 8px;font-size:15.5px}
+  .q .n{color:var(--terracota);font-weight:700;margin-right:6px}
+  .fila{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  input[type=text],select{font-size:16px;padding:8px 10px;border:1px solid var(--linea);background:#fff;color:var(--tinta);border-radius:2px;min-width:150px}
+  input[type=text]{flex:1 1 200px}
+  select.ancho{min-width:100%;max-width:520px}
+  button{font-family:inherit;font-size:15px;padding:8px 16px;border:1px solid var(--verde);background:var(--verde);color:#fff;cursor:pointer;border-radius:2px}
+  button:hover{background:var(--verde-caja)}
+  button.sec{background:transparent;color:var(--verde)}
+  button.sec:hover{background:var(--papel2)}
+  .fb{font-size:14px;font-weight:600;min-height:20px}
+  .fb.ok{color:var(--ok)} .fb.mal{color:var(--mal)}
+  .marcador{position:sticky;top:0;background:var(--verde-caja);color:#fff;padding:10px 14px;font-size:14px;
+    display:flex;justify-content:space-between;align-items:center;z-index:5}
+  .marcador b{font-size:16px}
+  footer{border-top:1px solid var(--linea);margin-top:46px;padding-top:16px;font-size:13px;color:#6B7A70}
+  @media (max-width:760px){
+    .page{padding:26px 18px 44px}
+    h1{font-size:26px} h2{font-size:21px}
+    .dos{grid-template-columns:1fr}
+    body{font-size:15.5px}
+    .tabla-wrap table{min-width:520px}
+    th,td{padding:7px 9px}
+  }
+  @media print{
+    body{background:#fff}
+    .page{box-shadow:none;padding:0;max-width:none}
+    .marcador,.btnbar{display:none}
+    .item{break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+<div class="marcador">
+  <span>Clase 17 · práctica</span>
+  <span>Aciertos: <b id="score">0</b> / <b id="total">0</b></span>
+</div>
+
+<div class="page">
+
+<header class="top">
+  <p class="eyebrow">Clase 17 · Grammar</p>
+  <h1>Opinions and connectors</h1>
+  <p class="sub">English for Tourism · B1 · Valle del Río Hurtado</p>
+</header>
+
+<p class="lead">Opinar en una reunión no es solo decir «I think»: hay que fundamentar, contrastar y discrepar
+sin ofender. Esta página tiene las frases de opinión, los conectores y las fórmulas de acuerdo, con
+veinticinco ejercicios que se corrigen solos. Los ejemplos son del debate del Centro de Difusión
+Patrimonial: la clase empieza ahí.</p>
+
+<h2><span class="num">Parte 1 · la explicación</span>Dar una opinión</h2>
+
+<div class="tabla-wrap">
+<table>
+  <thead><tr><th>Frase</th><th>Fuerza</th><th>Ejemplo</th></tr></thead>
+  <tbody>
+    <tr><td class="en">In my opinion, …</td><td>formal, la más segura</td><td class="en">In my opinion, growth is possible.</td></tr>
+    <tr><td class="en">I think (that) …</td><td>neutra, la más usada</td><td class="en">I think it's good for the town.</td></tr>
+    <tr><td class="en">I'm not sure…</td><td>duda cortés</td><td class="en">I'm not sure. The feria is beautiful because it's once a year.</td></tr>
+    <tr><td class="en">I'd add…</td><td>sumar una idea</td><td class="en">I'd add a rule for the groups.</td></tr>
+    <tr><td class="en">I'd like to add…</td><td>sumar, formal</td><td class="en">I'd like to add one thing.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="caja">
+  <b>En una reunión, la opinión va siempre con una razón:</b> <span class="en">In my opinion, we should train
+  the guides, <b>because</b> they talk to the visitors every day.</span> Sin razón, la opinión suena a
+  imposición.
+</div>
+
+<h2><span class="num">Parte 2</span>Acordar y discrepar con cortesía</h2>
+
+<div class="dos">
+  <div class="tarjeta">
+    <h4>Acordar</h4>
+    <p class="en">I agree.</p>
+    <p class="en">I agree with that.</p>
+    <p class="en">Yes, I do.</p>
+    <p class="en">That's a good idea.</p>
+    <p class="en">I see your point.</p>
+  </div>
+  <div class="tarjeta">
+    <h4>Discrepar sin pelear</h4>
+    <p class="en">I'm not sure.</p>
+    <p class="en">I see your point, but…</p>
+    <p class="en">That's true. Although…</p>
+    <p class="en">I agree, however…</p>
+    <p class="en">Yes, but we also need…</p>
+  </div>
+</div>
+
+<div class="caja">
+  <b>La fórmula del desacuerdo cortés:</b> primero se reconoce (<i>I see your point</i>) y después se
+  contrasta (<i>but / although / however</i>). Nunca se empieza con «No».
+</div>
+
+<h2><span class="num">Parte 3</span>Los conectores</h2>
+
+<div class="tabla-wrap">
+<table>
+  <thead><tr><th>Conector</th><th>Qué hace</th><th>Ejemplo</th></tr></thead>
+  <tbody>
+    <tr><td class="en">because</td><td>causa</td><td class="en">It's good <b>because</b> it brings families work.</td></tr>
+    <tr><td class="en">so</td><td>consecuencia</td><td class="en">It's good for the town, <b>so</b> we should open more days.</td></tr>
+    <tr><td class="en">although</td><td>contraste, al inicio o en medio</td><td class="en"><b>Although</b> the heritage is important, we need jobs.</td></tr>
+    <tr><td class="en">however</td><td>contraste, al inicio, con coma</td><td class="en">The feria is small. <b>However</b>, it's beautiful.</td></tr>
+    <tr><td class="en">in order to</td><td>finalidad</td><td class="en">They need training <b>in order to</b> work with tourists.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="caja">
+  <b>Although y however no son intercambiables:</b> <i>although</i> une dos ideas en la misma frase ·
+  <i>however</i> abre una frase nueva y lleva coma.
+</div>
+
+<h2><span class="num">Parte 4</span>Conducir una reunión</h2>
+
+<div class="tabla-wrap">
+<table>
+  <thead><tr><th>Momento</th><th>Frase</th></tr></thead>
+  <tbody>
+    <tr><td>abrir</td><td class="en">The question is simple: …</td></tr>
+    <tr><td>dar la palabra</td><td class="en">What do you think about…? · What's your proposal?</td></tr>
+    <tr><td>comprobar acuerdo</td><td class="en">Does everyone agree with…?</td></tr>
+    <tr><td>resumir</td><td class="en">So we agree on training and small groups.</td></tr>
+    <tr><td>cerrar</td><td class="en">Thank you both. We have three ideas.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2><span class="num">Parte 5 · práctica</span>Veinticinco ejercicios</h2>
+<p>Elige o escribe tu respuesta y aprieta <b>Comprobar</b>. Si está mal, puedes intentarlo otra vez.</p>
+
+<h3>Ejercicio 1 · Las frases de opinión</h3>
+<div class="item" data-answer="in">
+  <p class="q"><span class="n">1</span>______ my opinion, growth is possible.</p>
+  <div class="fila"><input type="text" class="campo" placeholder="preposición" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="think">
+  <p class="q"><span class="n">2</span>I ______ it's good for the town.</p>
+  <div class="fila"><input type="text" class="campo" placeholder="verbo" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="sure">
+  <p class="q"><span class="n">3</span>I'm not ______. The feria is beautiful once a year.</p>
+  <div class="fila"><input type="text" class="campo" placeholder="adjetivo" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="see">
+  <p class="q"><span class="n">4</span>I ______ your point. (entiendo)</p>
+  <div class="fila"><input type="text" class="campo" placeholder="verbo" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="add">
+  <p class="q"><span class="n">5</span>I'd like to ______ one thing. (agregar)</p>
+  <div class="fila"><input type="text" class="campo" placeholder="verbo" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+
+<h3>Ejercicio 2 · Acordar y discrepar</h3>
+<div class="item" data-answer="agree">
+  <p class="q"><span class="n">6</span>I ______ with that.</p>
+  <div class="fila"><input type="text" class="campo" placeholder="verbo" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="agree">
+  <p class="q"><span class="n">7</span>I don't ______ with you.</p>
+  <div class="fila"><input type="text" class="campo" placeholder="verbo" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="however">
+  <p class="q"><span class="n">8</span>______, we also need better roads. (sin embargo)</p>
+  <div class="fila"><select class="campo ancho"><option value="">—</option><option>However</option><option>Although</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="although">
+  <p class="q"><span class="n">9</span>______ the heritage is important, we need jobs too. (aunque)</p>
+  <div class="fila"><select class="campo ancho"><option value="">—</option><option>Although</option><option>However</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="point">
+  <p class="q"><span class="n">10</span>I see your ______. (punto de vista)</p>
+  <div class="fila"><input type="text" class="campo" placeholder="sustantivo" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+
+<h3>Ejercicio 3 · Los conectores</h3>
+<div class="item" data-answer="because">
+  <p class="q"><span class="n">11</span>Growth is possible ______ we need more visitors. (causa)</p>
+  <div class="fila"><select class="campo"><option value="">—</option><option>because</option><option>so</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="so">
+  <p class="q"><span class="n">12</span>It's good for the town, ______ we should open more days. (consecuencia)</p>
+  <div class="fila"><select class="campo"><option value="">—</option><option>so</option><option>because</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="although">
+  <p class="q"><span class="n">13</span>______ we need visitors, we have to be careful. (contraste, misma frase)</p>
+  <div class="fila"><select class="campo"><option value="">—</option><option>Although</option><option>However</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="however">
+  <p class="q"><span class="n">14</span>The feria is small. ______, it's beautiful. (frase nueva)</p>
+  <div class="fila"><select class="campo"><option value="">—</option><option>However</option><option>Although</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="in order to">
+  <p class="q"><span class="n">15</span>They need training ______ work with tourists. (finalidad)</p>
+  <div class="fila"><select class="campo ancho"><option value="">—</option><option>in order to</option><option>because of</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+
+<h3>Ejercicio 4 · Completa la frase</h3>
+<div class="item" data-answer="not">
+  <p class="q"><span class="n">16</span>We're selling an experience, ______ a product.</p>
+  <div class="fila"><input type="text" class="campo" placeholder="palabra" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="so">
+  <p class="q"><span class="n">17</span>Big groups damage the path, ______ we need a limit.</p>
+  <div class="fila"><input type="text" class="campo" placeholder="conector" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="although">
+  <p class="q"><span class="n">18</span>______ the heritage is important, the young people need jobs.</p>
+  <div class="fila"><input type="text" class="campo" placeholder="conector" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="in order">
+  <p class="q"><span class="n">19</span>Ten people maximum, ______ order to protect the path.</p>
+  <div class="fila"><input type="text" class="campo" placeholder="dos palabras" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="but">
+  <p class="q"><span class="n">20</span>I agree, ______ I'd add one thing.</p>
+  <div class="fila"><input type="text" class="campo" placeholder="conector" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+
+<h3>Ejercicio 5 · El vocabulario del debate</h3>
+<div class="item" data-answer="growth">
+  <p class="q"><span class="n">21</span>El crecimiento del turismo. (sustantivo)</p>
+  <div class="fila"><input type="text" class="campo" placeholder="sustantivo" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="heritage">
+  <p class="q"><span class="n">22</span>El patrimonio del valle. (sustantivo)</p>
+  <div class="fila"><input type="text" class="campo" placeholder="sustantivo" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="proposal">
+  <p class="q"><span class="n">23</span>Una propuesta para la reunión. (sustantivo)</p>
+  <div class="fila"><input type="text" class="campo" placeholder="sustantivo" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="training">
+  <p class="q"><span class="n">24</span>La capacitación de los guías. (sustantivo)</p>
+  <div class="fila"><input type="text" class="campo" placeholder="sustantivo" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="identity">
+  <p class="q"><span class="n">25</span>Sin perder la identidad del valle. (sustantivo)</p>
+  <div class="fila"><input type="text" class="campo" placeholder="sustantivo" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+
+<div class="btnbar" style="margin:26px 0 0">
+  <button class="sec" id="reiniciar">Reiniciar la práctica</button>
+</div>
+
+<h2><span class="num">Para seguir practicando</span>El diálogo de la clase</h2>
+<p>En la página del diálogo está el debate en el Centro de Difusión Patrimonial: Kate y Nicolás discuten si
+el valle puede crecer sin perder su identidad, con Camila moderando, el audio y el video para escucharlo
+otra vez.</p>
+
+<footer>
+  <p>Clase 17 · In My Opinion · English for Tourism, Valle del Río Hurtado.<br>
+  Este material es del alumno: no incluye las claves. Si una respuesta no te cuadra, vuelve a la tabla
+  de la parte 1 y compárala con tu oración.</p>
+</footer>
+
+</div>
+
+<script>
+(function(){
+  var items = Array.prototype.slice.call(document.querySelectorAll('.item'));
+  var scoreEl = document.getElementById('score');
+  document.getElementById('total').textContent = items.length;
+
+  function norm(s){
+    return (s || '').toLowerCase().replace(/[’‘`]/g, "'").replace(/[.,!?¿¡]/g, '').replace(/\s+/g, ' ').trim();
+  }
+  function actualizar(){
+    scoreEl.textContent = items.filter(function(i){ return i.classList.contains('is-ok'); }).length;
+  }
+  items.forEach(function(item){
+    var campo = item.querySelector('.campo');
+    var boton = item.querySelector('.check');
+    var fb = item.querySelector('.fb');
+    boton.addEventListener('click', function(){
+      var respuestas = item.getAttribute('data-answer').split('|').map(norm);
+      var valor = norm(campo.value);
+      item.classList.remove('is-ok','is-mal');
+      if (!valor){
+        fb.className = 'fb mal'; fb.textContent = 'Escribe o elige una respuesta.'; return;
+      }
+      if (respuestas.indexOf(valor) !== -1){
+        item.classList.add('is-ok');
+        fb.className = 'fb ok'; fb.textContent = '✓ Correcto';
+        campo.disabled = true; boton.disabled = true;
+      } else {
+        item.classList.add('is-mal');
+        fb.className = 'fb mal'; fb.textContent = '✗ Todavía no. Revisa la tabla y prueba otra vez.';
+      }
+      actualizar();
+    });
+    campo.addEventListener('keydown', function(e){
+      if (e.key === 'Enter'){ e.preventDefault(); boton.click(); }
+    });
+  });
+  document.getElementById('reiniciar').addEventListener('click', function(){
+    items.forEach(function(item){
+      item.classList.remove('is-ok','is-mal');
+      var campo = item.querySelector('.campo');
+      var boton = item.querySelector('.check');
+      campo.disabled = false; boton.disabled = false; campo.value = '';
+      var fb = item.querySelector('.fb'); fb.textContent = ''; fb.className = 'fb';
+    });
+    actualizar();
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
