@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clase 18 · First and second conditional</title>
+<style>
+  :root{
+    --verde:#1E4D33; --verde-caja:#245239; --terracota:#B04A28; --dorado:#C5A15A;
+    --papel:#FBF7EF; --papel2:#F3ECDD; --tinta:#1B2A22; --linea:#D9CFBC;
+    --ok:#2E7D4F; --mal:#B03A2E;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--papel2);color:var(--tinta);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-size:16px;line-height:1.55}
+  .page{max-width:1000px;margin:0 auto;background:var(--papel);padding:44px 56px 64px;box-shadow:0 2px 24px rgba(27,42,34,.12)}
+  header.top{border-bottom:3px double var(--dorado);padding-bottom:18px;margin-bottom:30px}
+  .eyebrow{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--terracota);font-weight:700}
+  h1{font-family:Georgia,"Times New Roman",serif;font-size:33px;line-height:1.12;margin:8px 0 6px;color:var(--verde);font-weight:400}
+  .sub{margin:0;color:#5A6B60;font-size:15px}
+  h2{font-family:Georgia,"Times New Roman",serif;font-size:24px;color:var(--verde);font-weight:400;
+     margin:38px 0 4px;padding-bottom:6px;border-bottom:1px solid var(--linea)}
+  h2 .num{color:var(--dorado);font-size:15px;letter-spacing:.1em;display:block;text-transform:uppercase;
+     font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-weight:700;margin-bottom:4px}
+  h3{font-size:16px;margin:22px 0 8px;color:var(--verde-caja)}
+  p{margin:10px 0}
+  .lead{font-size:17px;color:#3C4C42}
+  .tabla-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:14px 0}
+  table{border-collapse:collapse;width:100%;font-size:15px;background:#fff}
+  th,td{border:1px solid var(--linea);padding:9px 11px;text-align:left;vertical-align:top}
+  th{background:var(--verde-caja);color:#fff;font-weight:600;font-size:13px;letter-spacing:.04em;text-transform:uppercase}
+  tbody tr:nth-child(even){background:#FAF6ED}
+  .en{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;background:#F0E9D8;padding:1px 5px;border-radius:4px}
+  .caja{background:var(--papel2);border-left:4px solid var(--dorado);padding:14px 18px;margin:16px 0;font-size:15px}
+  .caja b{color:var(--verde-caja)}
+  .dos{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}
+  .tarjeta{background:#fff;border:1px solid var(--linea);padding:16px 18px}
+  .tarjeta h4{margin:0 0 6px;font-size:15px;color:var(--terracota);text-transform:uppercase;letter-spacing:.08em}
+  .item{background:#fff;border:1px solid var(--linea);padding:12px 14px;margin:10px 0}
+  .item.is-ok{border-color:var(--ok);background:#F2F8F4}
+  .item.is-mal{border-color:var(--mal);background:#FBF1F0}
+  .q{margin:0 0 8px;font-size:15.5px}
+  .q .n{color:var(--terracota);font-weight:700;margin-right:6px}
+  .fila{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  input[type=text],select{font-size:16px;padding:8px 10px;border:1px solid var(--linea);background:#fff;color:var(--tinta);border-radius:2px;min-width:150px}
+  input[type=text]{flex:1 1 200px}
+  select.ancho{min-width:100%;max-width:520px}
+  button{font-family:inherit;font-size:15px;padding:8px 16px;border:1px solid var(--verde);background:var(--verde);color:#fff;cursor:pointer;border-radius:2px}
+  button:hover{background:var(--verde-caja)}
+  button.sec{background:transparent;color:var(--verde)}
+  button.sec:hover{background:var(--papel2)}
+  .fb{font-size:14px;font-weight:600;min-height:20px}
+  .fb.ok{color:var(--ok)} .fb.mal{color:var(--mal)}
+  .marcador{position:sticky;top:0;background:var(--verde-caja);color:#fff;padding:10px 14px;font-size:14px;
+    display:flex;justify-content:space-between;align-items:center;z-index:5}
+  .marcador b{font-size:16px}
+  footer{border-top:1px solid var(--linea);margin-top:46px;padding-top:16px;font-size:13px;color:#6B7A70}
+  @media (max-width:760px){
+    .page{padding:26px 18px 44px}
+    h1{font-size:26px} h2{font-size:21px}
+    .dos{grid-template-columns:1fr}
+    body{font-size:15.5px}
+    .tabla-wrap table{min-width:520px}
+    th,td{padding:7px 9px}
+  }
+  @media print{
+    body{background:#fff}
+    .page{box-shadow:none;padding:0;max-width:none}
+    .marcador,.btnbar{display:none}
+    .item{break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+<div class="marcador">
+  <span>Clase 18 · práctica</span>
+  <span>Aciertos: <b id="score">0</b> / <b id="total">0</b></span>
+</div>
+
+<div class="page">
+
+<header class="top">
+  <p class="eyebrow">Clase 18 · Grammar</p>
+  <h1>First and second conditional</h1>
+  <p class="sub">English for Tourism · B1 · Valle del Río Hurtado</p>
+</header>
+
+<p class="lead">Vender turismo es decir «si vienes en septiembre, verás esto» y «si yo fuera tú, haría
+aquello». Esta página tiene las dos condicionales, la fórmula del consejo y veinticinco ejercicios que se
+corrigen solos. Los ejemplos son de un puesto de la Feria Costumbrista: la clase empieza ahí.</p>
+
+<h2><span class="num">Parte 1 · la explicación</span>Primer condicional: lo posible</h2>
+
+<p>Se usa cuando la condición puede cumplirse. Estructura: <b>if + presente simple</b>, y en la otra parte
+<b>will / can</b>.</p>
+
+<div class="tabla-wrap">
+<table>
+  <thead><tr><th>Condición</th><th>Resultado</th><th>Ejemplo</th></tr></thead>
+  <tbody>
+    <tr><td class="en">If you come in September,</td><td class="en">book early.</td><td>imperativo</td></tr>
+    <tr><td class="en">If she doesn't have a cabin,</td><td class="en">she'll find a room.</td><td>futuro con will</td></tr>
+    <tr><td class="en">If you don't have a car,</td><td class="en">you can take the bus.</td><td>posibilidad con can</td></tr>
+    <tr><td class="en">If it rains,</td><td class="en">the road is still fine.</td><td>presente en las dos partes</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="caja">
+  <b>Nunca «will» en la parte del if:</b> <span class="en">If you come in spring, you'll see snow</span>,
+  nunca «If you will come». El if va con presente.
+</div>
+
+<h2><span class="num">Parte 2</span>Segundo condicional: lo hipotético</h2>
+
+<p>Se usa cuando la condición es imaginaria o poco probable. Estructura: <b>if + pasado simple</b>, y en la
+otra parte <b>would + verbo</b>.</p>
+
+<div class="tabla-wrap">
+<table>
+  <thead><tr><th>Condición (pasado)</th><th>Resultado (would)</th></tr></thead>
+  <tbody>
+    <tr><td class="en">If I were you,</td><td class="en">I'd buy the cheese here.</td></tr>
+    <tr><td class="en">If they were full,</td><td class="en">I'd invite you to my house.</td></tr>
+    <tr><td class="en">If we had more time,</td><td class="en">we would stay a week.</td></tr>
+    <tr><td class="en">If you had a car,</td><td class="en">you'd drive to Pichasca.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="caja">
+  <b>Con el verbo to be se usa «were» para todas las personas:</b> <span class="en">if I were you · if he
+  were here</span>. Es la fórmula fija del consejo, y conviene aprenderla tal cual.
+</div>
+
+<h2><span class="num">Parte 3</span>If I were you: el consejo</h2>
+
+<div class="dos">
+  <div class="tarjeta">
+    <h4>La fórmula</h4>
+    <p class="en">If I were you, I'd go early.</p>
+    <p class="en">If I were you, I'd book today.</p>
+    <p class="en">If I were you, I'd take the bus.</p>
+  </div>
+  <div class="tarjeta">
+    <h4>Por qué sirve tanto</h4>
+    <p>Es un consejo fuerte, pero cortés: no ordena, imagina.</p>
+    <p>En turismo reemplaza a «you must», que suena a norma.</p>
+  </div>
+</div>
+
+<h2><span class="num">Parte 4</span>What if…? y la puntuación</h2>
+
+<div class="tabla-wrap">
+<table>
+  <thead><tr><th>Forma</th><th>Ejemplo</th><th>Nota</th></tr></thead>
+  <tbody>
+    <tr><td class="en">What if…?</td><td class="en">What if the cabins are full?</td><td>preguntar por el caso difícil</td></tr>
+    <tr><td class="en">In that case, …</td><td class="en">In that case, I'd call Carolina.</td><td>responder al caso</td></tr>
+    <tr><td class="en">If + frase, resultado</td><td class="en">If you come early, you'll see the birds.</td><td>coma después del if</td></tr>
+    <tr><td class="en">Resultado + if</td><td class="en">You'll see the birds if you come early.</td><td>sin coma</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2><span class="num">Parte 5 · práctica</span>Veinticinco ejercicios</h2>
+<p>Elige o escribe tu respuesta y aprieta <b>Comprobar</b>. Si está mal, puedes intentarlo otra vez.</p>
+
+<h3>Ejercicio 1 · Primer condicional</h3>
+<div class="item" data-answer="come">
+  <p class="q"><span class="n">1</span>If you ______ in September, book early. (come)</p>
+  <div class="fila"><input type="text" class="campo" placeholder="verbo" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="will find|'ll find">
+  <p class="q"><span class="n">2</span>If she doesn't have a cabin, she ______ a room. (find)</p>
+  <div class="fila"><input type="text" class="campo" placeholder="will + verbo" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="can">
+  <p class="q"><span class="n">3</span>If you like old places, you ______ visit Pichasca. (posibilidad)</p>
+  <div class="fila"><input type="text" class="campo" placeholder="can / will" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="rains">
+  <p class="q"><span class="n">4</span>If it ______, the road is still fine. (rain)</p>
+  <div class="fila"><input type="text" class="campo" placeholder="verbo" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="will call|'ll call">
+  <p class="q"><span class="n">5</span>If you send us your number, we ______ you. (call)</p>
+  <div class="fila"><input type="text" class="campo" placeholder="will + verbo" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+
+<h3>Ejercicio 2 · Segundo condicional</h3>
+<div class="item" data-answer="were">
+  <p class="q"><span class="n">6</span>If I ______ you, I'd buy the cheese here. (be)</p>
+  <div class="fila"><input type="text" class="campo" placeholder="pasado de be" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="would invite|'d invite">
+  <p class="q"><span class="n">7</span>If they were full, I ______ you to my house. (invite)</p>
+  <div class="fila"><input type="text" class="campo" placeholder="would + verbo" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="had">
+  <p class="q"><span class="n">8</span>If we ______ more time, we'd stay a week. (have)</p>
+  <div class="fila"><input type="text" class="campo" placeholder="pasado" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="would go|'d go">
+  <p class="q"><span class="n">9</span>I ______ early if I were you. (go)</p>
+  <div class="fila"><input type="text" class="campo" placeholder="would + verbo" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="would drive|'d drive">
+  <p class="q"><span class="n">10</span>If you had a car, you ______ to Pichasca. (drive)</p>
+  <div class="fila"><input type="text" class="campo" placeholder="would + verbo" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+
+<h3>Ejercicio 3 · ¿Cuál corresponde?</h3>
+<div class="item" data-answer="will see|'ll see">
+  <p class="q"><span class="n">11</span>If you come in spring, you ______ snow. <span class="sub">(posible)</span></p>
+  <div class="fila"><select class="campo ancho"><option value="">—</option><option>will see</option><option>would see</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="would buy|'d buy">
+  <p class="q"><span class="n">12</span>If I were you, I ______ the cheese here. <span class="sub">(consejo)</span></p>
+  <div class="fila"><select class="campo ancho"><option value="">—</option><option>would buy</option><option>will buy</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="were">
+  <p class="q"><span class="n">13</span>If the cabins ______ full, I'd invite you to my house.</p>
+  <div class="fila"><select class="campo ancho"><option value="">—</option><option>were</option><option>will be</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="can">
+  <p class="q"><span class="n">14</span>If you don't have a car, you ______ take the bus.</p>
+  <div class="fila"><select class="campo ancho"><option value="">—</option><option>can</option><option>would can</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="would stay|'d stay">
+  <p class="q"><span class="n">15</span>If we had more time, we ______ a week.</p>
+  <div class="fila"><select class="campo ancho"><option value="">—</option><option>would stay</option><option>will stay</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+
+<h3>Ejercicio 4 · Arma la frase</h3>
+<div class="item" data-answer="what">
+  <p class="q"><span class="n">16</span>______ if the cabins are full?</p>
+  <div class="fila"><input type="text" class="campo" placeholder="palabra" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="you">
+  <p class="q"><span class="n">17</span>If it rains, ______ can drive slowly.</p>
+  <div class="fila"><input type="text" class="campo" placeholder="sujeto" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="call">
+  <p class="q"><span class="n">18</span>If you want a cabin, ______ Carolina. (llamar)</p>
+  <div class="fila"><input type="text" class="campo" placeholder="imperativo" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="if">
+  <p class="q"><span class="n">19</span>______ I were you, I'd go early.</p>
+  <div class="fila"><input type="text" class="campo" placeholder="palabra" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="case">
+  <p class="q"><span class="n">20</span>In that ______, I'd call Carolina.</p>
+  <div class="fila"><input type="text" class="campo" placeholder="sustantivo" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+
+<h3>Ejercicio 5 · El vocabulario de las ofertas</h3>
+<div class="item" data-answer="early">
+  <p class="q"><span class="n">21</span>If you come in September, book ______. (temprano)</p>
+  <div class="fila"><input type="text" class="campo" placeholder="adverbio" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="full">
+  <p class="q"><span class="n">22</span>What if the cabins are ______? (llenas)</p>
+  <div class="fila"><input type="text" class="campo" placeholder="adjetivo" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="discount">
+  <p class="q"><span class="n">23</span>I'd offer you a ______. (descuento)</p>
+  <div class="fila"><input type="text" class="campo" placeholder="sustantivo" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="were">
+  <p class="q"><span class="n">24</span>If I ______ you, I'd go early. (fórmula del consejo)</p>
+  <div class="fila"><input type="text" class="campo" placeholder="verbo" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="crowds">
+  <p class="q"><span class="n">25</span>I'd go early, before the ______. (la gente)</p>
+  <div class="fila"><input type="text" class="campo" placeholder="sustantivo" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+
+<div class="btnbar" style="margin:26px 0 0">
+  <button class="sec" id="reiniciar">Reiniciar la práctica</button>
+</div>
+
+<h2><span class="num">Para seguir practicando</span>El diálogo de la clase</h2>
+<p>En la página del diálogo está Margarita resolviendo el caso de Kate y Robert, que llegaron a la feria sin
+reserva: qué hacer si las cabañas están llenas, si no hay auto o si llueve, con el audio y el video para
+escucharlo otra vez.</p>
+
+<footer>
+  <p>Clase 18 · If You Come in Spring… · English for Tourism, Valle del Río Hurtado.<br>
+  Este material es del alumno: no incluye las claves. Si una respuesta no te cuadra, vuelve a la tabla
+  de la parte 1 y compárala con tu oración.</p>
+</footer>
+
+</div>
+
+<script>
+(function(){
+  var items = Array.prototype.slice.call(document.querySelectorAll('.item'));
+  var scoreEl = document.getElementById('score');
+  document.getElementById('total').textContent = items.length;
+
+  function norm(s){
+    return (s || '').toLowerCase().replace(/[’‘`]/g, "'").replace(/[.,!?¿¡]/g, '').replace(/\s+/g, ' ').trim();
+  }
+  function actualizar(){
+    scoreEl.textContent = items.filter(function(i){ return i.classList.contains('is-ok'); }).length;
+  }
+  items.forEach(function(item){
+    var campo = item.querySelector('.campo');
+    var boton = item.querySelector('.check');
+    var fb = item.querySelector('.fb');
+    boton.addEventListener('click', function(){
+      var respuestas = item.getAttribute('data-answer').split('|').map(norm);
+      var valor = norm(campo.value);
+      item.classList.remove('is-ok','is-mal');
+      if (!valor){
+        fb.className = 'fb mal'; fb.textContent = 'Escribe o elige una respuesta.'; return;
+      }
+      if (respuestas.indexOf(valor) !== -1){
+        item.classList.add('is-ok');
+        fb.className = 'fb ok'; fb.textContent = '✓ Correcto';
+        campo.disabled = true; boton.disabled = true;
+      } else {
+        item.classList.add('is-mal');
+        fb.className = 'fb mal'; fb.textContent = '✗ Todavía no. Revisa la tabla y prueba otra vez.';
+      }
+      actualizar();
+    });
+    campo.addEventListener('keydown', function(e){
+      if (e.key === 'Enter'){ e.preventDefault(); boton.click(); }
+    });
+  });
+  document.getElementById('reiniciar').addEventListener('click', function(){
+    items.forEach(function(item){
+      item.classList.remove('is-ok','is-mal');
+      var campo = item.querySelector('.campo');
+      var boton = item.querySelector('.check');
+      campo.disabled = false; boton.disabled = false; campo.value = '';
+      var fb = item.querySelector('.fb'); fb.textContent = ''; fb.className = 'fb';
+    });
+    actualizar();
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
