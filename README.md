@@ -64,11 +64,11 @@ basta reemplazar los archivos manteniendo los nombres.
 ### 3.2 Cambios masivos de contenido (recomendado si se actualiza el programa)
 
 El sitio y el documento Word se generan desde un mismo archivo de datos:
-`contenido.py`, en la carpeta superior. Ahí están los 4 módulos, las 20 sesiones, los
+`contenido.py`, en la carpeta superior a `sitio-web/`. Ahí están los 4 módulos, las 20 sesiones, los
 grupos, el calendario, el vocabulario, las frases y la rúbrica.
 
 ```bash
-# desde la carpeta TAREAS_ESTUDIO
+# desde la carpeta curso_ingles_emprendedores
 python3 build_docx.py     # regenera el Word
 python3 build_site.py     # regenera el sitio (y actualiza la copia descargable)
 ```
@@ -78,7 +78,7 @@ Requiere Python 3 y la librería `python-docx` (solo para el Word).
 ### 3.3 Marca del sitio
 
 Las cuatro piezas de `assets/` **no se editan aquí**: `build_site.py` las copia en cada
-compilación desde `/Users/Geraldo/Desktop/TAREAS_ESTUDIO/assets/` (logo del curso). Para
+compilación desde `/Users/Geraldo/Desktop/curso_ingles_emprendedores/assets/` (logo del curso). Para
 cambiarlas se trabaja en la skill `identidad-visual-curso` y se regeneran los PNG.
 
 ## 3.4 Datos de contacto del curso
@@ -148,7 +148,7 @@ postula, oficina o emprendimiento, localidad, correo electrónico y WhatsApp. La
 
 1. Crear una planilla en <https://sheets.new> y llamarla «Inscripciones Inglés Río Hurtado 2026».
 2. Menú **Extensiones → Apps Script** y pegar el contenido de
-   `TAREAS_ESTUDIO/apps_script_inscripciones.gs`.
+   `inscripciones/apps_script_inscripciones.gs`.
 3. **Implementar → Nueva implementación → Aplicación web**: ejecutar como «Yo», acceso
    «Cualquier persona». Autorizar los permisos (hoja y envío de correo) y copiar la URL `/exec`.
 4. Pegar esa URL en `sitio-web/assets/inscripcion.js`, constante `INSCRIPCION.ENDPOINT`, y en
