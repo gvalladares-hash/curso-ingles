@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clase 14 · Imperatives and rules on the path</title>
+<style>
+  :root{
+    --verde:#1E4D33; --verde-caja:#245239; --terracota:#B04A28; --dorado:#C5A15A;
+    --papel:#FBF7EF; --papel2:#F3ECDD; --tinta:#1B2A22; --linea:#D9CFBC;
+    --ok:#2E7D4F; --mal:#B03A2E;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--papel2);color:var(--tinta);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-size:16px;line-height:1.55}
+  .page{max-width:1000px;margin:0 auto;background:var(--papel);padding:44px 56px 64px;box-shadow:0 2px 24px rgba(27,42,34,.12)}
+  header.top{border-bottom:3px double var(--dorado);padding-bottom:18px;margin-bottom:30px}
+  .eyebrow{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--terracota);font-weight:700}
+  h1{font-family:Georgia,"Times New Roman",serif;font-size:33px;line-height:1.12;margin:8px 0 6px;color:var(--verde);font-weight:400}
+  .sub{margin:0;color:#5A6B60;font-size:15px}
+  h2{font-family:Georgia,"Times New Roman",serif;font-size:24px;color:var(--verde);font-weight:400;
+     margin:38px 0 4px;padding-bottom:6px;border-bottom:1px solid var(--linea)}
+  h2 .num{color:var(--dorado);font-size:15px;letter-spacing:.1em;display:block;text-transform:uppercase;
+     font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-weight:700;margin-bottom:4px}
+  h3{font-size:16px;margin:22px 0 8px;color:var(--verde-caja)}
+  p{margin:10px 0}
+  .lead{font-size:17px;color:#3C4C42}
+  .tabla-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:14px 0}
+  table{border-collapse:collapse;width:100%;font-size:15px;background:#fff}
+  th,td{border:1px solid var(--linea);padding:9px 11px;text-align:left;vertical-align:top}
+  th{background:var(--verde-caja);color:#fff;font-weight:600;font-size:13px;letter-spacing:.04em;text-transform:uppercase}
+  tbody tr:nth-child(even){background:#FAF6ED}
+  .en{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;background:#F0E9D8;padding:1px 5px;border-radius:4px}
+  .caja{background:var(--papel2);border-left:4px solid var(--dorado);padding:14px 18px;margin:16px 0;font-size:15px}
+  .caja b{color:var(--verde-caja)}
+  .dos{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}
+  .tarjeta{background:#fff;border:1px solid var(--linea);padding:16px 18px}
+  .tarjeta h4{margin:0 0 6px;font-size:15px;color:var(--terracota);text-transform:uppercase;letter-spacing:.08em}
+  .item{background:#fff;border:1px solid var(--linea);padding:12px 14px;margin:10px 0}
+  .item.is-ok{border-color:var(--ok);background:#F2F8F4}
+  .item.is-mal{border-color:var(--mal);background:#FBF1F0}
+  .q{margin:0 0 8px;font-size:15.5px}
+  .q .n{color:var(--terracota);font-weight:700;margin-right:6px}
+  .fila{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  input[type=text],select{font-size:16px;padding:8px 10px;border:1px solid var(--linea);background:#fff;color:var(--tinta);border-radius:2px;min-width:150px}
+  input[type=text]{flex:1 1 200px}
+  select.ancho{min-width:100%;max-width:520px}
+  button{font-family:inherit;font-size:15px;padding:8px 16px;border:1px solid var(--verde);background:var(--verde);color:#fff;cursor:pointer;border-radius:2px}
+  button:hover{background:var(--verde-caja)}
+  button.sec{background:transparent;color:var(--verde)}
+  button.sec:hover{background:var(--papel2)}
+  .fb{font-size:14px;font-weight:600;min-height:20px}
+  .fb.ok{color:var(--ok)} .fb.mal{color:var(--mal)}
+  .marcador{position:sticky;top:0;background:var(--verde-caja);color:#fff;padding:10px 14px;font-size:14px;
+    display:flex;justify-content:space-between;align-items:center;z-index:5}
+  .marcador b{font-size:16px}
+  footer{border-top:1px solid var(--linea);margin-top:46px;padding-top:16px;font-size:13px;color:#6B7A70}
+  @media (max-width:760px){
+    .page{padding:26px 18px 44px}
+    h1{font-size:26px} h2{font-size:21px}
+    .dos{grid-template-columns:1fr}
+    body{font-size:15.5px}
+    .tabla-wrap table{min-width:520px}
+    th,td{padding:7px 9px}
+  }
+  @media print{
+    body{background:#fff}
+    .page{box-shadow:none;padding:0;max-width:none}
+    .marcador,.btnbar{display:none}
+    .item{break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+<div class="marcador">
+  <span>Clase 14 · práctica</span>
+  <span>Aciertos: <b id="score">0</b> / <b id="total">0</b></span>
+</div>
+
+<div class="page">
+
+<header class="top">
+  <p class="eyebrow">Clase 14 · Grammar</p>
+  <h1>Imperatives and rules on the path</h1>
+  <p class="sub">English for Tourism · A2 · Valle del Río Hurtado</p>
+</header>
+
+<p class="lead">Guiar a un visitante es decir qué hacer, qué no hacer y en qué orden. Esta página tiene las
+cuatro piezas —imperativos, <i>should</i>, <i>must / have to</i> y los secuenciadores— con veinticinco
+ejercicios que se corrigen solos. Los ejemplos son del sendero del Monumento Natural Pichasca: la clase
+empieza ahí.</p>
+
+<h2><span class="num">Parte 1 · la explicación</span>El imperativo</h2>
+
+<p>Se usa para dar instrucciones y para guiar. No lleva sujeto y el verbo va en forma base. La negación es
+<b>don't</b> + verbo.</p>
+
+<div class="tabla-wrap">
+<table>
+  <thead><tr><th>Forma</th><th>Ejemplo</th><th>Cuándo</th></tr></thead>
+  <tbody>
+    <tr><td class="en">Verbo + …</td><td class="en">Stay on the path.</td><td>instrucción</td></tr>
+    <tr><td class="en">Please, verbo + …</td><td class="en">Please, take your rubbish with you.</td><td>instrucción amable</td></tr>
+    <tr><td class="en">Don't + verbo</td><td class="en">Don't touch the fossils.</td><td>prohibición</td></tr>
+    <tr><td class="en">Let's + verbo</td><td class="en">Let's go.</td><td>invitar al grupo</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="caja">
+  <b>El imperativo no lleva sujeto ni «to»:</b> <span class="en">Stay on the path</span>, nunca «You stay
+  on the path» ni «To stay on the path». En un cartel, el imperativo es lo normal.
+</div>
+
+<h2><span class="num">Parte 2</span>Should: el consejo</h2>
+
+<div class="dos">
+  <div class="tarjeta">
+    <h4>Should / shouldn't</h4>
+    <p class="en">You should bring water.</p>
+    <p class="en">You shouldn't run near the cave.</p>
+    <p class="en">Should we wear a hat? — Yes, you should.</p>
+  </div>
+  <div class="tarjeta">
+    <h4>Cuándo se usa</h4>
+    <p>Para recomendar, no para obligar.</p>
+    <p class="en">It's very dry today: you should take water.</p>
+    <p>Si el visitante no lo hace, no pasa nada grave.</p>
+  </div>
+</div>
+
+<h2><span class="num">Parte 3</span>Must y have to: la obligación</h2>
+
+<div class="tabla-wrap">
+<table>
+  <thead><tr><th>Forma</th><th>Sentido</th><th>Ejemplo</th></tr></thead>
+  <tbody>
+    <tr><td class="en">must</td><td>obligación que impone el lugar</td><td class="en">You must wear a hat. · Visitors must stay on the path.</td></tr>
+    <tr><td class="en">mustn't</td><td>prohibición</td><td class="en">You mustn't run. The floor is wet.</td></tr>
+    <tr><td class="en">have to</td><td>obligación externa (norma, pago)</td><td class="en">Do we have to pay again?</td></tr>
+    <tr><td class="en">don't have to</td><td>no es necesario</td><td class="en">No, you don't have to. One ticket.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="caja">
+  <b>Cuidado con la diferencia:</b> <span class="en">you mustn't run</span> = está prohibido correr ·
+  <span class="en">you don't have to run</span> = no es necesario correr. Son cosas distintas y en el
+  sendero importan.
+</div>
+
+<h2><span class="num">Parte 4</span>Ordenar el recorrido</h2>
+
+<div class="tabla-wrap">
+<table>
+  <thead><tr><th>Marcador</th><th>Para qué</th><th>Ejemplo</th></tr></thead>
+  <tbody>
+    <tr><td class="en">first</td><td>abrir el recorrido</td><td class="en">First, please stay on the path.</td></tr>
+    <tr><td class="en">then / next</td><td>lo que sigue</td><td class="en">Then we visit the cave.</td></tr>
+    <tr><td class="en">finally</td><td>cerrar</td><td class="en">Finally, the small museum.</td></tr>
+    <tr><td class="en">on your left / right</td><td>ubicar</td><td class="en">On your left there's a sign.</td></tr>
+    <tr><td class="en">next to · in front of</td><td>ubicar</td><td class="en">The car park is next to the entrance.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2><span class="num">Parte 5 · práctica</span>Veinticinco ejercicios</h2>
+<p>Elige o escribe tu respuesta y aprieta <b>Comprobar</b>. Si está mal, puedes intentarlo otra vez.</p>
+
+<h3>Ejercicio 1 · El imperativo</h3>
+<div class="item" data-answer="stay">
+  <p class="q"><span class="n">1</span>______ on the path, please. (stay)</p>
+  <div class="fila"><input type="text" class="campo" placeholder="imperativo" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="don't|do not">
+  <p class="q"><span class="n">2</span>______ touch the fossils. (prohibición)</p>
+  <div class="fila"><input type="text" class="campo" placeholder="negación" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="take">
+  <p class="q"><span class="n">3</span>______ your rubbish with you. (take)</p>
+  <div class="fila"><input type="text" class="campo" placeholder="imperativo" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="don't|do not">
+  <p class="q"><span class="n">4</span>______ feed the animals. (prohibición)</p>
+  <div class="fila"><input type="text" class="campo" placeholder="negación" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="keep">
+  <p class="q"><span class="n">5</span>______ your voice low, please. (keep)</p>
+  <div class="fila"><input type="text" class="campo" placeholder="imperativo" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+
+<h3>Ejercicio 2 · Should / shouldn't</h3>
+<div class="item" data-answer="should">
+  <p class="q"><span class="n">6</span>You ______ bring water: it's very dry today.</p>
+  <div class="fila"><select class="campo"><option value="">—</option><option>should</option><option>shouldn't</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="shouldn't">
+  <p class="q"><span class="n">7</span>You ______ run near the cave.</p>
+  <div class="fila"><select class="campo"><option value="">—</option><option>shouldn't</option><option>should</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="should">
+  <p class="q"><span class="n">8</span>______ we wear a hat? — Yes, you should.</p>
+  <div class="fila"><select class="campo"><option value="">—</option><option>Should</option><option>Must</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="should">
+  <p class="q"><span class="n">9</span>You ______ take a jacket: the nights are cold.</p>
+  <div class="fila"><select class="campo"><option value="">—</option><option>should</option><option>shouldn't</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="shouldn't">
+  <p class="q"><span class="n">10</span>You ______ climb the rocks: it's a protected area.</p>
+  <div class="fila"><select class="campo"><option value="">—</option><option>shouldn't</option><option>should</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+
+<h3>Ejercicio 3 · Must, mustn't, have to</h3>
+<div class="item" data-answer="must">
+  <p class="q"><span class="n">11</span>You ______ wear a hat: the sun is strong at midday.</p>
+  <div class="fila"><select class="campo"><option value="">—</option><option>must</option><option>mustn't</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="mustn't">
+  <p class="q"><span class="n">12</span>You ______ run: the floor is wet.</p>
+  <div class="fila"><select class="campo"><option value="">—</option><option>mustn't</option><option>don't have to</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="have to">
+  <p class="q"><span class="n">13</span>Do we ______ pay again?</p>
+  <div class="fila"><select class="campo"><option value="">—</option><option>have to</option><option>must</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="don't have to|do not have to">
+  <p class="q"><span class="n">14</span>No, you ______ : one ticket for the whole visit. <span class="sub">(no es necesario)</span></p>
+  <div class="fila"><select class="campo"><option value="">—</option><option>don't have to</option><option>mustn't</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="must">
+  <p class="q"><span class="n">15</span>Visitors ______ stay on the path. <span class="sub">(norma del lugar)</span></p>
+  <div class="fila"><select class="campo"><option value="">—</option><option>must</option><option>should</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+
+<h3>Ejercicio 4 · Ordenar y ubicar</h3>
+<div class="item" data-answer="first">
+  <p class="q"><span class="n">16</span>______ , please stay on the path.</p>
+  <div class="fila"><select class="campo"><option value="">—</option><option>First</option><option>Finally</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="then">
+  <p class="q"><span class="n">17</span>______ we visit the cave.</p>
+  <div class="fila"><select class="campo"><option value="">—</option><option>Then</option><option>First</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="finally">
+  <p class="q"><span class="n">18</span>______ , we see the dinosaur bones in the museum.</p>
+  <div class="fila"><select class="campo"><option value="">—</option><option>Finally</option><option>Then</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="on">
+  <p class="q"><span class="n">19</span>Look, ______ your left there's a sign.</p>
+  <div class="fila"><input type="text" class="campo" placeholder="preposición" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="next to">
+  <p class="q"><span class="n">20</span>The car park is ______ the entrance.</p>
+  <div class="fila"><input type="text" class="campo" placeholder="dos palabras" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+
+<h3>Ejercicio 5 · El vocabulario del sendero</h3>
+<div class="item" data-answer="path">
+  <p class="q"><span class="n">21</span>El sendero por donde se camina.</p>
+  <div class="fila"><input type="text" class="campo" placeholder="sustantivo" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="rubbish">
+  <p class="q"><span class="n">22</span>La basura que se lleva de vuelta.</p>
+  <div class="fila"><input type="text" class="campo" placeholder="sustantivo" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="sign">
+  <p class="q"><span class="n">23</span>El cartel que dice qué está permitido.</p>
+  <div class="fila"><input type="text" class="campo" placeholder="sustantivo" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="protected">
+  <p class="q"><span class="n">24</span>It's a ______ area: you can't climb the rocks.</p>
+  <div class="fila"><input type="text" class="campo" placeholder="adjetivo" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="allowed">
+  <p class="q"><span class="n">25</span>Photos are ______, but only on the path. (permitidas)</p>
+  <div class="fila"><input type="text" class="campo" placeholder="adjetivo" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+
+<div class="btnbar" style="margin:26px 0 0">
+  <button class="sec" id="reiniciar">Reiniciar la práctica</button>
+</div>
+
+<h2><span class="num">Para seguir practicando</span>El diálogo de la clase</h2>
+<p>En la página del diálogo está Camila guiando a Kate y Robert por el sendero de Pichasca: las normas, el
+cartel del área protegida, la cueva y los huesos del museo, con el audio y el video para escucharlo otra
+vez.</p>
+
+<footer>
+  <p>Clase 14 · A Tour of the Valley · English for Tourism, Valle del Río Hurtado.<br>
+  Este material es del alumno: no incluye las claves. Si una respuesta no te cuadra, vuelve a la tabla
+  de la parte 1 y compárala con tu oración.</p>
+</footer>
+
+</div>
+
+<script>
+(function(){
+  var items = Array.prototype.slice.call(document.querySelectorAll('.item'));
+  var scoreEl = document.getElementById('score');
+  document.getElementById('total').textContent = items.length;
+
+  function norm(s){
+    return (s || '').toLowerCase().replace(/[’‘`]/g, "'").replace(/[.,!?¿¡]/g, '').replace(/\s+/g, ' ').trim();
+  }
+  function actualizar(){
+    scoreEl.textContent = items.filter(function(i){ return i.classList.contains('is-ok'); }).length;
+  }
+  items.forEach(function(item){
+    var campo = item.querySelector('.campo');
+    var boton = item.querySelector('.check');
+    var fb = item.querySelector('.fb');
+    boton.addEventListener('click', function(){
+      var respuestas = item.getAttribute('data-answer').split('|').map(norm);
+      var valor = norm(campo.value);
+      item.classList.remove('is-ok','is-mal');
+      if (!valor){
+        fb.className = 'fb mal'; fb.textContent = 'Escribe o elige una respuesta.'; return;
+      }
+      if (respuestas.indexOf(valor) !== -1){
+        item.classList.add('is-ok');
+        fb.className = 'fb ok'; fb.textContent = '✓ Correcto';
+        campo.disabled = true; boton.disabled = true;
+      } else {
+        item.classList.add('is-mal');
+        fb.className = 'fb mal'; fb.textContent = '✗ Todavía no. Revisa la tabla y prueba otra vez.';
+      }
+      actualizar();
+    });
+    campo.addEventListener('keydown', function(e){
+      if (e.key === 'Enter'){ e.preventDefault(); boton.click(); }
+    });
+  });
+  document.getElementById('reiniciar').addEventListener('click', function(){
+    items.forEach(function(item){
+      item.classList.remove('is-ok','is-mal');
+      var campo = item.querySelector('.campo');
+      var boton = item.querySelector('.check');
+      campo.disabled = false; boton.disabled = false; campo.value = '';
+      var fb = item.querySelector('.fb'); fb.textContent = ''; fb.className = 'fb';
+    });
+    actualizar();
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>

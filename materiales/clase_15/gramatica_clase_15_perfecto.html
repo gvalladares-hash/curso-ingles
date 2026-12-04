@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clase 15 · Have you ever…? Experiences and the seasons</title>
+<style>
+  :root{
+    --verde:#1E4D33; --verde-caja:#245239; --terracota:#B04A28; --dorado:#C5A15A;
+    --papel:#FBF7EF; --papel2:#F3ECDD; --tinta:#1B2A22; --linea:#D9CFBC;
+    --ok:#2E7D4F; --mal:#B03A2E;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--papel2);color:var(--tinta);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-size:16px;line-height:1.55}
+  .page{max-width:1000px;margin:0 auto;background:var(--papel);padding:44px 56px 64px;box-shadow:0 2px 24px rgba(27,42,34,.12)}
+  header.top{border-bottom:3px double var(--dorado);padding-bottom:18px;margin-bottom:30px}
+  .eyebrow{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--terracota);font-weight:700}
+  h1{font-family:Georgia,"Times New Roman",serif;font-size:33px;line-height:1.12;margin:8px 0 6px;color:var(--verde);font-weight:400}
+  .sub{margin:0;color:#5A6B60;font-size:15px}
+  h2{font-family:Georgia,"Times New Roman",serif;font-size:24px;color:var(--verde);font-weight:400;
+     margin:38px 0 4px;padding-bottom:6px;border-bottom:1px solid var(--linea)}
+  h2 .num{color:var(--dorado);font-size:15px;letter-spacing:.1em;display:block;text-transform:uppercase;
+     font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-weight:700;margin-bottom:4px}
+  h3{font-size:16px;margin:22px 0 8px;color:var(--verde-caja)}
+  p{margin:10px 0}
+  .lead{font-size:17px;color:#3C4C42}
+  .tabla-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:14px 0}
+  table{border-collapse:collapse;width:100%;font-size:15px;background:#fff}
+  th,td{border:1px solid var(--linea);padding:9px 11px;text-align:left;vertical-align:top}
+  th{background:var(--verde-caja);color:#fff;font-weight:600;font-size:13px;letter-spacing:.04em;text-transform:uppercase}
+  tbody tr:nth-child(even){background:#FAF6ED}
+  .en{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;background:#F0E9D8;padding:1px 5px;border-radius:4px}
+  .caja{background:var(--papel2);border-left:4px solid var(--dorado);padding:14px 18px;margin:16px 0;font-size:15px}
+  .caja b{color:var(--verde-caja)}
+  .dos{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}
+  .tarjeta{background:#fff;border:1px solid var(--linea);padding:16px 18px}
+  .tarjeta h4{margin:0 0 6px;font-size:15px;color:var(--terracota);text-transform:uppercase;letter-spacing:.08em}
+  .item{background:#fff;border:1px solid var(--linea);padding:12px 14px;margin:10px 0}
+  .item.is-ok{border-color:var(--ok);background:#F2F8F4}
+  .item.is-mal{border-color:var(--mal);background:#FBF1F0}
+  .q{margin:0 0 8px;font-size:15.5px}
+  .q .n{color:var(--terracota);font-weight:700;margin-right:6px}
+  .fila{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  input[type=text],select{font-size:16px;padding:8px 10px;border:1px solid var(--linea);background:#fff;color:var(--tinta);border-radius:2px;min-width:150px}
+  input[type=text]{flex:1 1 200px}
+  select.ancho{min-width:100%;max-width:520px}
+  button{font-family:inherit;font-size:15px;padding:8px 16px;border:1px solid var(--verde);background:var(--verde);color:#fff;cursor:pointer;border-radius:2px}
+  button:hover{background:var(--verde-caja)}
+  button.sec{background:transparent;color:var(--verde)}
+  button.sec:hover{background:var(--papel2)}
+  .fb{font-size:14px;font-weight:600;min-height:20px}
+  .fb.ok{color:var(--ok)} .fb.mal{color:var(--mal)}
+  .marcador{position:sticky;top:0;background:var(--verde-caja);color:#fff;padding:10px 14px;font-size:14px;
+    display:flex;justify-content:space-between;align-items:center;z-index:5}
+  .marcador b{font-size:16px}
+  footer{border-top:1px solid var(--linea);margin-top:46px;padding-top:16px;font-size:13px;color:#6B7A70}
+  @media (max-width:760px){
+    .page{padding:26px 18px 44px}
+    h1{font-size:26px} h2{font-size:21px}
+    .dos{grid-template-columns:1fr}
+    body{font-size:15.5px}
+    .tabla-wrap table{min-width:520px}
+    th,td{padding:7px 9px}
+  }
+  @media print{
+    body{background:#fff}
+    .page{box-shadow:none;padding:0;max-width:none}
+    .marcador,.btnbar{display:none}
+    .item{break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+<div class="marcador">
+  <span>Clase 15 · práctica</span>
+  <span>Aciertos: <b id="score">0</b> / <b id="total">0</b></span>
+</div>
+
+<div class="page">
+
+<header class="top">
+  <p class="eyebrow">Clase 15 · Grammar</p>
+  <h1>Have you ever…? Experiences and the seasons</h1>
+  <p class="sub">English for Tourism · A2 · Valle del Río Hurtado</p>
+</header>
+
+<p class="lead">Para recomendar la mejor época hay que hablar de experiencias —lo que uno ha visto o nunca
+ha visto— y del tiempo que hará. Esta página tiene el presente perfecto, <i>ever / never</i>, el contraste
+con el pasado y <i>will</i> para predecir, con veinticinco ejercicios que se corrigen solos. Los ejemplos
+son de las cabañas de Serón: la clase empieza ahí.</p>
+
+<h2><span class="num">Parte 1 · la explicación</span>El presente perfecto</h2>
+
+<p>Se forma con <b>have / has + participio</b>. Sirve para hablar de experiencias de la vida, sin decir
+cuándo ocurrieron.</p>
+
+<div class="tabla-wrap">
+<table>
+  <thead><tr><th>Persona</th><th>Forma</th><th>Ejemplo</th></tr></thead>
+  <tbody>
+    <tr><td>I / you / we / they</td><td class="en">have (I've) + participio</td><td class="en">I've seen them near the river.</td></tr>
+    <tr><td>he / she / it</td><td class="en">has + participio</td><td class="en">She's never seen a tricahue.</td></tr>
+    <tr><td>Negación</td><td class="en">haven't / hasn't</td><td class="en">No, I haven't.</td></tr>
+    <tr><td>Pregunta</td><td class="en">Have you ever…?</td><td class="en">Have you ever seen a tricahue?</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="caja">
+  <b>Participios que no siguen la regla:</b> <span class="en">see → seen · be → been · go → been / gone ·
+  eat → eaten · take → taken · do → done</span>. Son los mismos verbos que ya se conocen en pasado; solo
+  cambia la forma.
+</div>
+
+<h2><span class="num">Parte 2</span>Ever y never</h2>
+
+<div class="dos">
+  <div class="tarjeta">
+    <h4>Ever: en la pregunta</h4>
+    <p class="en">Have you ever seen a tricahue?</p>
+    <p class="en">Have you ever gone birdwatching?</p>
+    <p class="en">Have you ever seen the Milky Way?</p>
+  </div>
+  <div class="tarjeta">
+    <h4>Never: en la respuesta</h4>
+    <p class="en">Never.</p>
+    <p class="en">I've never seen it so clear.</p>
+    <p class="en">She's never been here before.</p>
+  </div>
+</div>
+
+<div class="caja">
+  <b>Never ya es negación:</b> <span class="en">I've never seen it</span>, nunca «I haven't never seen it».
+</div>
+
+<h2><span class="num">Parte 3</span>Presente perfecto o pasado simple</h2>
+
+<div class="tabla-wrap">
+<table>
+  <thead><tr><th>Tiempo</th><th>Uso</th><th>Ejemplo</th></tr></thead>
+  <tbody>
+    <tr><td class="en">presente perfecto</td><td>experiencia, sin fecha</td><td class="en">Have you ever seen a tricahue?</td></tr>
+    <tr><td class="en">presente perfecto</td><td>lo que sigue siendo verdad</td><td class="en">I've never seen it so clear.</td></tr>
+    <tr><td class="en">pasado simple</td><td>con cuándo</td><td class="en">A family from Germany saw three last year.</td></tr>
+    <tr><td class="en">pasado simple</td><td>cuando se pregunta por el momento</td><td class="en">When did you see it?</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="caja">
+  <b>La regla práctica:</b> si en la frase hay una fecha —<i>last year, yesterday, in March</i>— va pasado
+  simple. Si no hay fecha, presente perfecto.
+</div>
+
+<h2><span class="num">Parte 4</span>Will: predecir</h2>
+
+<div class="tabla-wrap">
+<table>
+  <thead><tr><th>Forma</th><th>Ejemplo</th></tr></thead>
+  <tbody>
+    <tr><td class="en">will / 'll + verbo</td><td class="en">You'll see snow on the mountains.</td></tr>
+    <tr><td class="en">won't + verbo</td><td class="en">You won't regret it.</td></tr>
+    <tr><td class="en">Will it…? — Yes, it will.</td><td class="en">Will it rain next week?</td></tr>
+    <tr><td class="en">might (puede que)</td><td class="en">It might rain, but not much.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2><span class="num">Parte 5</span>El clima y la temporada</h2>
+
+<div class="tabla-wrap">
+<table>
+  <thead><tr><th>English</th><th>Español</th><th>Frase de la clase</th></tr></thead>
+  <tbody>
+    <tr><td class="en">clear sky</td><td>cielo despejado</td><td class="en">The sky is perfect.</td></tr>
+    <tr><td class="en">dark skies</td><td>cielos oscuros</td><td class="en">Very dark skies for stargazing.</td></tr>
+    <tr><td class="en">frost</td><td>helada</td><td class="en">Is there frost in winter?</td></tr>
+    <tr><td class="en">high season</td><td>temporada alta</td><td class="en">From December to February.</td></tr>
+    <tr><td class="en">warm / cold</td><td>cálido / frío</td><td class="en">It's warm and clear in spring.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2><span class="num">Parte 6 · práctica</span>Veinticinco ejercicios</h2>
+<p>Elige o escribe tu respuesta y aprieta <b>Comprobar</b>. Si está mal, puedes intentarlo otra vez.</p>
+
+<h3>Ejercicio 1 · El presente perfecto</h3>
+<div class="item" data-answer="have">
+  <p class="q"><span class="n">1</span>______ you ever seen a tricahue?</p>
+  <div class="fila"><input type="text" class="campo" placeholder="Have / Has" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="never">
+  <p class="q"><span class="n">2</span>I've ______ seen the Milky Way so clear. (nunca)</p>
+  <div class="fila"><input type="text" class="campo" placeholder="adverbio" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="has">
+  <p class="q"><span class="n">3</span>She ______ seen three tricahues. (ha)</p>
+  <div class="fila"><input type="text" class="campo" placeholder="have / has" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="have">
+  <p class="q"><span class="n">4</span>We ______ been to Pichasca twice. (hemos)</p>
+  <div class="fila"><input type="text" class="campo" placeholder="have / has" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="has">
+  <p class="q"><span class="n">5</span>______ he ever gone birdwatching?</p>
+  <div class="fila"><input type="text" class="campo" placeholder="Have / Has" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+
+<h3>Ejercicio 2 · El participio</h3>
+<div class="item" data-answer="seen">
+  <p class="q"><span class="n">6</span>see → ______</p>
+  <div class="fila"><input type="text" class="campo" placeholder="participio" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="eaten">
+  <p class="q"><span class="n">7</span>eat → ______</p>
+  <div class="fila"><input type="text" class="campo" placeholder="participio" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="been">
+  <p class="q"><span class="n">8</span>be → ______</p>
+  <div class="fila"><input type="text" class="campo" placeholder="participio" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="taken">
+  <p class="q"><span class="n">9</span>take → ______</p>
+  <div class="fila"><input type="text" class="campo" placeholder="participio" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="been|gone">
+  <p class="q"><span class="n">10</span>go → ______ (con «have»: he ido)</p>
+  <div class="fila"><input type="text" class="campo" placeholder="participio" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+
+<h3>Ejercicio 3 · Presente perfecto o pasado simple</h3>
+<div class="item" data-answer="have">
+  <p class="q"><span class="n">11</span>______ you ever seen a tricahue?</p>
+  <div class="fila"><select class="campo"><option value="">—</option><option>Have</option><option>Did</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="did">
+  <p class="q"><span class="n">12</span>When ______ you see it?</p>
+  <div class="fila"><select class="campo"><option value="">—</option><option>did</option><option>have</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="saw">
+  <p class="q"><span class="n">13</span>I ______ it last year. (ver, con fecha)</p>
+  <div class="fila"><select class="campo"><option value="">—</option><option>saw</option><option>have seen</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="have">
+  <p class="q"><span class="n">14</span>I ______ never seen snow here.</p>
+  <div class="fila"><select class="campo"><option value="">—</option><option>have</option><option>did</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="saw">
+  <p class="q"><span class="n">15</span>She ______ three birds yesterday.</p>
+  <div class="fila"><select class="campo"><option value="">—</option><option>saw</option><option>has seen</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+
+<h3>Ejercicio 4 · Will</h3>
+<div class="item" data-answer="will|'ll">
+  <p class="q"><span class="n">16</span>You ______ see snow on the mountains. (verán)</p>
+  <div class="fila"><input type="text" class="campo" placeholder="will / 'll" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="will">
+  <p class="q"><span class="n">17</span>______ it rain next week?</p>
+  <div class="fila"><input type="text" class="campo" placeholder="Will / Do" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="will|'ll">
+  <p class="q"><span class="n">18</span>We ______ come back in spring.</p>
+  <div class="fila"><input type="text" class="campo" placeholder="will / 'll" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="won't|will not">
+  <p class="q"><span class="n">19</span>You ______ regret it. (negativo)</p>
+  <div class="fila"><input type="text" class="campo" placeholder="negación" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="will|'ll">
+  <p class="q"><span class="n">20</span>I ______ save you a cabin. (les guardo)</p>
+  <div class="fila"><input type="text" class="campo" placeholder="will / 'll" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+
+<h3>Ejercicio 5 · El clima y la temporada</h3>
+<div class="item" data-answer="frost">
+  <p class="q"><span class="n">21</span>Is there ______ in winter? (heladas)</p>
+  <div class="fila"><input type="text" class="campo" placeholder="sustantivo" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="clear">
+  <p class="q"><span class="n">22</span>The sky is ______ tonight. (despejado)</p>
+  <div class="fila"><input type="text" class="campo" placeholder="adjetivo" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="high season">
+  <p class="q"><span class="n">23</span>December to February is the ______ ______. (temporada alta)</p>
+  <div class="fila"><input type="text" class="campo" placeholder="dos palabras" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="stargazing">
+  <p class="q"><span class="n">24</span>This valley is perfect for ______. (observar estrellas)</p>
+  <div class="fila"><input type="text" class="campo" placeholder="sustantivo" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="warm">
+  <p class="q"><span class="n">25</span>In spring it's ______ and clear. (cálido)</p>
+  <div class="fila"><input type="text" class="campo" placeholder="adjetivo" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+
+<div class="btnbar" style="margin:26px 0 0">
+  <button class="sec" id="reiniciar">Reiniciar la práctica</button>
+</div>
+
+<h2><span class="num">Para seguir practicando</span>El diálogo de la clase</h2>
+<p>En la página del diálogo está Carolina contándoles a Kate y Robert qué se puede ver en el valle: el
+tricahue, los cielos oscuros y la mejor época para volver, con el audio y el video para escucharlo otra
+vez.</p>
+
+<footer>
+  <p>Clase 15 · Have You Ever Seen a Tricahue? · English for Tourism, Valle del Río Hurtado.<br>
+  Este material es del alumno: no incluye las claves. Si una respuesta no te cuadra, vuelve a la tabla
+  de la parte 1 y compárala con tu oración.</p>
+</footer>
+
+</div>
+
+<script>
+(function(){
+  var items = Array.prototype.slice.call(document.querySelectorAll('.item'));
+  var scoreEl = document.getElementById('score');
+  document.getElementById('total').textContent = items.length;
+
+  function norm(s){
+    return (s || '').toLowerCase().replace(/[’‘`]/g, "'").replace(/[.,!?¿¡]/g, '').replace(/\s+/g, ' ').trim();
+  }
+  function actualizar(){
+    scoreEl.textContent = items.filter(function(i){ return i.classList.contains('is-ok'); }).length;
+  }
+  items.forEach(function(item){
+    var campo = item.querySelector('.campo');
+    var boton = item.querySelector('.check');
+    var fb = item.querySelector('.fb');
+    boton.addEventListener('click', function(){
+      var respuestas = item.getAttribute('data-answer').split('|').map(norm);
+      var valor = norm(campo.value);
+      item.classList.remove('is-ok','is-mal');
+      if (!valor){
+        fb.className = 'fb mal'; fb.textContent = 'Escribe o elige una respuesta.'; return;
+      }
+      if (respuestas.indexOf(valor) !== -1){
+        item.classList.add('is-ok');
+        fb.className = 'fb ok'; fb.textContent = '✓ Correcto';
+        campo.disabled = true; boton.disabled = true;
+      } else {
+        item.classList.add('is-mal');
+        fb.className = 'fb mal'; fb.textContent = '✗ Todavía no. Revisa la tabla y prueba otra vez.';
+      }
+      actualizar();
+    });
+    campo.addEventListener('keydown', function(e){
+      if (e.key === 'Enter'){ e.preventDefault(); boton.click(); }
+    });
+  });
+  document.getElementById('reiniciar').addEventListener('click', function(){
+    items.forEach(function(item){
+      item.classList.remove('is-ok','is-mal');
+      var campo = item.querySelector('.campo');
+      var boton = item.querySelector('.check');
+      campo.disabled = false; boton.disabled = false; campo.value = '';
+      var fb = item.querySelector('.fb'); fb.textContent = ''; fb.className = 'fb';
+    });
+    actualizar();
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
