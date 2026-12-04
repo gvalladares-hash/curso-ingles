@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clase 10 · Paying, counting and leaving</title>
+<style>
+  :root{
+    --verde:#1E4D33; --verde-caja:#245239; --terracota:#B04A28; --dorado:#C5A15A;
+    --papel:#FBF7EF; --papel2:#F3ECDD; --tinta:#1B2A22; --linea:#D9CFBC;
+    --ok:#2E7D4F; --mal:#B03A2E;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--papel2);color:var(--tinta);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-size:16px;line-height:1.55}
+  .page{max-width:1000px;margin:0 auto;background:var(--papel);padding:44px 56px 64px;box-shadow:0 2px 24px rgba(27,42,34,.12)}
+  header.top{border-bottom:3px double var(--dorado);padding-bottom:18px;margin-bottom:30px}
+  .eyebrow{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--terracota);font-weight:700}
+  h1{font-family:Georgia,"Times New Roman",serif;font-size:33px;line-height:1.12;margin:8px 0 6px;color:var(--verde);font-weight:400}
+  .sub{margin:0;color:#5A6B60;font-size:15px}
+  h2{font-family:Georgia,"Times New Roman",serif;font-size:24px;color:var(--verde);font-weight:400;
+     margin:38px 0 4px;padding-bottom:6px;border-bottom:1px solid var(--linea)}
+  h2 .num{color:var(--dorado);font-size:15px;letter-spacing:.1em;display:block;text-transform:uppercase;
+     font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-weight:700;margin-bottom:4px}
+  h3{font-size:16px;margin:22px 0 8px;color:var(--verde-caja)}
+  p{margin:10px 0}
+  .lead{font-size:17px;color:#3C4C42}
+  .tabla-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:14px 0}
+  table{border-collapse:collapse;width:100%;font-size:15px;background:#fff}
+  th,td{border:1px solid var(--linea);padding:9px 11px;text-align:left;vertical-align:top}
+  th{background:var(--verde-caja);color:#fff;font-weight:600;font-size:13px;letter-spacing:.04em;text-transform:uppercase}
+  tbody tr:nth-child(even){background:#FAF6ED}
+  .en{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;background:#F0E9D8;padding:1px 5px;border-radius:4px}
+  .caja{background:var(--papel2);border-left:4px solid var(--dorado);padding:14px 18px;margin:16px 0;font-size:15px}
+  .caja b{color:var(--verde-caja)}
+  .dos{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}
+  .tarjeta{background:#fff;border:1px solid var(--linea);padding:16px 18px}
+  .tarjeta h4{margin:0 0 6px;font-size:15px;color:var(--terracota);text-transform:uppercase;letter-spacing:.08em}
+  .item{background:#fff;border:1px solid var(--linea);padding:12px 14px;margin:10px 0}
+  .item.is-ok{border-color:var(--ok);background:#F2F8F4}
+  .item.is-mal{border-color:var(--mal);background:#FBF1F0}
+  .q{margin:0 0 8px;font-size:15.5px}
+  .q .n{color:var(--terracota);font-weight:700;margin-right:6px}
+  .fila{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  input[type=text],select{font-size:16px;padding:8px 10px;border:1px solid var(--linea);background:#fff;color:var(--tinta);border-radius:2px;min-width:150px}
+  input[type=text]{flex:1 1 200px}
+  select.ancho{min-width:100%;max-width:520px}
+  button{font-family:inherit;font-size:15px;padding:8px 16px;border:1px solid var(--verde);background:var(--verde);color:#fff;cursor:pointer;border-radius:2px}
+  button:hover{background:var(--verde-caja)}
+  button.sec{background:transparent;color:var(--verde)}
+  button.sec:hover{background:var(--papel2)}
+  .fb{font-size:14px;font-weight:600;min-height:20px}
+  .fb.ok{color:var(--ok)} .fb.mal{color:var(--mal)}
+  .marcador{position:sticky;top:0;background:var(--verde-caja);color:#fff;padding:10px 14px;font-size:14px;
+    display:flex;justify-content:space-between;align-items:center;z-index:5}
+  .marcador b{font-size:16px}
+  footer{border-top:1px solid var(--linea);margin-top:46px;padding-top:16px;font-size:13px;color:#6B7A70}
+  @media (max-width:760px){
+    .page{padding:26px 18px 44px}
+    h1{font-size:26px} h2{font-size:21px}
+    .dos{grid-template-columns:1fr}
+    body{font-size:15.5px}
+    .tabla-wrap table{min-width:520px}
+    th,td{padding:7px 9px}
+  }
+  @media print{
+    body{background:#fff}
+    .page{box-shadow:none;padding:0;max-width:none}
+    .marcador,.btnbar{display:none}
+    .item{break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+<div class="marcador">
+  <span>Clase 10 · práctica</span>
+  <span>Aciertos: <b id="score">0</b> / <b id="total">0</b></span>
+</div>
+
+<div class="page">
+
+<header class="top">
+  <p class="eyebrow">Clase 10 · Grammar</p>
+  <h1>Paying, counting and leaving</h1>
+  <p class="sub">English for Tourism · A1+ · Valle del Río Hurtado</p>
+</header>
+
+<p class="lead">Cobrar bien es la última impresión que se lleva el visitante. Esta página tiene las tres
+piezas de la clase —<i>can / could</i> para pedir, el presente continuo para lo que está pasando ahora y el
+vocabulario del cobro— con veinticinco ejercicios que se corrigen solos. Los ejemplos son del check-out de
+una cabaña de Serón: la clase empieza ahí.</p>
+
+<h2><span class="num">Parte 1 · la explicación</span>Can y could para pedir</h2>
+
+<p>Los dos sirven para pedir, pero <b>could</b> es más cortés y se usa en la atención al cliente.</p>
+
+<div class="tabla-wrap">
+<table>
+  <thead><tr><th>Forma</th><th>Cuándo</th><th>Ejemplo</th></tr></thead>
+  <tbody>
+    <tr><td class="en">Can we…?</td><td>pedir permiso</td><td class="en">Can we pay by card?</td></tr>
+    <tr><td class="en">Can I…?</td><td>pedir algo para uno</td><td class="en">Can I leave my bag here?</td></tr>
+    <tr><td class="en">Could we…?</td><td>pedir con más cortesía</td><td class="en">Could we have the bill, please?</td></tr>
+    <tr><td class="en">Could you…?</td><td>pedir un favor a otro</td><td class="en">Could you write the receipt for the company?</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="caja">
+  <b>La respuesta es siempre con can, aunque la pregunta sea con could:</b>
+  <span class="en">Could you send the invoice? — Yes, of course.</span> Y para negar:
+  <span class="en">No, you can't pay with dollars.</span>
+</div>
+
+<h2><span class="num">Parte 2</span>El presente continuo: lo que pasa ahora</h2>
+
+<div class="tabla-wrap">
+<table>
+  <thead><tr><th>Persona</th><th>Forma</th><th>Ejemplo de la clase</th></tr></thead>
+  <tbody>
+    <tr><td>I</td><td class="en">am / 'm + -ing</td><td class="en">I'm preparing the machine right now.</td></tr>
+    <tr><td>he / she / it</td><td class="en">is + -ing</td><td class="en">She's looking after the bags.</td></tr>
+    <tr><td>you / we / they</td><td class="en">are + -ing</td><td class="en">We're leaving now.</td></tr>
+    <tr><td>Pregunta</td><td class="en">Are you + -ing…?</td><td class="en">Are you leaving today?</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="caja">
+  <b>Contraste con el presente simple:</b> <span class="en">I prepare breakfast every day</span> (siempre) ·
+  <span class="en">I'm preparing the machine right now</span> (en este momento). <b>Right now</b> es la
+  señal de que va el continuo.
+</div>
+
+<h2><span class="num">Parte 3</span>El vocabulario del cobro</h2>
+
+<div class="dos">
+  <div class="tarjeta">
+    <h4>Lo que se paga</h4>
+    <p class="en">the bill · the total</p>
+    <p class="en">cash · by card · by transfer</p>
+    <p class="en">the tip · the rest</p>
+    <p class="en">included</p>
+  </div>
+  <div class="tarjeta">
+    <h4>Lo que se entrega</h4>
+    <p class="en">the receipt (boleta)</p>
+    <p class="en">the invoice (factura)</p>
+    <p class="en">the e-invoice</p>
+    <p class="en">the change (el vuelto)</p>
+  </div>
+</div>
+
+<div class="caja">
+  <b>Dos trampas de pronunciación:</b> <span class="en">receipt</span> /risíit/, con «p» muda ·
+  <span class="en">change</span> /chéiny/, con «ch» suave.
+</div>
+
+<h2><span class="num">Parte 4</span>Decir el total completo</h2>
+
+<div class="tabla-wrap">
+<table>
+  <thead><tr><th>Número</th><th>Cómo se dice</th></tr></thead>
+  <tbody>
+    <tr><td class="en">10.000</td><td class="en">ten thousand</td></tr>
+    <tr><td class="en">120.000</td><td class="en">one hundred and twenty thousand</td></tr>
+    <tr><td class="en">35.000</td><td class="en">thirty-five thousand</td></tr>
+    <tr><td class="en">8.000</td><td class="en">eight thousand</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="caja">
+  <b>El precio se dice entero y sin «pesos» en medio:</b> <span class="en">one hundred and twenty thousand
+  pesos</span>, no «one hundred twenty» a medias. Si el cliente pregunta el precio de una lista, se lee el
+  número completo cada vez.
+</div>
+
+<h2><span class="num">Parte 5 · práctica</span>Veinticinco ejercicios</h2>
+<p>Elige o escribe tu respuesta y aprieta <b>Comprobar</b>. Si está mal, puedes intentarlo otra vez.</p>
+
+<h3>Ejercicio 1 · Can o could</h3>
+<div class="item" data-answer="could">
+  <p class="q"><span class="n">1</span>______ we have the bill, please? <span class="sub">(con cortesía)</span></p>
+  <div class="fila"><select class="campo"><option value="">—</option><option>Could</option><option>Can</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="can">
+  <p class="q"><span class="n">2</span>______ we pay by card?</p>
+  <div class="fila"><select class="campo"><option value="">—</option><option>Can</option><option>Could</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="could">
+  <p class="q"><span class="n">3</span>______ you write the receipt for the company?</p>
+  <div class="fila"><select class="campo"><option value="">—</option><option>Could</option><option>Can</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="can">
+  <p class="q"><span class="n">4</span>______ I leave my bag here until two?</p>
+  <div class="fila"><select class="campo"><option value="">—</option><option>Can</option><option>Could</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="could">
+  <p class="q"><span class="n">5</span>______ you send the invoice by email too?</p>
+  <div class="fila"><select class="campo"><option value="">—</option><option>Could</option><option>Can</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+
+<h3>Ejercicio 2 · Can o can't</h3>
+<div class="item" data-answer="can">
+  <p class="q"><span class="n">6</span>Yes, you ______ pay by card.</p>
+  <div class="fila"><input type="text" class="campo" placeholder="can / can't" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="can't">
+  <p class="q"><span class="n">7</span>No, you ______ smoke in the room.</p>
+  <div class="fila"><input type="text" class="campo" placeholder="can / can't" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="can">
+  <p class="q"><span class="n">8</span>Yes, we ______ pay by transfer.</p>
+  <div class="fila"><input type="text" class="campo" placeholder="can / can't" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="can't">
+  <p class="q"><span class="n">9</span>No, you ______ pay with dollars here.</p>
+  <div class="fila"><input type="text" class="campo" placeholder="can / can't" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="can">
+  <p class="q"><span class="n">10</span>You ______ leave the bags here until two.</p>
+  <div class="fila"><input type="text" class="campo" placeholder="can / can't" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+
+<h3>Ejercicio 3 · El presente continuo</h3>
+<div class="item" data-answer="are">
+  <p class="q"><span class="n">11</span>We ______ leaving now.</p>
+  <div class="fila"><input type="text" class="campo" placeholder="am / is / are" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="am|'m">
+  <p class="q"><span class="n">12</span>I ______ preparing the machine right now.</p>
+  <div class="fila"><input type="text" class="campo" placeholder="am / is / are" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="is">
+  <p class="q"><span class="n">13</span>She ______ looking after the bags.</p>
+  <div class="fila"><input type="text" class="campo" placeholder="am / is / are" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="are">
+  <p class="q"><span class="n">14</span>They ______ having breakfast now.</p>
+  <div class="fila"><input type="text" class="campo" placeholder="am / is / are" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="sending">
+  <p class="q"><span class="n">15</span>I'm ______ you the invoice this afternoon. (enviando)</p>
+  <div class="fila"><input type="text" class="campo" placeholder="verbo + ing" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+
+<h3>Ejercicio 4 · El vocabulario del cobro</h3>
+<div class="item" data-answer="the bill">
+  <p class="q"><span class="n">16</span>La cuenta.</p>
+  <div class="fila"><select class="campo ancho"><option value="">—</option><option>the bill</option><option>the receipt</option><option>the tip</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="the receipt">
+  <p class="q"><span class="n">17</span>La boleta o comprobante.</p>
+  <div class="fila"><select class="campo ancho"><option value="">—</option><option>the receipt</option><option>the invoice</option><option>the change</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="the tip">
+  <p class="q"><span class="n">18</span>La propina.</p>
+  <div class="fila"><select class="campo ancho"><option value="">—</option><option>the tip</option><option>the change</option><option>the rest</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="the change">
+  <p class="q"><span class="n">19</span>El vuelto.</p>
+  <div class="fila"><select class="campo ancho"><option value="">—</option><option>the change</option><option>the tip</option><option>the bill</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="the invoice">
+  <p class="q"><span class="n">20</span>La factura.</p>
+  <div class="fila"><select class="campo ancho"><option value="">—</option><option>the invoice</option><option>the receipt</option><option>the bill</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+
+<h3>Ejercicio 5 · La frase del cobro</h3>
+<div class="item" data-answer="pay">
+  <p class="q"><span class="n">21</span>Would you like to ______ now? (pagar)</p>
+  <div class="fila"><input type="text" class="campo" placeholder="verbo" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="included">
+  <p class="q"><span class="n">22</span>Is breakfast ______? (incluido)</p>
+  <div class="fila"><input type="text" class="campo" placeholder="adjetivo" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="bill">
+  <p class="q"><span class="n">23</span>Could we have the ______, please? (cuenta)</p>
+  <div class="fila"><input type="text" class="campo" placeholder="sustantivo" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="transfer">
+  <p class="q"><span class="n">24</span>Can we pay by ______? (transferencia)</p>
+  <div class="fila"><input type="text" class="campo" placeholder="sustantivo" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="trip">
+  <p class="q"><span class="n">25</span>Have a good ______! (viaje)</p>
+  <div class="fila"><input type="text" class="campo" placeholder="sustantivo" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+
+<div class="btnbar" style="margin:26px 0 0">
+  <button class="sec" id="reiniciar">Reiniciar la práctica</button>
+</div>
+
+<h2><span class="num">Para seguir practicando</span>El diálogo de la clase</h2>
+<p>En la página del diálogo está Kate y Steve haciendo el check-out en las cabañas de Serón: la cuenta, la
+tarjeta, la boleta, la propina y la despedida, con el audio y el video para escucharlo otra vez.</p>
+
+<footer>
+  <p>Clase 10 · Check-out and Payment · English for Tourism, Valle del Río Hurtado.<br>
+  Este material es del alumno: no incluye las claves. Si una respuesta no te cuadra, vuelve a la tabla
+  de la parte 1 y compárala con tu oración.</p>
+</footer>
+
+</div>
+
+<script>
+(function(){
+  var items = Array.prototype.slice.call(document.querySelectorAll('.item'));
+  var scoreEl = document.getElementById('score');
+  document.getElementById('total').textContent = items.length;
+
+  function norm(s){
+    return (s || '').toLowerCase().replace(/[’‘`]/g, "'").replace(/[.,!?¿¡]/g, '').replace(/\s+/g, ' ').trim();
+  }
+  function actualizar(){
+    scoreEl.textContent = items.filter(function(i){ return i.classList.contains('is-ok'); }).length;
+  }
+  items.forEach(function(item){
+    var campo = item.querySelector('.campo');
+    var boton = item.querySelector('.check');
+    var fb = item.querySelector('.fb');
+    boton.addEventListener('click', function(){
+      var respuestas = item.getAttribute('data-answer').split('|').map(norm);
+      var valor = norm(campo.value);
+      item.classList.remove('is-ok','is-mal');
+      if (!valor){
+        fb.className = 'fb mal'; fb.textContent = 'Escribe o elige una respuesta.'; return;
+      }
+      if (respuestas.indexOf(valor) !== -1){
+        item.classList.add('is-ok');
+        fb.className = 'fb ok'; fb.textContent = '✓ Correcto';
+        campo.disabled = true; boton.disabled = true;
+      } else {
+        item.classList.add('is-mal');
+        fb.className = 'fb mal'; fb.textContent = '✗ Todavía no. Revisa la tabla y prueba otra vez.';
+      }
+      actualizar();
+    });
+    campo.addEventListener('keydown', function(e){
+      if (e.key === 'Enter'){ e.preventDefault(); boton.click(); }
+    });
+  });
+  document.getElementById('reiniciar').addEventListener('click', function(){
+    items.forEach(function(item){
+      item.classList.remove('is-ok','is-mal');
+      var campo = item.querySelector('.campo');
+      var boton = item.querySelector('.check');
+      campo.disabled = false; boton.disabled = false; campo.value = '';
+      var fb = item.querySelector('.fb'); fb.textContent = ''; fb.className = 'fb';
+    });
+    actualizar();
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clase 11 · The past: was, were and -ed</title>
+<style>
+  :root{
+    --verde:#1E4D33; --verde-caja:#245239; --terracota:#B04A28; --dorado:#C5A15A;
+    --papel:#FBF7EF; --papel2:#F3ECDD; --tinta:#1B2A22; --linea:#D9CFBC;
+    --ok:#2E7D4F; --mal:#B03A2E;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--papel2);color:var(--tinta);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-size:16px;line-height:1.55}
+  .page{max-width:1000px;margin:0 auto;background:var(--papel);padding:44px 56px 64px;box-shadow:0 2px 24px rgba(27,42,34,.12)}
+  header.top{border-bottom:3px double var(--dorado);padding-bottom:18px;margin-bottom:30px}
+  .eyebrow{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--terracota);font-weight:700}
+  h1{font-family:Georgia,"Times New Roman",serif;font-size:33px;line-height:1.12;margin:8px 0 6px;color:var(--verde);font-weight:400}
+  .sub{margin:0;color:#5A6B60;font-size:15px}
+  h2{font-family:Georgia,"Times New Roman",serif;font-size:24px;color:var(--verde);font-weight:400;
+     margin:38px 0 4px;padding-bottom:6px;border-bottom:1px solid var(--linea)}
+  h2 .num{color:var(--dorado);font-size:15px;letter-spacing:.1em;display:block;text-transform:uppercase;
+     font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-weight:700;margin-bottom:4px}
+  h3{font-size:16px;margin:22px 0 8px;color:var(--verde-caja)}
+  p{margin:10px 0}
+  .lead{font-size:17px;color:#3C4C42}
+  .tabla-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:14px 0}
+  table{border-collapse:collapse;width:100%;font-size:15px;background:#fff}
+  th,td{border:1px solid var(--linea);padding:9px 11px;text-align:left;vertical-align:top}
+  th{background:var(--verde-caja);color:#fff;font-weight:600;font-size:13px;letter-spacing:.04em;text-transform:uppercase}
+  tbody tr:nth-child(even){background:#FAF6ED}
+  .en{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;background:#F0E9D8;padding:1px 5px;border-radius:4px}
+  .caja{background:var(--papel2);border-left:4px solid var(--dorado);padding:14px 18px;margin:16px 0;font-size:15px}
+  .caja b{color:var(--verde-caja)}
+  .dos{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}
+  .tarjeta{background:#fff;border:1px solid var(--linea);padding:16px 18px}
+  .tarjeta h4{margin:0 0 6px;font-size:15px;color:var(--terracota);text-transform:uppercase;letter-spacing:.08em}
+  .item{background:#fff;border:1px solid var(--linea);padding:12px 14px;margin:10px 0}
+  .item.is-ok{border-color:var(--ok);background:#F2F8F4}
+  .item.is-mal{border-color:var(--mal);background:#FBF1F0}
+  .q{margin:0 0 8px;font-size:15.5px}
+  .q .n{color:var(--terracota);font-weight:700;margin-right:6px}
+  .fila{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  input[type=text],select{font-size:16px;padding:8px 10px;border:1px solid var(--linea);background:#fff;color:var(--tinta);border-radius:2px;min-width:150px}
+  input[type=text]{flex:1 1 200px}
+  select.ancho{min-width:100%;max-width:520px}
+  button{font-family:inherit;font-size:15px;padding:8px 16px;border:1px solid var(--verde);background:var(--verde);color:#fff;cursor:pointer;border-radius:2px}
+  button:hover{background:var(--verde-caja)}
+  button.sec{background:transparent;color:var(--verde)}
+  button.sec:hover{background:var(--papel2)}
+  .fb{font-size:14px;font-weight:600;min-height:20px}
+  .fb.ok{color:var(--ok)} .fb.mal{color:var(--mal)}
+  .marcador{position:sticky;top:0;background:var(--verde-caja);color:#fff;padding:10px 14px;font-size:14px;
+    display:flex;justify-content:space-between;align-items:center;z-index:5}
+  .marcador b{font-size:16px}
+  footer{border-top:1px solid var(--linea);margin-top:46px;padding-top:16px;font-size:13px;color:#6B7A70}
+  @media (max-width:760px){
+    .page{padding:26px 18px 44px}
+    h1{font-size:26px} h2{font-size:21px}
+    .dos{grid-template-columns:1fr}
+    body{font-size:15.5px}
+    .tabla-wrap table{min-width:520px}
+    th,td{padding:7px 9px}
+  }
+  @media print{
+    body{background:#fff}
+    .page{box-shadow:none;padding:0;max-width:none}
+    .marcador,.btnbar{display:none}
+    .item{break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+<div class="marcador">
+  <span>Clase 11 · práctica</span>
+  <span>Aciertos: <b id="score">0</b> / <b id="total">0</b></span>
+</div>
+
+<div class="page">
+
+<header class="top">
+  <p class="eyebrow">Clase 11 · Grammar</p>
+  <h1>The past: was, were and -ed</h1>
+  <p class="sub">English for Tourism · A2 · Valle del Río Hurtado</p>
+</header>
+
+<p class="lead">Para contar la historia del valle hay que poder decir cómo era antes. Esta página tiene las
+cuatro piezas —<i>was / were</i>, <i>there was / there were</i>, el pasado regular y las preguntas con
+<i>did</i>— con veinticinco ejercicios que se corrigen solos. Los ejemplos son de los petroglifos de Las
+Tinajas: la clase empieza ahí.</p>
+
+<h2><span class="num">Parte 1 · la explicación</span>Was y were</h2>
+
+<p>Es el pasado del verbo <b>to be</b>. <b>Was</b> con I, he, she, it; <b>were</b> con you, we, they.</p>
+
+<div class="tabla-wrap">
+<table>
+  <thead><tr><th>Forma</th><th>Persona</th><th>Ejemplo</th></tr></thead>
+  <tbody>
+    <tr><td class="en">was</td><td>I · he · she · it</td><td class="en">The river was here.</td></tr>
+    <tr><td class="en">were</td><td>you · we · they</td><td class="en">They were Diaguita.</td></tr>
+    <tr><td class="en">wasn't / weren't</td><td>negación</td><td class="en">It wasn't a town. They weren't farmers.</td></tr>
+    <tr><td class="en">Was…? / Were…?</td><td>pregunta</td><td class="en">Were they farmers? — Yes, they were.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="caja">
+  <b>La respuesta corta no repite el adjetivo:</b> <span class="en">Were you born here? — Yes, I was.</span>
+  · <span class="en">Was there water? — Yes, there was.</span>
+</div>
+
+<h2><span class="num">Parte 2</span>There was y there were</h2>
+
+<div class="dos">
+  <div class="tarjeta">
+    <h4>There was → una cosa</h4>
+    <p class="en">There was a river here.</p>
+    <p class="en">There was a settlement up the hill.</p>
+    <p class="en">There wasn't any water.</p>
+  </div>
+  <div class="tarjeta">
+    <h4>There were → varias</h4>
+    <p class="en">There were trees and animals.</p>
+    <p class="en">There were people here long ago.</p>
+    <p class="en">Were there any houses? — No, there weren't.</p>
+  </div>
+</div>
+
+<h2><span class="num">Parte 3</span>El pasado regular: -ed</h2>
+
+<div class="tabla-wrap">
+<table>
+  <thead><tr><th>Verbo</th><th>Pasado</th><th>Regla</th></tr></thead>
+  <tbody>
+    <tr><td class="en">carve</td><td class="en">carved</td><td>+ ed</td></tr>
+    <tr><td class="en">live</td><td class="en">lived</td><td>+ d si termina en e</td></tr>
+    <tr><td class="en">plant</td><td class="en">planted</td><td>+ ed</td></tr>
+    <tr><td class="en">study</td><td class="en">studied</td><td>consonante + y → ied</td></tr>
+    <tr><td class="en">stop</td><td class="en">stopped</td><td>se dobla la consonante final</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="caja">
+  <b>La -ed tiene tres sonidos.</b> Suena /t/ tras sonido sordo: <span class="en">walked, worked,
+  stopped</span>. Suena /d/ tras sonido sonoro: <span class="en">stayed, lived, carved</span>. Suena /id/
+  solo cuando el verbo termina en t o d: <span class="en">visited, planted, painted</span>.
+</div>
+
+<h2><span class="num">Parte 4</span>Las preguntas con did</h2>
+
+<div class="tabla-wrap">
+<table>
+  <thead><tr><th>Pregunta</th><th>Respuesta</th></tr></thead>
+  <tbody>
+    <tr><td class="en">Did they build houses?</td><td class="en">Yes, they did. / No, they didn't.</td></tr>
+    <tr><td class="en">Did you learn this at school?</td><td class="en">No, I didn't.</td></tr>
+    <tr><td class="en">Where did they live?</td><td class="en">They lived up the hill.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="caja">
+  <b>Con did el verbo vuelve a la forma base:</b> <span class="en">✓ Did they build houses?</span> ·
+  <span class="en">✗ Did they built houses?</span> La marca del pasado ya está en <i>did</i>.
+</div>
+
+<h2><span class="num">Parte 5</span>Los marcadores de tiempo</h2>
+
+<div class="tabla-wrap">
+<table>
+  <thead><tr><th>Marcador</th><th>Español</th><th>Ejemplo</th></tr></thead>
+  <tbody>
+    <tr><td class="en">long ago</td><td>hace mucho tiempo</td><td class="en">They carved them long ago.</td></tr>
+    <tr><td class="en">a thousand years ago</td><td>hace mil años</td><td class="en">The drawings are a thousand years old.</td></tr>
+    <tr><td class="en">in the fifteenth century</td><td>en el siglo XV</td><td class="en">The Inca arrived in the fifteenth century.</td></tr>
+    <tr><td class="en">last week</td><td>la semana pasada</td><td class="en">Last week we walked up.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2><span class="num">Parte 6 · práctica</span>Veinticinco ejercicios</h2>
+<p>Elige o escribe tu respuesta y aprieta <b>Comprobar</b>. Si está mal, puedes intentarlo otra vez.</p>
+
+<h3>Ejercicio 1 · Was o were</h3>
+<div class="item" data-answer="were">
+  <p class="q"><span class="n">1</span>The drawings ______ a thousand years old.</p>
+  <div class="fila"><select class="campo"><option value="">—</option><option>was</option><option>were</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="was">
+  <p class="q"><span class="n">2</span>There ______ a river here long ago.</p>
+  <div class="fila"><select class="campo"><option value="">—</option><option>was</option><option>were</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="were">
+  <p class="q"><span class="n">3</span>______ they Diaguita?</p>
+  <div class="fila"><select class="campo"><option value="">—</option><option>Were</option><option>Was</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="was">
+  <p class="q"><span class="n">4</span>I ______ born in Samo Alto.</p>
+  <div class="fila"><select class="campo"><option value="">—</option><option>was</option><option>were</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="were">
+  <p class="q"><span class="n">5</span>The Inca ______ here in the fifteenth century.</p>
+  <div class="fila"><select class="campo"><option value="">—</option><option>were</option><option>was</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+
+<h3>Ejercicio 2 · There was o there were</h3>
+<div class="item" data-answer="there was">
+  <p class="q"><span class="n">6</span>______ a river here long ago.</p>
+  <div class="fila"><select class="campo"><option value="">—</option><option>There was</option><option>There were</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="there were">
+  <p class="q"><span class="n">7</span>______ trees and animals in the valley.</p>
+  <div class="fila"><select class="campo"><option value="">—</option><option>There was</option><option>There were</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="were there">
+  <p class="q"><span class="n">8</span>______ any people here long ago?</p>
+  <div class="fila"><select class="campo"><option value="">—</option><option>Were there</option><option>Was there</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="there was">
+  <p class="q"><span class="n">9</span>______ a settlement up the hill.</p>
+  <div class="fila"><select class="campo"><option value="">—</option><option>There was</option><option>There were</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="there weren't|there were not">
+  <p class="q"><span class="n">10</span>______ any houses here: only stones.</p>
+  <div class="fila"><select class="campo"><option value="">—</option><option>There weren't</option><option>There wasn't</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+
+<h3>Ejercicio 3 · El pasado regular</h3>
+<p class="sub">Escribe el verbo entre paréntesis en pasado.</p>
+<div class="item" data-answer="carved">
+  <p class="q"><span class="n">11</span>The people ______ the drawings. (carve)</p>
+  <div class="fila"><input type="text" class="campo" placeholder="verbo en pasado" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="planted">
+  <p class="q"><span class="n">12</span>They ______ corn and pumpkin. (plant)</p>
+  <div class="fila"><input type="text" class="campo" placeholder="verbo en pasado" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="arrived">
+  <p class="q"><span class="n">13</span>The Inca ______ in the fifteenth century. (arrive)</p>
+  <div class="fila"><input type="text" class="campo" placeholder="verbo en pasado" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="lived">
+  <p class="q"><span class="n">14</span>People ______ there 8,000 years ago. (live)</p>
+  <div class="fila"><input type="text" class="campo" placeholder="verbo en pasado" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="walked">
+  <p class="q"><span class="n">15</span>Last week we ______ to the top of the hill. (walk)</p>
+  <div class="fila"><input type="text" class="campo" placeholder="verbo en pasado" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+
+<h3>Ejercicio 4 · Las preguntas con did</h3>
+<div class="item" data-answer="did">
+  <p class="q"><span class="n">16</span>______ they build houses here?</p>
+  <div class="fila"><input type="text" class="campo" placeholder="Do / Did" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="didn't|did not">
+  <p class="q"><span class="n">17</span>Did you learn this at school? — No, I ______.</p>
+  <div class="fila"><input type="text" class="campo" placeholder="respuesta corta" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="did">
+  <p class="q"><span class="n">18</span>______ he work as a guide for twelve years?</p>
+  <div class="fila"><input type="text" class="campo" placeholder="Do / Did" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="did">
+  <p class="q"><span class="n">19</span>Did they plant corn? — Yes, they ______.</p>
+  <div class="fila"><input type="text" class="campo" placeholder="respuesta corta" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="build">
+  <p class="q"><span class="n">20</span>Did they ______ houses here? (build, sin conjugar)</p>
+  <div class="fila"><input type="text" class="campo" placeholder="verbo base" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+
+<h3>Ejercicio 5 · El tiempo y el patrimonio</h3>
+<div class="item" data-answer="long ago">
+  <p class="q"><span class="n">21</span>The people carved them ______. (hace mucho tiempo)</p>
+  <div class="fila"><input type="text" class="campo" placeholder="dos palabras" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="century">
+  <p class="q"><span class="n">22</span>The Inca arrived in the fifteenth ______. (siglo)</p>
+  <div class="fila"><input type="text" class="campo" placeholder="sustantivo" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="oldest">
+  <p class="q"><span class="n">23</span>Pichasca is the ______ site in the valley. (más antiguo)</p>
+  <div class="fila"><input type="text" class="campo" placeholder="superlativo" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="petroglyph|rock carving">
+  <p class="q"><span class="n">24</span>Un tallado en la piedra hecho por los pueblos originarios.</p>
+  <div class="fila"><input type="text" class="campo" placeholder="sustantivo" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="settlement">
+  <p class="q"><span class="n">25</span>Where people lived: a ______ up the hill. (asentamiento)</p>
+  <div class="fila"><input type="text" class="campo" placeholder="sustantivo" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+
+<div class="btnbar" style="margin:26px 0 0">
+  <button class="sec" id="reiniciar">Reiniciar la práctica</button>
+</div>
+
+<h2><span class="num">Para seguir practicando</span>El diálogo de la clase</h2>
+<p>En la página del diálogo está Nicolás contando la historia del valle en Las Tinajas: los petroglifos, los
+Molle, los Diaguita y los Inca, con el audio y el video para escucharlo otra vez.</p>
+
+<footer>
+  <p>Clase 11 · The Valley Long Ago · English for Tourism, Valle del Río Hurtado.<br>
+  Este material es del alumno: no incluye las claves. Si una respuesta no te cuadra, vuelve a la tabla
+  de la parte 1 y compárala con tu oración.</p>
+</footer>
+
+</div>
+
+<script>
+(function(){
+  var items = Array.prototype.slice.call(document.querySelectorAll('.item'));
+  var scoreEl = document.getElementById('score');
+  document.getElementById('total').textContent = items.length;
+
+  function norm(s){
+    return (s || '').toLowerCase().replace(/[’‘`]/g, "'").replace(/[.,!?¿¡]/g, '').replace(/\s+/g, ' ').trim();
+  }
+  function actualizar(){
+    scoreEl.textContent = items.filter(function(i){ return i.classList.contains('is-ok'); }).length;
+  }
+  items.forEach(function(item){
+    var campo = item.querySelector('.campo');
+    var boton = item.querySelector('.check');
+    var fb = item.querySelector('.fb');
+    boton.addEventListener('click', function(){
+      var respuestas = item.getAttribute('data-answer').split('|').map(norm);
+      var valor = norm(campo.value);
+      item.classList.remove('is-ok','is-mal');
+      if (!valor){
+        fb.className = 'fb mal'; fb.textContent = 'Escribe o elige una respuesta.'; return;
+      }
+      if (respuestas.indexOf(valor) !== -1){
+        item.classList.add('is-ok');
+        fb.className = 'fb ok'; fb.textContent = '✓ Correcto';
+        campo.disabled = true; boton.disabled = true;
+      } else {
+        item.classList.add('is-mal');
+        fb.className = 'fb mal'; fb.textContent = '✗ Todavía no. Revisa la tabla y prueba otra vez.';
+      }
+      actualizar();
+    });
+    campo.addEventListener('keydown', function(e){
+      if (e.key === 'Enter'){ e.preventDefault(); boton.click(); }
+    });
+  });
+  document.getElementById('reiniciar').addEventListener('click', function(){
+    items.forEach(function(item){
+      item.classList.remove('is-ok','is-mal');
+      var campo = item.querySelector('.campo');
+      var boton = item.querySelector('.check');
+      campo.disabled = false; boton.disabled = false; campo.value = '';
+      var fb = item.querySelector('.fb'); fb.textContent = ''; fb.className = 'fb';
+    });
+    actualizar();
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
