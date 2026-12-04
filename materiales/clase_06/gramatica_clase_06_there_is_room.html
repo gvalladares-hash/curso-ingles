@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clase 06 · There is, there are and the room</title>
+<style>
+  :root{
+    --verde:#1E4D33; --verde-caja:#245239; --terracota:#B04A28; --dorado:#C5A15A;
+    --papel:#FBF7EF; --papel2:#F3ECDD; --tinta:#1B2A22; --linea:#D9CFBC;
+    --ok:#2E7D4F; --mal:#B03A2E;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--papel2);color:var(--tinta);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-size:16px;line-height:1.55}
+  .page{max-width:1000px;margin:0 auto;background:var(--papel);padding:44px 56px 64px;box-shadow:0 2px 24px rgba(27,42,34,.12)}
+  header.top{border-bottom:3px double var(--dorado);padding-bottom:18px;margin-bottom:30px}
+  .eyebrow{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--terracota);font-weight:700}
+  h1{font-family:Georgia,"Times New Roman",serif;font-size:34px;line-height:1.12;margin:8px 0 6px;color:var(--verde);font-weight:400}
+  .sub{margin:0;color:#5A6B60;font-size:15px}
+  h2{font-family:Georgia,"Times New Roman",serif;font-size:24px;color:var(--verde);font-weight:400;
+     margin:38px 0 4px;padding-bottom:6px;border-bottom:1px solid var(--linea)}
+  h2 .num{color:var(--dorado);font-size:15px;letter-spacing:.1em;display:block;text-transform:uppercase;
+     font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-weight:700;margin-bottom:4px}
+  h3{font-size:16px;margin:22px 0 8px;color:var(--verde-caja)}
+  p{margin:10px 0}
+  .lead{font-size:17px;color:#3C4C42}
+  .tabla-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:14px 0}
+  table{border-collapse:collapse;width:100%;font-size:15px;background:#fff}
+  th,td{border:1px solid var(--linea);padding:9px 11px;text-align:left;vertical-align:top}
+  th{background:var(--verde-caja);color:#fff;font-weight:600;font-size:13px;letter-spacing:.04em;text-transform:uppercase}
+  tbody tr:nth-child(even){background:#FAF6ED}
+  .en{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;background:#F0E9D8;padding:1px 5px;border-radius:4px}
+  .caja{background:var(--papel2);border-left:4px solid var(--dorado);padding:14px 18px;margin:16px 0;font-size:15px}
+  .caja b{color:var(--verde-caja)}
+  .dos{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}
+  .tarjeta{background:#fff;border:1px solid var(--linea);padding:16px 18px}
+  .tarjeta h4{margin:0 0 6px;font-size:15px;color:var(--terracota);text-transform:uppercase;letter-spacing:.08em}
+  .item{background:#fff;border:1px solid var(--linea);padding:12px 14px;margin:10px 0}
+  .item.is-ok{border-color:var(--ok);background:#F2F8F4}
+  .item.is-mal{border-color:var(--mal);background:#FBF1F0}
+  .q{margin:0 0 8px;font-size:15.5px}
+  .q .n{color:var(--terracota);font-weight:700;margin-right:6px}
+  .fila{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  input[type=text],select{font-size:16px;padding:8px 10px;border:1px solid var(--linea);background:#fff;color:var(--tinta);border-radius:2px;min-width:150px}
+  input[type=text]{flex:1 1 200px}
+  select.ancho{min-width:100%;max-width:520px}
+  button{font-family:inherit;font-size:15px;padding:8px 16px;border:1px solid var(--verde);background:var(--verde);color:#fff;cursor:pointer;border-radius:2px}
+  button:hover{background:var(--verde-caja)}
+  button.sec{background:transparent;color:var(--verde)}
+  button.sec:hover{background:var(--papel2)}
+  .fb{font-size:14px;font-weight:600;min-height:20px}
+  .fb.ok{color:var(--ok)} .fb.mal{color:var(--mal)}
+  .marcador{position:sticky;top:0;background:var(--verde-caja);color:#fff;padding:10px 14px;font-size:14px;
+    display:flex;justify-content:space-between;align-items:center;z-index:5}
+  .marcador b{font-size:16px}
+  footer{border-top:1px solid var(--linea);margin-top:46px;padding-top:16px;font-size:13px;color:#6B7A70}
+  footer a{color:var(--verde)}
+  @media (max-width:760px){
+    .page{padding:26px 18px 44px}
+    h1{font-size:27px} h2{font-size:21px}
+    .dos{grid-template-columns:1fr}
+    body{font-size:15.5px}
+    .tabla-wrap table{min-width:520px}
+    th,td{padding:7px 9px}
+  }
+  @media print{
+    body{background:#fff}
+    .page{box-shadow:none;padding:0;max-width:none}
+    .marcador,.btnbar{display:none}
+    .item{break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+<div class="marcador">
+  <span>Clase 06 · práctica</span>
+  <span>Aciertos: <b id="score">0</b> / <b id="total">0</b></span>
+</div>
+
+<div class="page">
+
+<header class="top">
+  <p class="eyebrow">Clase 06 · Grammar</p>
+  <h1>There is, there are and the room</h1>
+  <p class="sub">English for Tourism · A1+ · Valle del Río Hurtado</p>
+</header>
+
+<p class="lead">Cuando alguien reserva una habitación quiere saber qué hay y qué no hay. Para eso el
+inglés usa <i>there is</i> y <i>there are</i>, con <i>some / any</i> y las preguntas con <i>do / does</i>.
+Esta página tiene las tres piezas, los adjetivos y las fechas, con veinticinco ejercicios que se
+corrigen solos. Los ejemplos son de una cabaña en Serón: la clase empieza ahí.</p>
+
+<h2><span class="num">Parte 1 · la explicación</span>There is y there are</h2>
+
+<p>Sirven para decir qué hay en un lugar. <b>There is</b> con una cosa; <b>there are</b> con varias.</p>
+
+<div class="tabla-wrap">
+<table>
+  <thead><tr><th>Forma</th><th>Cuándo</th><th>Ejemplo</th></tr></thead>
+  <tbody>
+    <tr><td class="en">There is</td><td>una cosa o algo que no se cuenta</td><td class="en">There is a bathroom in the room.</td></tr>
+    <tr><td class="en">There are</td><td>dos o más cosas</td><td class="en">There are two beds.</td></tr>
+    <tr><td class="en">There isn't</td><td>no hay (una cosa)</td><td class="en">There isn't any wifi.</td></tr>
+    <tr><td class="en">There aren't</td><td>no hay (varias)</td><td class="en">There aren't any towels.</td></tr>
+    <tr><td class="en">Is there…?</td><td>pregunta, una cosa</td><td class="en">Is there hot water?</td></tr>
+    <tr><td class="en">Are there…?</td><td>pregunta, varias</td><td class="en">Are there any rooms for Friday?</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="caja">
+  <b>La respuesta corta no repite el sustantivo:</b> <span class="en">Is there a stove? — Yes, there is.</span> ·
+  <span class="en">Are there beds? — Yes, there are.</span> · <span class="en">Is there wifi? — No, there isn't.</span>
+</div>
+
+<h2><span class="num">Parte 2</span>Some y any</h2>
+
+<p>Se usan con plurales y con cosas que no se cuentan (agua, wifi, pan). <b>Some</b> en las frases
+afirmativas; <b>any</b> en las negativas y en las preguntas.</p>
+
+<div class="tabla-wrap">
+<table>
+  <thead><tr><th>Tipo de frase</th><th>Palabra</th><th>Ejemplo</th></tr></thead>
+  <tbody>
+    <tr><td>Afirmativa</td><td class="en">some</td><td class="en">There are some towels in the bathroom.</td></tr>
+    <tr><td>Negativa</td><td class="en">any</td><td class="en">There isn't any hot water today.</td></tr>
+    <tr><td>Pregunta</td><td class="en">any</td><td class="en">Do you have any bread?</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="caja">
+  <b>Excepción de cortesía:</b> en la oferta se usa <span class="en">some</span>, aunque sea pregunta:
+  <span class="en">Would you like some bread?</span> Es la Clase 07.
+</div>
+
+<h2><span class="num">Parte 3</span>Preguntas con do y does</h2>
+
+<p>Es la clase donde las preguntas con <b>do / does</b> se construyen por primera vez. <b>Do</b> con
+I, you, we, they; <b>does</b> con he, she, it. El verbo que sigue va en forma base.</p>
+
+<div class="tabla-wrap">
+<table>
+  <thead><tr><th>Pregunta</th><th>Respuesta corta</th></tr></thead>
+  <tbody>
+    <tr><td class="en">Do you have any towels?</td><td class="en">Yes, we do. / No, we don't.</td></tr>
+    <tr><td class="en">Does the room have a stove?</td><td class="en">Yes, it does. / No, it doesn't.</td></tr>
+    <tr><td class="en">Do we need a deposit?</td><td class="en">Yes, you do. / No, you don't.</td></tr>
+    <tr><td class="en">Do they have any rooms for Friday?</td><td class="en">Yes, they do. / No, they don't.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="caja">
+  <b>Con does el verbo no lleva ‑s:</b> <span class="en">✓ Does the room have a stove?</span> ·
+  <span class="en">✗ Does the room has a stove?</span> La ‑s ya la lleva <i>does</i>.
+</div>
+
+<h2><span class="num">Parte 4</span>Adjetivos y fechas</h2>
+
+<div class="dos">
+  <div class="tarjeta">
+    <h4>El adjetivo va antes del sustantivo</h4>
+    <p class="en"><b>hot</b> water · <b>cold</b> night</p>
+    <p class="en">a <b>wood</b> stove · the <b>first</b> floor</p>
+    <p class="en">a <b>beautiful</b> view of the river</p>
+  </div>
+  <div class="tarjeta">
+    <h4>Las fechas de la reserva</h4>
+    <p class="en">Friday, the <b>twelfth</b> of September</p>
+    <p class="en">from Friday to Sunday</p>
+    <p class="en">two nights · the <b>first</b> of October</p>
+  </div>
+</div>
+
+<div class="caja">
+  <b>El adjetivo no cambia en plural:</b> <span class="en">two cold nights</span>, nunca «two colds
+  nights». Y el día lleva <i>on</i>: <span class="en">on Friday</span>.
+</div>
+
+<h2><span class="num">Parte 5 · práctica</span>Veinticinco ejercicios</h2>
+<p>Elige o escribe tu respuesta y aprieta <b>Comprobar</b>. Si está mal, puedes intentarlo otra vez.</p>
+
+<h3>Ejercicio 1 · There is / There are</h3>
+<div class="item" data-answer="there is">
+  <p class="q"><span class="n">1</span>______ a bathroom in the room.</p>
+  <div class="fila"><select class="campo"><option value="">—</option><option>There is</option><option>There are</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="there are">
+  <p class="q"><span class="n">2</span>______ two beds in the cabin.</p>
+  <div class="fila"><select class="campo"><option value="">—</option><option>There is</option><option>There are</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="is there">
+  <p class="q"><span class="n">3</span>______ hot water?</p>
+  <div class="fila"><select class="campo"><option value="">—</option><option>Is there</option><option>Are there</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="are there">
+  <p class="q"><span class="n">4</span>______ any towels in the bathroom?</p>
+  <div class="fila"><select class="campo"><option value="">—</option><option>Is there</option><option>Are there</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="there is">
+  <p class="q"><span class="n">5</span>______ a wood stove in the cabin.</p>
+  <div class="fila"><select class="campo"><option value="">—</option><option>There is</option><option>There are</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+
+<h3>Ejercicio 2 · La negación</h3>
+<p class="sub">Escribe la forma que falta (isn't, aren't, is, are).</p>
+<div class="item" data-answer="isn't|is not">
+  <p class="q"><span class="n">6</span>No, there ______ any wifi in the room.</p>
+  <div class="fila"><input type="text" class="campo" placeholder="verbo" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="aren't|are not">
+  <p class="q"><span class="n">7</span>There ______ any towels in the kitchen.</p>
+  <div class="fila"><input type="text" class="campo" placeholder="verbo" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="is">
+  <p class="q"><span class="n">8</span>______ there a view of the river? — Yes, there is.</p>
+  <div class="fila"><input type="text" class="campo" placeholder="verbo" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="are">
+  <p class="q"><span class="n">9</span>______ there two beds? — Yes, there are.</p>
+  <div class="fila"><input type="text" class="campo" placeholder="verbo" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="is">
+  <p class="q"><span class="n">10</span>There ______ a signal near the office.</p>
+  <div class="fila"><input type="text" class="campo" placeholder="verbo" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+
+<h3>Ejercicio 3 · Some o any</h3>
+<div class="item" data-answer="some">
+  <p class="q"><span class="n">11</span>There are ______ towels in the bathroom.</p>
+  <div class="fila"><select class="campo"><option value="">—</option><option>some</option><option>any</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="any">
+  <p class="q"><span class="n">12</span>Is there ______ wifi in the room?</p>
+  <div class="fila"><select class="campo"><option value="">—</option><option>some</option><option>any</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="any">
+  <p class="q"><span class="n">13</span>Do you have ______ bread?</p>
+  <div class="fila"><select class="campo"><option value="">—</option><option>some</option><option>any</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="some">
+  <p class="q"><span class="n">14</span>We need ______ water for the night.</p>
+  <div class="fila"><select class="campo"><option value="">—</option><option>some</option><option>any</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="any">
+  <p class="q"><span class="n">15</span>There isn't ______ hot water today.</p>
+  <div class="fila"><select class="campo"><option value="">—</option><option>some</option><option>any</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+
+<h3>Ejercicio 4 · Do o does</h3>
+<p class="sub">Escribe el auxiliar que corresponde.</p>
+<div class="item" data-answer="do">
+  <p class="q"><span class="n">16</span>______ you have any towels?</p>
+  <div class="fila"><input type="text" class="campo" placeholder="do / does" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="does">
+  <p class="q"><span class="n">17</span>______ the room have a stove?</p>
+  <div class="fila"><input type="text" class="campo" placeholder="do / does" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="do">
+  <p class="q"><span class="n">18</span>______ we need a deposit?</p>
+  <div class="fila"><input type="text" class="campo" placeholder="do / does" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="does">
+  <p class="q"><span class="n">19</span>______ the cabin have a view of the river?</p>
+  <div class="fila"><input type="text" class="campo" placeholder="do / does" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="do">
+  <p class="q"><span class="n">20</span>______ they have any rooms for Friday?</p>
+  <div class="fila"><input type="text" class="campo" placeholder="do / does" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+
+<h3>Ejercicio 5 · Adjetivos y fechas</h3>
+<p class="sub">Escribe la palabra que falta.</p>
+<div class="item" data-answer="twelfth">
+  <p class="q"><span class="n">21</span>Today is Friday, the ______ of September. (12.º)</p>
+  <div class="fila"><input type="text" class="campo" placeholder="ordinal" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="first">
+  <p class="q"><span class="n">22</span>The room is on the ______ floor. (1.º)</p>
+  <div class="fila"><input type="text" class="campo" placeholder="ordinal" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="hot">
+  <p class="q"><span class="n">23</span>The shower is very ______. (caliente)</p>
+  <div class="fila"><input type="text" class="campo" placeholder="adjetivo" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="wood">
+  <p class="q"><span class="n">24</span>There is a ______ stove in the cabin. (de leña)</p>
+  <div class="fila"><input type="text" class="campo" placeholder="adjetivo" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="cold">
+  <p class="q"><span class="n">25</span>It's ______ at night in September. (frío)</p>
+  <div class="fila"><input type="text" class="campo" placeholder="adjetivo" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+
+<div class="btnbar" style="margin:26px 0 0">
+  <button class="sec" id="reiniciar">Reiniciar la práctica</button>
+</div>
+
+<h2><span class="num">Para seguir practicando</span>El diálogo de la clase</h2>
+<p>En la página del diálogo están Kate y Steve llegando a una cabaña de Serón, y Carolina tomando la
+reserva: qué hay en la habitación, qué falta y qué fecha es, con el audio y el video para escucharlo otra
+vez.</p>
+
+<footer>
+  <p>Clase 06 · A Room with a View · English for Tourism, Valle del Río Hurtado.<br>
+  Este material es del alumno: no incluye las claves. Si una respuesta no te cuadra, vuelve a la tabla
+  de la parte 1 y compárala con tu oración.</p>
+</footer>
+
+</div>
+
+<script>
+(function(){
+  var items = Array.prototype.slice.call(document.querySelectorAll('.item'));
+  var scoreEl = document.getElementById('score');
+  var totalEl = document.getElementById('total');
+  totalEl.textContent = items.length;
+
+  function norm(s){
+    return (s || '').toLowerCase().replace(/[’‘`]/g, "'").replace(/[.,!?¿¡]/g, '').replace(/\s+/g, ' ').trim();
+  }
+
+  function actualizar(){
+    var ok = items.filter(function(i){ return i.classList.contains('is-ok'); }).length;
+    scoreEl.textContent = ok;
+  }
+
+  items.forEach(function(item){
+    var campo = item.querySelector('.campo');
+    var boton = item.querySelector('.check');
+    var fb = item.querySelector('.fb');
+    boton.addEventListener('click', function(){
+      var respuestas = item.getAttribute('data-answer').split('|').map(norm);
+      var valor = norm(campo.value);
+      item.classList.remove('is-ok','is-mal');
+      if (!valor){
+        fb.className = 'fb mal'; fb.textContent = 'Escribe o elige una respuesta.'; return;
+      }
+      if (respuestas.indexOf(valor) !== -1){
+        item.classList.add('is-ok');
+        fb.className = 'fb ok'; fb.textContent = '✓ Correcto';
+        campo.disabled = true; boton.disabled = true;
+      } else {
+        item.classList.add('is-mal');
+        fb.className = 'fb mal'; fb.textContent = '✗ Todavía no. Revisa la tabla y prueba otra vez.';
+      }
+      actualizar();
+    });
+    campo.addEventListener('keydown', function(e){
+      if (e.key === 'Enter'){ e.preventDefault(); boton.click(); }
+    });
+  });
+
+  document.getElementById('reiniciar').addEventListener('click', function(){
+    items.forEach(function(item){
+      item.classList.remove('is-ok','is-mal');
+      var campo = item.querySelector('.campo');
+      var boton = item.querySelector('.check');
+      campo.disabled = false; boton.disabled = false; campo.value = '';
+      var fb = item.querySelector('.fb'); fb.textContent = ''; fb.className = 'fb';
+    });
+    actualizar();
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>

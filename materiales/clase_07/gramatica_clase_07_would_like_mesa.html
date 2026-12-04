@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clase 07 · Would like and the table</title>
+<style>
+  :root{
+    --verde:#1E4D33; --verde-caja:#245239; --terracota:#B04A28; --dorado:#C5A15A;
+    --papel:#FBF7EF; --papel2:#F3ECDD; --tinta:#1B2A22; --linea:#D9CFBC;
+    --ok:#2E7D4F; --mal:#B03A2E;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--papel2);color:var(--tinta);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-size:16px;line-height:1.55}
+  .page{max-width:1000px;margin:0 auto;background:var(--papel);padding:44px 56px 64px;box-shadow:0 2px 24px rgba(27,42,34,.12)}
+  header.top{border-bottom:3px double var(--dorado);padding-bottom:18px;margin-bottom:30px}
+  .eyebrow{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--terracota);font-weight:700}
+  h1{font-family:Georgia,"Times New Roman",serif;font-size:34px;line-height:1.12;margin:8px 0 6px;color:var(--verde);font-weight:400}
+  .sub{margin:0;color:#5A6B60;font-size:15px}
+  h2{font-family:Georgia,"Times New Roman",serif;font-size:24px;color:var(--verde);font-weight:400;
+     margin:38px 0 4px;padding-bottom:6px;border-bottom:1px solid var(--linea)}
+  h2 .num{color:var(--dorado);font-size:15px;letter-spacing:.1em;display:block;text-transform:uppercase;
+     font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-weight:700;margin-bottom:4px}
+  h3{font-size:16px;margin:22px 0 8px;color:var(--verde-caja)}
+  p{margin:10px 0}
+  .lead{font-size:17px;color:#3C4C42}
+  .tabla-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:14px 0}
+  table{border-collapse:collapse;width:100%;font-size:15px;background:#fff}
+  th,td{border:1px solid var(--linea);padding:9px 11px;text-align:left;vertical-align:top}
+  th{background:var(--verde-caja);color:#fff;font-weight:600;font-size:13px;letter-spacing:.04em;text-transform:uppercase}
+  tbody tr:nth-child(even){background:#FAF6ED}
+  .en{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;background:#F0E9D8;padding:1px 5px;border-radius:4px}
+  .caja{background:var(--papel2);border-left:4px solid var(--dorado);padding:14px 18px;margin:16px 0;font-size:15px}
+  .caja b{color:var(--verde-caja)}
+  .dos{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}
+  .tarjeta{background:#fff;border:1px solid var(--linea);padding:16px 18px}
+  .tarjeta h4{margin:0 0 6px;font-size:15px;color:var(--terracota);text-transform:uppercase;letter-spacing:.08em}
+  .item{background:#fff;border:1px solid var(--linea);padding:12px 14px;margin:10px 0}
+  .item.is-ok{border-color:var(--ok);background:#F2F8F4}
+  .item.is-mal{border-color:var(--mal);background:#FBF1F0}
+  .q{margin:0 0 8px;font-size:15.5px}
+  .q .n{color:var(--terracota);font-weight:700;margin-right:6px}
+  .fila{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  input[type=text],select{font-size:16px;padding:8px 10px;border:1px solid var(--linea);background:#fff;color:var(--tinta);border-radius:2px;min-width:150px}
+  input[type=text]{flex:1 1 200px}
+  select.ancho{min-width:100%;max-width:520px}
+  button{font-family:inherit;font-size:15px;padding:8px 16px;border:1px solid var(--verde);background:var(--verde);color:#fff;cursor:pointer;border-radius:2px}
+  button:hover{background:var(--verde-caja)}
+  button.sec{background:transparent;color:var(--verde)}
+  button.sec:hover{background:var(--papel2)}
+  .fb{font-size:14px;font-weight:600;min-height:20px}
+  .fb.ok{color:var(--ok)} .fb.mal{color:var(--mal)}
+  .marcador{position:sticky;top:0;background:var(--verde-caja);color:#fff;padding:10px 14px;font-size:14px;
+    display:flex;justify-content:space-between;align-items:center;z-index:5}
+  .marcador b{font-size:16px}
+  footer{border-top:1px solid var(--linea);margin-top:46px;padding-top:16px;font-size:13px;color:#6B7A70}
+  footer a{color:var(--verde)}
+  @media (max-width:760px){
+    .page{padding:26px 18px 44px}
+    h1{font-size:27px} h2{font-size:21px}
+    .dos{grid-template-columns:1fr}
+    body{font-size:15.5px}
+    .tabla-wrap table{min-width:520px}
+    th,td{padding:7px 9px}
+  }
+  @media print{
+    body{background:#fff}
+    .page{box-shadow:none;padding:0;max-width:none}
+    .marcador,.btnbar{display:none}
+    .item{break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+<div class="marcador">
+  <span>Clase 07 · práctica</span>
+  <span>Aciertos: <b id="score">0</b> / <b id="total">0</b></span>
+</div>
+
+<div class="page">
+
+<header class="top">
+  <p class="eyebrow">Clase 07 · Grammar</p>
+  <h1>Would like and the table</h1>
+  <p class="sub">English for Tourism · A1+ · Valle del Río Hurtado</p>
+</header>
+
+<p class="lead">En la mesa se pide y se ofrece con cortesía, y el inglés tiene una fórmula propia para eso:
+<i>would like</i>. Esta página tiene la fórmula, los ofrecimientos, los contables y las palabras de la
+carta, con veinticinco ejercicios que se corrigen solos. Los ejemplos son de una cocina de Samo Alto: la
+clase empieza ahí.</p>
+
+<h2><span class="num">Parte 1 · la explicación</span>I'd like…</h2>
+
+<p><b>Would like</b> es «quisiera»: pedir algo sin sonar exigente. Se contrae casi siempre en <b>'d
+like</b>, y la «d» casi no se oye.</p>
+
+<div class="tabla-wrap">
+<table>
+  <thead><tr><th>Persona</th><th>Forma</th><th>Ejemplo</th></tr></thead>
+  <tbody>
+    <tr><td>I</td><td class="en">I'd like</td><td class="en">I'd like the cazuela, please.</td></tr>
+    <tr><td>you / we / they</td><td class="en">you'd / we'd / they'd like</td><td class="en">We'd like a table for two.</td></tr>
+    <tr><td>he / she</td><td class="en">he'd / she'd like</td><td class="en">She'd like some water.</td></tr>
+    <tr><td>Pregunta</td><td class="en">Would you like…?</td><td class="en">Would you like a starter?</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="caja">
+  <b>Detrás de would like va un sustantivo o un verbo con to:</b> <span class="en">I'd like
+  <u>the cazuela</u></span> · <span class="en">I'd like <u>to see</u> the menu</span>. Nunca «I'd like
+  the cazuela eat».
+</div>
+
+<h2><span class="num">Parte 2</span>Ofrecer y responder</h2>
+
+<div class="dos">
+  <div class="tarjeta">
+    <h4>El que atiende ofrece</h4>
+    <p class="en">Would you like a starter?</p>
+    <p class="en">Would you like something to drink?</p>
+    <p class="en">Would you like some bread?</p>
+    <p class="en">Anything else?</p>
+  </div>
+  <div class="tarjeta">
+    <h4>El visitante responde</h4>
+    <p class="en">Yes, please.</p>
+    <p class="en">No, thank you.</p>
+    <p class="en">That's all, thank you.</p>
+    <p class="en">Me too, please.</p>
+  </div>
+</div>
+
+<div class="caja">
+  <b>Please para aceptar, thank you para rechazar.</b> En inglés «No, please» suena mal: se dice
+  <span class="en">No, thank you</span>.
+</div>
+
+<h2><span class="num">Parte 3</span>Contables y cantidades</h2>
+
+<p>Lo que se puede contar lleva <b>a / an</b> en singular y número en plural. Lo que no se cuenta (pan,
+agua, vino) se pide con <b>some</b> o con un envase.</p>
+
+<div class="tabla-wrap">
+<table>
+  <thead><tr><th>Tipo</th><th>Cómo se pide</th><th>Ejemplo</th></tr></thead>
+  <tbody>
+    <tr><td>Contable singular</td><td class="en">a / an + sustantivo</td><td class="en">a table · an empanada</td></tr>
+    <tr><td>Contable plural</td><td class="en">número o some</td><td class="en">two empanadas · some empanadas</td></tr>
+    <tr><td>Incontable</td><td class="en">some + sustantivo</td><td class="en">some bread · some water</td></tr>
+    <tr><td>Incontable con envase</td><td class="en">a … of</td><td class="en">a glass of wine · a bottle of water · a cup of tea</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="caja">
+  <b>Some en la oferta y en el pedido</b>, aunque sea pregunta: <span class="en">Would you like some
+  bread?</span> · <span class="en">Some empanadas to share, please.</span>
+</div>
+
+<h2><span class="num">Parte 4</span>Las palabras de la mesa</h2>
+
+<div class="tabla-wrap">
+<table>
+  <thead><tr><th>English</th><th>Español</th><th>Frase de la clase</th></tr></thead>
+  <tbody>
+    <tr><td class="en">the menu</td><td>la carta</td><td class="en">Can we see the menu?</td></tr>
+    <tr><td class="en">a table for two</td><td>una mesa para dos</td><td class="en">A table for two, please.</td></tr>
+    <tr><td class="en">starter</td><td>entrada</td><td class="en">Would you like a starter?</td></tr>
+    <tr><td class="en">main course</td><td>plato principal</td><td class="en">The cazuela is the main course.</td></tr>
+    <tr><td class="en">dessert</td><td>postre</td><td class="en">Would you like a dessert?</td></tr>
+    <tr><td class="en">the bill</td><td>la cuenta</td><td class="en">Can we have the bill, please?</td></tr>
+    <tr><td class="en">to share</td><td>para compartir</td><td class="en">Some empanadas to share.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2><span class="num">Parte 5 · práctica</span>Veinticinco ejercicios</h2>
+<p>Elige o escribe tu respuesta y aprieta <b>Comprobar</b>. Si está mal, puedes intentarlo otra vez.</p>
+
+<h3>Ejercicio 1 · Would like</h3>
+<p class="sub">Escribe would o 'd según corresponda.</p>
+<div class="item" data-answer="'d|would">
+  <p class="q"><span class="n">1</span>I ______ like the cazuela, please.</p>
+  <div class="fila"><input type="text" class="campo" placeholder="would / 'd" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="would">
+  <p class="q"><span class="n">2</span>______ you like a starter?</p>
+  <div class="fila"><input type="text" class="campo" placeholder="would / 'd" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="'d|would">
+  <p class="q"><span class="n">3</span>She ______ like some water.</p>
+  <div class="fila"><input type="text" class="campo" placeholder="would / 'd" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="'d|would">
+  <p class="q"><span class="n">4</span>We ______ like a table for two.</p>
+  <div class="fila"><input type="text" class="campo" placeholder="would / 'd" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="would">
+  <p class="q"><span class="n">5</span>______ you like some bread?</p>
+  <div class="fila"><input type="text" class="campo" placeholder="would / 'd" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+
+<h3>Ejercicio 2 · a, an o some</h3>
+<div class="item" data-answer="a">
+  <p class="q"><span class="n">6</span>______ table for two, please.</p>
+  <div class="fila"><select class="campo"><option value="">—</option><option>a</option><option>an</option><option>some</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="some">
+  <p class="q"><span class="n">7</span>______ empanadas to share, please.</p>
+  <div class="fila"><select class="campo"><option value="">—</option><option>a</option><option>an</option><option>some</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="a">
+  <p class="q"><span class="n">8</span>I'd like ______ glass of red wine.</p>
+  <div class="fila"><select class="campo"><option value="">—</option><option>a</option><option>an</option><option>some</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="some">
+  <p class="q"><span class="n">9</span>Would you like ______ bread?</p>
+  <div class="fila"><select class="campo"><option value="">—</option><option>a</option><option>an</option><option>some</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="an">
+  <p class="q"><span class="n">10</span>______ empanada de pino, please.</p>
+  <div class="fila"><select class="campo"><option value="">—</option><option>a</option><option>an</option><option>some</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+
+<h3>Ejercicio 3 · La respuesta cortés</h3>
+<p class="sub">Elige la respuesta que corresponde.</p>
+<div class="item" data-answer="Yes, please.">
+  <p class="q"><span class="n">11</span>Would you like a dessert? <span class="sub">(sí)</span></p>
+  <div class="fila"><select class="campo ancho"><option value="">—</option><option>Yes, please.</option><option>Yes, thank you.</option><option>No, please.</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="No, thank you.">
+  <p class="q"><span class="n">12</span>Would you like some bread? <span class="sub">(no)</span></p>
+  <div class="fila"><select class="campo ancho"><option value="">—</option><option>No, please.</option><option>No, thank you.</option><option>Yes, please.</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="That's all, thank you.">
+  <p class="q"><span class="n">13</span>Anything else? <span class="sub">(no, eso es todo)</span></p>
+  <div class="fila"><select class="campo ancho"><option value="">—</option><option>That's all, thank you.</option><option>Yes, please.</option><option>No, please.</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="Yes, please.">
+  <p class="q"><span class="n">14</span>Would you like a starter? <span class="sub">(sí)</span></p>
+  <div class="fila"><select class="campo ancho"><option value="">—</option><option>Yes, please.</option><option>Yes, thank you.</option><option>No, thank you.</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="No, thank you.">
+  <p class="q"><span class="n">15</span>Would you like something to drink? <span class="sub">(no)</span></p>
+  <div class="fila"><select class="campo ancho"><option value="">—</option><option>No, thank you.</option><option>No, please.</option><option>Yes, please.</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+
+<h3>Ejercicio 4 · Las palabras de la mesa</h3>
+<div class="item" data-answer="starter">
+  <p class="q"><span class="n">16</span>La entrada del menú.</p>
+  <div class="fila"><select class="campo ancho"><option value="">—</option><option>starter</option><option>dessert</option><option>the bill</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="main course">
+  <p class="q"><span class="n">17</span>El plato principal.</p>
+  <div class="fila"><select class="campo ancho"><option value="">—</option><option>main course</option><option>starter</option><option>the menu</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="dessert">
+  <p class="q"><span class="n">18</span>El postre.</p>
+  <div class="fila"><select class="campo ancho"><option value="">—</option><option>dessert</option><option>main course</option><option>starter</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="the bill">
+  <p class="q"><span class="n">19</span>La cuenta.</p>
+  <div class="fila"><select class="campo ancho"><option value="">—</option><option>the bill</option><option>the menu</option><option>the starter</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="the menu">
+  <p class="q"><span class="n">20</span>La carta.</p>
+  <div class="fila"><select class="campo ancho"><option value="">—</option><option>the menu</option><option>the bill</option><option>dessert</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+
+<h3>Ejercicio 5 · Arma el pedido</h3>
+<p class="sub">Escribe la palabra que falta.</p>
+<div class="item" data-answer="a glass">
+  <p class="q"><span class="n">21</span>I'd like ______ of red wine, please. (una copa)</p>
+  <div class="fila"><input type="text" class="campo" placeholder="a …" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="some">
+  <p class="q"><span class="n">22</span>______ empanadas to share, please. (algunas)</p>
+  <div class="fila"><input type="text" class="campo" placeholder="a / some" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="for">
+  <p class="q"><span class="n">23</span>A table ______ two, please.</p>
+  <div class="fila"><input type="text" class="campo" placeholder="preposición" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="would">
+  <p class="q"><span class="n">24</span>What ______ you like?</p>
+  <div class="fila"><input type="text" class="campo" placeholder="verbo" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="all">
+  <p class="q"><span class="n">25</span>No, thank you. That's ______.</p>
+  <div class="fila"><input type="text" class="campo" placeholder="palabra" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+
+<div class="btnbar" style="margin:26px 0 0">
+  <button class="sec" id="reiniciar">Reiniciar la práctica</button>
+</div>
+
+<h2><span class="num">Para seguir practicando</span>El diálogo de la clase</h2>
+<p>En la página del diálogo están Kate y Robert en un restaurante de Samo Alto, con Elba tomando el
+pedido: la cazuela, el pastel de choclo, las empanadas y el queso de cabra con miel, con el audio y el
+video para escucharlo otra vez.</p>
+
+<footer>
+  <p>Clase 07 · Welcome to the Table · English for Tourism, Valle del Río Hurtado.<br>
+  Este material es del alumno: no incluye las claves. Si una respuesta no te cuadra, vuelve a la tabla
+  de la parte 1 y compárala con tu oración.</p>
+</footer>
+
+</div>
+
+<script>
+(function(){
+  var items = Array.prototype.slice.call(document.querySelectorAll('.item'));
+  var scoreEl = document.getElementById('score');
+  var totalEl = document.getElementById('total');
+  totalEl.textContent = items.length;
+
+  function norm(s){
+    return (s || '').toLowerCase().replace(/[’‘`]/g, "'").replace(/[.,!?¿¡]/g, '').replace(/\s+/g, ' ').trim();
+  }
+
+  function actualizar(){
+    var ok = items.filter(function(i){ return i.classList.contains('is-ok'); }).length;
+    scoreEl.textContent = ok;
+  }
+
+  items.forEach(function(item){
+    var campo = item.querySelector('.campo');
+    var boton = item.querySelector('.check');
+    var fb = item.querySelector('.fb');
+    boton.addEventListener('click', function(){
+      var respuestas = item.getAttribute('data-answer').split('|').map(norm);
+      var valor = norm(campo.value);
+      item.classList.remove('is-ok','is-mal');
+      if (!valor){
+        fb.className = 'fb mal'; fb.textContent = 'Escribe o elige una respuesta.'; return;
+      }
+      if (respuestas.indexOf(valor) !== -1){
+        item.classList.add('is-ok');
+        fb.className = 'fb ok'; fb.textContent = '✓ Correcto';
+        campo.disabled = true; boton.disabled = true;
+      } else {
+        item.classList.add('is-mal');
+        fb.className = 'fb mal'; fb.textContent = '✗ Todavía no. Revisa la tabla y prueba otra vez.';
+      }
+      actualizar();
+    });
+    campo.addEventListener('keydown', function(e){
+      if (e.key === 'Enter'){ e.preventDefault(); boton.click(); }
+    });
+  });
+
+  document.getElementById('reiniciar').addEventListener('click', function(){
+    items.forEach(function(item){
+      item.classList.remove('is-ok','is-mal');
+      var campo = item.querySelector('.campo');
+      var boton = item.querySelector('.check');
+      campo.disabled = false; boton.disabled = false; campo.value = '';
+      var fb = item.querySelector('.fb'); fb.textContent = ''; fb.className = 'fb';
+    });
+    actualizar();
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
