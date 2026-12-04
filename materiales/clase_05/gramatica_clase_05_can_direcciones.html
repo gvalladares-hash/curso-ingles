@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clase 05 · Can, can't and giving directions</title>
+<style>
+  :root{
+    --verde:#1E4D33; --verde-caja:#245239; --terracota:#B04A28; --dorado:#C5A15A;
+    --papel:#FBF7EF; --papel2:#F3ECDD; --tinta:#1B2A22; --linea:#D9CFBC;
+    --ok:#2E7D4F; --mal:#B03A2E;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--papel2);color:var(--tinta);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-size:16px;line-height:1.55}
+  .page{max-width:1000px;margin:0 auto;background:var(--papel);padding:44px 56px 64px;box-shadow:0 2px 24px rgba(27,42,34,.12)}
+  header.top{border-bottom:3px double var(--dorado);padding-bottom:18px;margin-bottom:30px}
+  .eyebrow{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--terracota);font-weight:700}
+  h1{font-family:Georgia,"Times New Roman",serif;font-size:34px;line-height:1.12;margin:8px 0 6px;color:var(--verde);font-weight:400}
+  .sub{margin:0;color:#5A6B60;font-size:15px}
+  h2{font-family:Georgia,"Times New Roman",serif;font-size:24px;color:var(--verde);font-weight:400;
+     margin:38px 0 4px;padding-bottom:6px;border-bottom:1px solid var(--linea)}
+  h2 .num{color:var(--dorado);font-size:15px;letter-spacing:.1em;display:block;text-transform:uppercase;
+     font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-weight:700;margin-bottom:4px}
+  h3{font-size:16px;margin:22px 0 8px;color:var(--verde-caja)}
+  p{margin:10px 0}
+  .lead{font-size:17px;color:#3C4C42}
+  .tabla-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:14px 0}
+  table{border-collapse:collapse;width:100%;font-size:15px;background:#fff}
+  th,td{border:1px solid var(--linea);padding:9px 11px;text-align:left;vertical-align:top}
+  th{background:var(--verde-caja);color:#fff;font-weight:600;font-size:13px;letter-spacing:.04em;text-transform:uppercase}
+  tbody tr:nth-child(even){background:#FAF6ED}
+  .en{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;background:#F0E9D8;padding:1px 5px;border-radius:4px}
+  .caja{background:var(--papel2);border-left:4px solid var(--dorado);padding:14px 18px;margin:16px 0;font-size:15px}
+  .caja b{color:var(--verde-caja)}
+  .dos{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}
+  .tarjeta{background:#fff;border:1px solid var(--linea);padding:16px 18px}
+  .tarjeta h4{margin:0 0 6px;font-size:15px;color:var(--terracota);text-transform:uppercase;letter-spacing:.08em}
+  .item{background:#fff;border:1px solid var(--linea);padding:12px 14px;margin:10px 0}
+  .item.is-ok{border-color:var(--ok);background:#F2F8F4}
+  .item.is-mal{border-color:var(--mal);background:#FBF1F0}
+  .q{margin:0 0 8px;font-size:15.5px}
+  .q .n{color:var(--terracota);font-weight:700;margin-right:6px}
+  .fila{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  input[type=text],select{font-size:16px;padding:8px 10px;border:1px solid var(--linea);background:#fff;color:var(--tinta);border-radius:2px;min-width:150px}
+  input[type=text]{flex:1 1 200px}
+  select.ancho{min-width:100%;max-width:520px}
+  button{font-family:inherit;font-size:15px;padding:8px 16px;border:1px solid var(--verde);background:var(--verde);color:#fff;cursor:pointer;border-radius:2px}
+  button:hover{background:var(--verde-caja)}
+  button.sec{background:transparent;color:var(--verde)}
+  button.sec:hover{background:var(--papel2)}
+  .fb{font-size:14px;font-weight:600;min-height:20px}
+  .fb.ok{color:var(--ok)} .fb.mal{color:var(--mal)}
+  .marcador{position:sticky;top:0;background:var(--verde-caja);color:#fff;padding:10px 14px;font-size:14px;
+    display:flex;justify-content:space-between;align-items:center;z-index:5}
+  .marcador b{font-size:16px}
+  footer{border-top:1px solid var(--linea);margin-top:46px;padding-top:16px;font-size:13px;color:#6B7A70}
+  footer a{color:var(--verde)}
+  @media (max-width:760px){
+    .page{padding:26px 18px 44px}
+    h1{font-size:27px} h2{font-size:21px}
+    .dos{grid-template-columns:1fr}
+    body{font-size:15.5px}
+    .tabla-wrap table{min-width:520px}
+    th,td{padding:7px 9px}
+  }
+  @media print{
+    body{background:#fff}
+    .page{box-shadow:none;padding:0;max-width:none}
+    .marcador,.btnbar{display:none}
+    .item{break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+<div class="marcador">
+  <span>Clase 05 · práctica</span>
+  <span>Aciertos: <b id="score">0</b> / <b id="total">0</b></span>
+</div>
+
+<div class="page">
+
+<header class="top">
+  <p class="eyebrow">Clase 05 · Grammar</p>
+  <h1>Can, can't and giving directions</h1>
+  <p class="sub">English for Tourism · A1 · Valle del Río Hurtado</p>
+</header>
+
+<p class="lead">Para ayudar a un visitante hacen falta tres piezas: <i>can</i> para ofrecer y pedir,
+el imperativo para indicar el camino y las preposiciones de lugar para decir dónde está cada cosa.
+Esta página tiene las tres, con veinticinco ejercicios que se corrigen solos. Los ejemplos son de
+Samo Alto y del camino a Pichasca: la clase empieza ahí.</p>
+
+<h2><span class="num">Parte 1 · la explicación</span>Can y can't</h2>
+
+<p><b>Can</b> sirve para dos cosas: decir que algo es posible o que alguien sabe hacerlo, y pedir
+algo con cortesía. Detrás de <i>can</i> el verbo va <b>siempre en su forma base</b>: sin <i>-s</i>, sin
+<i>to</i>.</p>
+
+<div class="tabla-wrap">
+<table>
+  <thead><tr><th>Uso</th><th>Forma</th><th>Ejemplo</th></tr></thead>
+  <tbody>
+    <tr><td>Posibilidad</td><td>can + verbo</td><td class="en">You can take a bus.</td></tr>
+    <tr><td>Imposibilidad</td><td>can't + verbo</td><td class="en">You can't walk to Pichasca.</td></tr>
+    <tr><td>Petición cortés</td><td>Can you…?</td><td class="en">Can you help us?</td></tr>
+    <tr><td>Permiso</td><td>Can we…?</td><td class="en">Can we visit the monument today?</td></tr>
+    <tr><td>Respuesta corta</td><td>Yes, … can. / No, … can't.</td><td class="en">Yes, you can. · No, you can't.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="caja">
+  <b>Can't = cannot.</b> Se escribe junto y con apóstrofo: <span class="en">can't</span>, no «can not»
+  ni «cant». En la frase hablada <i>can</i> casi no se oye (<span class="en">/kan/</span>), mientras que
+  <i>can't</i> se marca fuerte (<span class="en">/kant/</span>): la diferencia se escucha en la negación.
+</div>
+
+<div class="dos">
+  <div class="tarjeta">
+    <h4>Bien</h4>
+    <p class="en">Can you <b>help</b> us?</p>
+    <p class="en">She <b>can</b> show us the map.</p>
+    <p class="en">We <b>can't</b> walk.</p>
+  </div>
+  <div class="tarjeta">
+    <h4>Mal</h4>
+    <p class="en">✗ Can you <b>to help</b> us?</p>
+    <p class="en">✗ She <b>cans</b> show us the map.</p>
+    <p class="en">✗ We <b>can not to</b> walk.</p>
+  </div>
+</div>
+
+<h2><span class="num">Parte 2</span>El imperativo: dar el camino</h2>
+
+<p>Para indicar se usa el verbo solo, sin sujeto. Es igual para una persona y para varias, y no cambia
+entre singular y plural.</p>
+
+<div class="tabla-wrap">
+<table>
+  <thead><tr><th>Instrucción</th><th>En inglés</th><th>Para qué</th></tr></thead>
+  <tbody>
+    <tr><td>Siga derecho</td><td class="en">Go straight.</td><td>seguir la misma calle</td></tr>
+    <tr><td>Doble a la izquierda</td><td class="en">Turn left.</td><td>cambiar de calle</td></tr>
+    <tr><td>Doble a la derecha</td><td class="en">Turn right.</td><td>cambiar de calle</td></tr>
+    <tr><td>Camine dos cuadras</td><td class="en">Walk two blocks.</td><td>indicar la distancia</td></tr>
+    <tr><td>Tome el bus</td><td class="en">Take the bus.</td><td>recomendar un medio</td></tr>
+    <tr><td>Mire el mapa</td><td class="en">Look at the map.</td><td>apoyarse en el plano</td></tr>
+    <tr><td>No lo cruce</td><td class="en">Don't cross here.</td><td>prohibir</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="caja">
+  <b>La ruta completa, en una frase:</b> <span class="en">Go straight, turn left at the corner, walk
+  two blocks, and the plaza is opposite the church.</span> Los conectores <i>then</i> y <i>and</i>
+  ordenan la secuencia.
+</div>
+
+<h2><span class="num">Parte 3</span>Preposiciones de lugar</h2>
+
+<p>Con seis piezas se sitúa casi cualquier lugar del pueblo: <b>in front of</b>, <b>opposite</b>,
+<b>next to</b>, <b>between</b>, <b>behind</b> y <b>at the corner</b>.</p>
+
+<div class="tabla-wrap">
+<table>
+  <thead><tr><th>Preposición</th><th>Español</th><th>Ejemplo</th></tr></thead>
+  <tbody>
+    <tr><td><b>in front of</b></td><td>frente a, delante de (sin separación)</td><td class="en">The bus stops in front of the plaza.</td></tr>
+    <tr><td><b>opposite</b></td><td>enfrente, al otro lado</td><td class="en">The plaza is opposite the church.</td></tr>
+    <tr><td><b>next to</b></td><td>al lado de</td><td class="en">The bus stop is next to the bakery.</td></tr>
+    <tr><td><b>between</b></td><td>entre dos cosas</td><td class="en">The office is between the bank and the bakery.</td></tr>
+    <tr><td><b>behind</b></td><td>detrás de</td><td class="en">The parking is behind the town hall.</td></tr>
+    <tr><td><b>at the corner</b></td><td>en la esquina</td><td class="en">Turn left at the corner.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="caja">
+  <b>Opposite y in front of no son lo mismo.</b> <i>In front of</i> es delante del mismo edificio;
+  <i>opposite</i> es al otro lado de la calle, mirando de frente.
+</div>
+
+<h2><span class="num">Parte 4</span>Ofrecer ayuda y pedirla</h2>
+
+<div class="dos">
+  <div class="tarjeta">
+    <h4>Si tú atiendes al visitante</h4>
+    <p class="en">Can I help you?</p>
+    <p class="en">Of course. What do you need?</p>
+    <p class="en">You can see it from here.</p>
+    <p class="en">You can't miss it.</p>
+  </div>
+  <div class="tarjeta">
+    <h4>Si tú eres el visitante</h4>
+    <p class="en">Excuse me! Can you help me?</p>
+    <p class="en">Can you say that again, please?</p>
+    <p class="en">Can you show me on the map?</p>
+    <p class="en">Thank you for your help.</p>
+  </div>
+</div>
+
+<h2><span class="num">Parte 5 · práctica</span>Veinticinco ejercicios</h2>
+<p>Elige o escribe tu respuesta y aprieta <b>Comprobar</b>. Si está mal, puedes intentarlo otra vez.</p>
+
+<h3>Ejercicio 1 · Can o can't</h3>
+<p class="sub">Elige la forma que corresponde a la situación.</p>
+<div class="item" data-answer="can't">
+  <p class="q"><span class="n">1</span>Pichasca is eleven kilometres from here. You ______ walk.</p>
+  <div class="fila"><select class="campo"><option value="">—</option><option>can</option><option>can't</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="can">
+  <p class="q"><span class="n">2</span>The bus stops in front of the plaza. You ______ take a bus.</p>
+  <div class="fila"><select class="campo"><option value="">—</option><option>can</option><option>can't</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="can">
+  <p class="q"><span class="n">3</span>The monument closes at half past five. You ______ visit it today.</p>
+  <div class="fila"><select class="campo"><option value="">—</option><option>can</option><option>can't</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="can't">
+  <p class="q"><span class="n">4</span>It's six o'clock and the last entry is at half past four. You ______ visit the monument now.</p>
+  <div class="fila"><select class="campo"><option value="">—</option><option>can</option><option>can't</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="can">
+  <p class="q"><span class="n">5</span>The tickets are on the bus. You ______ buy them there.</p>
+  <div class="fila"><select class="campo"><option value="">—</option><option>can</option><option>can't</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+
+<h3>Ejercicio 2 · El verbo después de can</h3>
+<p class="sub">Escribe el verbo entre paréntesis en su forma base.</p>
+<div class="item" data-answer="help">
+  <p class="q"><span class="n">6</span>Can you ______ us, please? (help)</p>
+  <div class="fila"><input type="text" class="campo" placeholder="verbo" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="take">
+  <p class="q"><span class="n">7</span>Can we ______ a bus? (take)</p>
+  <div class="fila"><input type="text" class="campo" placeholder="verbo" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="show">
+  <p class="q"><span class="n">8</span>Can she ______ us the map? (show)</p>
+  <div class="fila"><input type="text" class="campo" placeholder="verbo" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="walk">
+  <p class="q"><span class="n">9</span>Can they ______ to Pichasca? (walk)</p>
+  <div class="fila"><input type="text" class="campo" placeholder="verbo" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="buy">
+  <p class="q"><span class="n">10</span>Can I ______ a ticket here? (buy)</p>
+  <div class="fila"><input type="text" class="campo" placeholder="verbo" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+
+<h3>Ejercicio 3 · La respuesta corta</h3>
+<p class="sub">Elige la respuesta que corresponde al sentido indicado.</p>
+<div class="item" data-answer="No, you can't.">
+  <p class="q"><span class="n">11</span>Can we walk to Pichasca? <span class="sub">(no)</span></p>
+  <div class="fila"><select class="campo ancho"><option value="">—</option><option>Yes, you can.</option><option>No, you can't.</option><option>No, you don't.</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="Yes, you can.">
+  <p class="q"><span class="n">12</span>Can I take a bus? <span class="sub">(sí)</span></p>
+  <div class="fila"><select class="campo ancho"><option value="">—</option><option>Yes, you can.</option><option>Yes, you are.</option><option>Yes, I can.</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="Yes, I can.">
+  <p class="q"><span class="n">13</span>Can you show me on the map? <span class="sub">(sí, responde Camila)</span></p>
+  <div class="fila"><select class="campo ancho"><option value="">—</option><option>Yes, I can.</option><option>Yes, you can.</option><option>Yes, I do.</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="Yes, she can.">
+  <p class="q"><span class="n">14</span>Can Kate buy the ticket on the bus? <span class="sub">(sí)</span></p>
+  <div class="fila"><select class="campo ancho"><option value="">—</option><option>Yes, she can.</option><option>Yes, she cans.</option><option>Yes, her can.</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="No, they can't.">
+  <p class="q"><span class="n">15</span>Can they visit the monument today? <span class="sub">(no)</span></p>
+  <div class="fila"><select class="campo ancho"><option value="">—</option><option>No, they can't.</option><option>No, they don't.</option><option>No, they aren't.</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+
+<h3>Ejercicio 4 · Preposiciones de lugar</h3>
+<p class="sub">Elige la preposición que corresponde.</p>
+<div class="item" data-answer="opposite">
+  <p class="q"><span class="n">16</span>La plaza está enfrente de la iglesia, al otro lado de la calle.</p>
+  <div class="fila"><select class="campo ancho"><option value="">—</option><option>opposite</option><option>behind</option><option>between</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="next to">
+  <p class="q"><span class="n">17</span>La parada del bus está al lado de la panadería.</p>
+  <div class="fila"><select class="campo ancho"><option value="">—</option><option>next to</option><option>opposite</option><option>in front of</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="in front of">
+  <p class="q"><span class="n">18</span>El bus para delante de la plaza, en el mismo lado.</p>
+  <div class="fila"><select class="campo ancho"><option value="">—</option><option>in front of</option><option>between</option><option>behind</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="between">
+  <p class="q"><span class="n">19</span>La oficina está entre el banco y la panadería.</p>
+  <div class="fila"><select class="campo ancho"><option value="">—</option><option>between</option><option>next to</option><option>at the corner</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="behind">
+  <p class="q"><span class="n">20</span>El estacionamiento está detrás del edificio municipal.</p>
+  <div class="fila"><select class="campo ancho"><option value="">—</option><option>behind</option><option>in front of</option><option>opposite</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+
+<h3>Ejercicio 5 · El imperativo</h3>
+<p class="sub">Escribe el verbo que falta, en imperativo.</p>
+<div class="item" data-answer="go">
+  <p class="q"><span class="n">21</span>______ straight along this street. (ir)</p>
+  <div class="fila"><input type="text" class="campo" placeholder="verbo" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="turn">
+  <p class="q"><span class="n">22</span>______ left at the corner. (doblar)</p>
+  <div class="fila"><input type="text" class="campo" placeholder="verbo" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="walk">
+  <p class="q"><span class="n">23</span>______ two blocks and the plaza is opposite the church. (caminar)</p>
+  <div class="fila"><input type="text" class="campo" placeholder="verbo" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="take">
+  <p class="q"><span class="n">24</span>______ the bus in front of the plaza. (tomar)</p>
+  <div class="fila"><input type="text" class="campo" placeholder="verbo" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="look">
+  <p class="q"><span class="n">25</span>______ at the map, please. (mirar)</p>
+  <div class="fila"><input type="text" class="campo" placeholder="verbo" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+
+<div class="btnbar" style="margin:26px 0 0">
+  <button class="sec" id="reiniciar">Reiniciar la práctica</button>
+</div>
+
+<h2><span class="num">Para seguir practicando</span>El diálogo de la clase</h2>
+<p>En la página del diálogo están Kate y Robert, perdidos frente a la oficina de turismo de Samo Alto, y
+Camila, que les explica cómo llegar a la plaza y qué bus tomar, con el audio y el video para escucharlo
+otra vez.</p>
+
+<footer>
+  <p>Clase 05 · Can I Help You? · English for Tourism, Valle del Río Hurtado.<br>
+  Este material es del alumno: no incluye las claves. Si una respuesta no te cuadra, vuelve a la tabla
+  de la parte 1 y compárala con tu oración.</p>
+</footer>
+
+</div>
+
+<script>
+(function(){
+  var items = Array.prototype.slice.call(document.querySelectorAll('.item'));
+  var scoreEl = document.getElementById('score');
+  var totalEl = document.getElementById('total');
+  totalEl.textContent = items.length;
+
+  function norm(s){
+    return (s || '').toLowerCase().replace(/[’‘`]/g, "'").replace(/[.,!?¿¡]/g, '').replace(/\s+/g, ' ').trim();
+  }
+
+  function actualizar(){
+    var ok = items.filter(function(i){ return i.classList.contains('is-ok'); }).length;
+    scoreEl.textContent = ok;
+  }
+
+  items.forEach(function(item){
+    var campo = item.querySelector('.campo');
+    var boton = item.querySelector('.check');
+    var fb = item.querySelector('.fb');
+    boton.addEventListener('click', function(){
+      var respuestas = item.getAttribute('data-answer').split('|').map(norm);
+      var valor = norm(campo.value);
+      item.classList.remove('is-ok','is-mal');
+      if (!valor){
+        fb.className = 'fb mal'; fb.textContent = 'Escribe o elige una respuesta.'; return;
+      }
+      if (respuestas.indexOf(valor) !== -1){
+        item.classList.add('is-ok');
+        fb.className = 'fb ok'; fb.textContent = '✓ Correcto';
+        campo.disabled = true; boton.disabled = true;
+      } else {
+        item.classList.add('is-mal');
+        fb.className = 'fb mal'; fb.textContent = '✗ Todavía no. Revisa la tabla y prueba otra vez.';
+      }
+      actualizar();
+    });
+    campo.addEventListener('keydown', function(e){
+      if (e.key === 'Enter'){ e.preventDefault(); boton.click(); }
+    });
+  });
+
+  document.getElementById('reiniciar').addEventListener('click', function(){
+    items.forEach(function(item){
+      item.classList.remove('is-ok','is-mal');
+      var campo = item.querySelector('.campo');
+      var boton = item.querySelector('.check');
+      campo.disabled = false; boton.disabled = false; campo.value = '';
+      var fb = item.querySelector('.fb'); fb.textContent = ''; fb.className = 'fb';
+    });
+    actualizar();
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
