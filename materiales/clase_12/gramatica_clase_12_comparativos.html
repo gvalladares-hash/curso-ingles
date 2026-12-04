@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clase 12 · Comparatives and superlatives</title>
+<style>
+  :root{
+    --verde:#1E4D33; --verde-caja:#245239; --terracota:#B04A28; --dorado:#C5A15A;
+    --papel:#FBF7EF; --papel2:#F3ECDD; --tinta:#1B2A22; --linea:#D9CFBC;
+    --ok:#2E7D4F; --mal:#B03A2E;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--papel2);color:var(--tinta);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-size:16px;line-height:1.55}
+  .page{max-width:1000px;margin:0 auto;background:var(--papel);padding:44px 56px 64px;box-shadow:0 2px 24px rgba(27,42,34,.12)}
+  header.top{border-bottom:3px double var(--dorado);padding-bottom:18px;margin-bottom:30px}
+  .eyebrow{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--terracota);font-weight:700}
+  h1{font-family:Georgia,"Times New Roman",serif;font-size:33px;line-height:1.12;margin:8px 0 6px;color:var(--verde);font-weight:400}
+  .sub{margin:0;color:#5A6B60;font-size:15px}
+  h2{font-family:Georgia,"Times New Roman",serif;font-size:24px;color:var(--verde);font-weight:400;
+     margin:38px 0 4px;padding-bottom:6px;border-bottom:1px solid var(--linea)}
+  h2 .num{color:var(--dorado);font-size:15px;letter-spacing:.1em;display:block;text-transform:uppercase;
+     font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-weight:700;margin-bottom:4px}
+  h3{font-size:16px;margin:22px 0 8px;color:var(--verde-caja)}
+  p{margin:10px 0}
+  .lead{font-size:17px;color:#3C4C42}
+  .tabla-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:14px 0}
+  table{border-collapse:collapse;width:100%;font-size:15px;background:#fff}
+  th,td{border:1px solid var(--linea);padding:9px 11px;text-align:left;vertical-align:top}
+  th{background:var(--verde-caja);color:#fff;font-weight:600;font-size:13px;letter-spacing:.04em;text-transform:uppercase}
+  tbody tr:nth-child(even){background:#FAF6ED}
+  .en{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;background:#F0E9D8;padding:1px 5px;border-radius:4px}
+  .caja{background:var(--papel2);border-left:4px solid var(--dorado);padding:14px 18px;margin:16px 0;font-size:15px}
+  .caja b{color:var(--verde-caja)}
+  .dos{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}
+  .tarjeta{background:#fff;border:1px solid var(--linea);padding:16px 18px}
+  .tarjeta h4{margin:0 0 6px;font-size:15px;color:var(--terracota);text-transform:uppercase;letter-spacing:.08em}
+  .item{background:#fff;border:1px solid var(--linea);padding:12px 14px;margin:10px 0}
+  .item.is-ok{border-color:var(--ok);background:#F2F8F4}
+  .item.is-mal{border-color:var(--mal);background:#FBF1F0}
+  .q{margin:0 0 8px;font-size:15.5px}
+  .q .n{color:var(--terracota);font-weight:700;margin-right:6px}
+  .fila{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  input[type=text],select{font-size:16px;padding:8px 10px;border:1px solid var(--linea);background:#fff;color:var(--tinta);border-radius:2px;min-width:150px}
+  input[type=text]{flex:1 1 200px}
+  select.ancho{min-width:100%;max-width:520px}
+  button{font-family:inherit;font-size:15px;padding:8px 16px;border:1px solid var(--verde);background:var(--verde);color:#fff;cursor:pointer;border-radius:2px}
+  button:hover{background:var(--verde-caja)}
+  button.sec{background:transparent;color:var(--verde)}
+  button.sec:hover{background:var(--papel2)}
+  .fb{font-size:14px;font-weight:600;min-height:20px}
+  .fb.ok{color:var(--ok)} .fb.mal{color:var(--mal)}
+  .marcador{position:sticky;top:0;background:var(--verde-caja);color:#fff;padding:10px 14px;font-size:14px;
+    display:flex;justify-content:space-between;align-items:center;z-index:5}
+  .marcador b{font-size:16px}
+  footer{border-top:1px solid var(--linea);margin-top:46px;padding-top:16px;font-size:13px;color:#6B7A70}
+  @media (max-width:760px){
+    .page{padding:26px 18px 44px}
+    h1{font-size:26px} h2{font-size:21px}
+    .dos{grid-template-columns:1fr}
+    body{font-size:15.5px}
+    .tabla-wrap table{min-width:520px}
+    th,td{padding:7px 9px}
+  }
+  @media print{
+    body{background:#fff}
+    .page{box-shadow:none;padding:0;max-width:none}
+    .marcador,.btnbar{display:none}
+    .item{break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+<div class="marcador">
+  <span>Clase 12 · práctica</span>
+  <span>Aciertos: <b id="score">0</b> / <b id="total">0</b></span>
+</div>
+
+<div class="page">
+
+<header class="top">
+  <p class="eyebrow">Clase 12 · Grammar</p>
+  <h1>Comparatives and superlatives</h1>
+  <p class="sub">English for Tourism · A2 · Valle del Río Hurtado</p>
+</header>
+
+<p class="lead">Recomendar un panorama es comparar: cuál es más antiguo, cuál queda más cerca, cuál vale
+más la pena. Esta página tiene las cuatro piezas —comparativos, superlativos, <i>as…as</i> y los
+relativos— con veinticinco ejercicios que se corrigen solos. Los ejemplos son de la oficina de turismo de
+Samo Alto: la clase empieza ahí.</p>
+
+<h2><span class="num">Parte 1 · la explicación</span>Comparar dos cosas</h2>
+
+<p>Los adjetivos cortos llevan <b>-er + than</b>. Los largos llevan <b>more … than</b>.</p>
+
+<div class="tabla-wrap">
+<table>
+  <thead><tr><th>Adjetivo</th><th>Comparativo</th><th>Ejemplo</th></tr></thead>
+  <tbody>
+    <tr><td class="en">cheap</td><td class="en">cheaper than</td><td class="en">It's cheaper than the reservoir.</td></tr>
+    <tr><td class="en">close</td><td class="en">closer than</td><td class="en">Pichasca is closer than Serón.</td></tr>
+    <tr><td class="en">far</td><td class="en">farther than</td><td class="en">The reservoir is farther: forty kilometres.</td></tr>
+    <tr><td class="en">beautiful</td><td class="en">more beautiful than</td><td class="en">This road is more beautiful than the other one.</td></tr>
+    <tr><td class="en">good / bad</td><td class="en">better / worse than</td><td class="en">The cheese here is better than the cheese in town.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="caja">
+  <b>Se duplica la consonante final en los cortos:</b> <span class="en">big → bigger · hot → hotter</span>.
+  Y la <b>y</b> pasa a <b>i</b>: <span class="en">easy → easier · quiet → quieter</span> (quiet no cambia
+  porque termina en t).
+</div>
+
+<h2><span class="num">Parte 2</span>El extremo: superlativos</h2>
+
+<div class="dos">
+  <div class="tarjeta">
+    <h4>Cortos: the + -est</h4>
+    <p class="en">the oldest place</p>
+    <p class="en">the largest place</p>
+    <p class="en">the quietest place</p>
+    <p class="en">the cheapest option</p>
+  </div>
+  <div class="tarjeta">
+    <h4>Largos: the most + adjetivo</h4>
+    <p class="en">the most famous site</p>
+    <p class="en">the most beautiful road</p>
+    <p class="en">the most expensive hotel</p>
+    <p class="en">irregulares: the best, the worst</p>
+  </div>
+</div>
+
+<div class="caja">
+  <b>El superlativo no lleva «than»:</b> <span class="en">the oldest place in the valley</span>, nunca «the
+  oldest than». Y el artículo <b>the</b> no se quita.
+</div>
+
+<h2><span class="num">Parte 3</span>Igualar: as … as</h2>
+
+<div class="tabla-wrap">
+<table>
+  <thead><tr><th>Forma</th><th>Sentido</th><th>Ejemplo</th></tr></thead>
+  <tbody>
+    <tr><td class="en">as old as</td><td>igual de antiguo</td><td class="en">Is it as old as Las Tinajas?</td></tr>
+    <tr><td class="en">not as old as</td><td>menos antiguo</td><td class="en">Pichasca is not as old as Las Tinajas.</td></tr>
+    <tr><td class="en">as far as</td><td>igual de lejos</td><td class="en">It's as far as Serón.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="caja">
+  <b>Entre los dos «as» va el adjetivo en forma base:</b> <span class="en">as old as</span>, nunca «as
+  older as».
+</div>
+
+<h2><span class="num">Parte 4</span>Los relativos: who, where, which</h2>
+
+<div class="tabla-wrap">
+<table>
+  <thead><tr><th>Relativo</th><th>Para</th><th>Ejemplo de la clase</th></tr></thead>
+  <tbody>
+    <tr><td class="en">who</td><td>personas</td><td class="en">the guide <b>who</b> works there</td></tr>
+    <tr><td class="en">where</td><td>lugares</td><td class="en">the place <b>where</b> we can buy cheese</td></tr>
+    <tr><td class="en">which</td><td>cosas</td><td class="en">the option <b>which</b> is cheaper</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="caja">
+  <b>El relativo evita repetir el sustantivo:</b> <span class="en">the family who sells cheese is next to
+  the river</span> — sin «the family, the family sells cheese».
+</div>
+
+<h2><span class="num">Parte 5 · práctica</span>Veinticinco ejercicios</h2>
+<p>Elige o escribe tu respuesta y aprieta <b>Comprobar</b>. Si está mal, puedes intentarlo otra vez.</p>
+
+<h3>Ejercicio 1 · El comparativo</h3>
+<p class="sub">Escribe el comparativo del adjetivo entre paréntesis.</p>
+<div class="item" data-answer="closer">
+  <p class="q"><span class="n">1</span>Pichasca is ______ than Serón. (close)</p>
+  <div class="fila"><input type="text" class="campo" placeholder="comparativo" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="farther|further">
+  <p class="q"><span class="n">2</span>The reservoir is ______ than Pichasca. (far)</p>
+  <div class="fila"><input type="text" class="campo" placeholder="comparativo" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="more beautiful">
+  <p class="q"><span class="n">3</span>This road is ______ than the other one. (beautiful)</p>
+  <div class="fila"><input type="text" class="campo" placeholder="comparativo" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="cheaper">
+  <p class="q"><span class="n">4</span>Pichasca is ______ than the reservoir. (cheap)</p>
+  <div class="fila"><input type="text" class="campo" placeholder="comparativo" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="better">
+  <p class="q"><span class="n">5</span>The cazuela is ______ than the salad. (good)</p>
+  <div class="fila"><input type="text" class="campo" placeholder="comparativo" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+
+<h3>Ejercicio 2 · El superlativo</h3>
+<div class="item" data-answer="oldest">
+  <p class="q"><span class="n">6</span>Pichasca is the ______ place in the valley. (old)</p>
+  <div class="fila"><input type="text" class="campo" placeholder="superlativo" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="most famous">
+  <p class="q"><span class="n">7</span>It's the ______ site here. (famous)</p>
+  <div class="fila"><input type="text" class="campo" placeholder="superlativo" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="quietest">
+  <p class="q"><span class="n">8</span>Serón is the ______ place. (quiet)</p>
+  <div class="fila"><input type="text" class="campo" placeholder="superlativo" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="largest">
+  <p class="q"><span class="n">9</span>The reservoir is the ______ place. (large)</p>
+  <div class="fila"><input type="text" class="campo" placeholder="superlativo" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="most beautiful">
+  <p class="q"><span class="n">10</span>This is the ______ view in the valley. (beautiful)</p>
+  <div class="fila"><input type="text" class="campo" placeholder="superlativo" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+
+<h3>Ejercicio 3 · Than o as</h3>
+<div class="item" data-answer="as">
+  <p class="q"><span class="n">11</span>Pichasca is not as old ______ Las Tinajas.</p>
+  <div class="fila"><select class="campo"><option value="">—</option><option>as</option><option>than</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="than">
+  <p class="q"><span class="n">12</span>Pichasca is older ______ Las Tinajas.</p>
+  <div class="fila"><select class="campo"><option value="">—</option><option>than</option><option>as</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="as">
+  <p class="q"><span class="n">13</span>Is it as far ______ Serón?</p>
+  <div class="fila"><select class="campo"><option value="">—</option><option>as</option><option>than</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="than">
+  <p class="q"><span class="n">14</span>It's cheaper ______ the reservoir.</p>
+  <div class="fila"><select class="campo"><option value="">—</option><option>than</option><option>as</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="as">
+  <p class="q"><span class="n">15</span>The road is as beautiful ______ the other one.</p>
+  <div class="fila"><select class="campo"><option value="">—</option><option>as</option><option>than</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+
+<h3>Ejercicio 4 · Who, where o which</h3>
+<div class="item" data-answer="who">
+  <p class="q"><span class="n">16</span>The guide ______ works there is very good.</p>
+  <div class="fila"><select class="campo"><option value="">—</option><option>who</option><option>where</option><option>which</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="where">
+  <p class="q"><span class="n">17</span>The place ______ we can buy cheese is Serón.</p>
+  <div class="fila"><select class="campo"><option value="">—</option><option>where</option><option>who</option><option>which</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="where">
+  <p class="q"><span class="n">18</span>The office ______ you can book a guide is next to the plaza.</p>
+  <div class="fila"><select class="campo"><option value="">—</option><option>where</option><option>which</option><option>who</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="which">
+  <p class="q"><span class="n">19</span>It's the option ______ is cheaper.</p>
+  <div class="fila"><select class="campo"><option value="">—</option><option>which</option><option>who</option><option>where</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="who">
+  <p class="q"><span class="n">20</span>The family ______ sells cheese is next to the river.</p>
+  <div class="fila"><select class="campo"><option value="">—</option><option>who</option><option>which</option><option>where</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+
+<h3>Ejercicio 5 · Recomendar</h3>
+<div class="item" data-answer="depends">
+  <p class="q"><span class="n">21</span>It ______ . (depende)</p>
+  <div class="fila"><input type="text" class="campo" placeholder="verbo" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="choice">
+  <p class="q"><span class="n">22</span>Good ______! (buena elección)</p>
+  <div class="fila"><input type="text" class="campo" placeholder="sustantivo" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="one">
+  <p class="q"><span class="n">23</span>Which ______ has the best view? (cuál)</p>
+  <div class="fila"><input type="text" class="campo" placeholder="palabra" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="beautiful">
+  <p class="q"><span class="n">24</span>The road to Recoleta is the most ______ in the valley. (hermoso)</p>
+  <div class="fila"><input type="text" class="campo" placeholder="adjetivo" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="welcome">
+  <p class="q"><span class="n">25</span>You're ______. (de nada)</p>
+  <div class="fila"><input type="text" class="campo" placeholder="adjetivo" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+
+<div class="btnbar" style="margin:26px 0 0">
+  <button class="sec" id="reiniciar">Reiniciar la práctica</button>
+</div>
+
+<h2><span class="num">Para seguir practicando</span>El diálogo de la clase</h2>
+<p>En la página del diálogo está Camila en la oficina de turismo, comparando Pichasca, el embalse Recoleta y
+Serón para dos visitantes que tienen solo dos días, con el audio y el video para escucharlo otra vez.</p>
+
+<footer>
+  <p>Clase 12 · Which One Is Better? · English for Tourism, Valle del Río Hurtado.<br>
+  Este material es del alumno: no incluye las claves. Si una respuesta no te cuadra, vuelve a la tabla
+  de la parte 1 y compárala con tu oración.</p>
+</footer>
+
+</div>
+
+<script>
+(function(){
+  var items = Array.prototype.slice.call(document.querySelectorAll('.item'));
+  var scoreEl = document.getElementById('score');
+  document.getElementById('total').textContent = items.length;
+
+  function norm(s){
+    return (s || '').toLowerCase().replace(/[’‘`]/g, "'").replace(/[.,!?¿¡]/g, '').replace(/\s+/g, ' ').trim();
+  }
+  function actualizar(){
+    scoreEl.textContent = items.filter(function(i){ return i.classList.contains('is-ok'); }).length;
+  }
+  items.forEach(function(item){
+    var campo = item.querySelector('.campo');
+    var boton = item.querySelector('.check');
+    var fb = item.querySelector('.fb');
+    boton.addEventListener('click', function(){
+      var respuestas = item.getAttribute('data-answer').split('|').map(norm);
+      var valor = norm(campo.value);
+      item.classList.remove('is-ok','is-mal');
+      if (!valor){
+        fb.className = 'fb mal'; fb.textContent = 'Escribe o elige una respuesta.'; return;
+      }
+      if (respuestas.indexOf(valor) !== -1){
+        item.classList.add('is-ok');
+        fb.className = 'fb ok'; fb.textContent = '✓ Correcto';
+        campo.disabled = true; boton.disabled = true;
+      } else {
+        item.classList.add('is-mal');
+        fb.className = 'fb mal'; fb.textContent = '✗ Todavía no. Revisa la tabla y prueba otra vez.';
+      }
+      actualizar();
+    });
+    campo.addEventListener('keydown', function(e){
+      if (e.key === 'Enter'){ e.preventDefault(); boton.click(); }
+    });
+  });
+  document.getElementById('reiniciar').addEventListener('click', function(){
+    items.forEach(function(item){
+      item.classList.remove('is-ok','is-mal');
+      var campo = item.querySelector('.campo');
+      var boton = item.querySelector('.check');
+      campo.disabled = false; boton.disabled = false; campo.value = '';
+      var fb = item.querySelector('.fb'); fb.textContent = ''; fb.className = 'fb';
+    });
+    actualizar();
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>

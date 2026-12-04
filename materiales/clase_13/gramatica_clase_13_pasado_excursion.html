@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clase 13 · Irregular past and past continuous</title>
+<style>
+  :root{
+    --verde:#1E4D33; --verde-caja:#245239; --terracota:#B04A28; --dorado:#C5A15A;
+    --papel:#FBF7EF; --papel2:#F3ECDD; --tinta:#1B2A22; --linea:#D9CFBC;
+    --ok:#2E7D4F; --mal:#B03A2E;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--papel2);color:var(--tinta);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-size:16px;line-height:1.55}
+  .page{max-width:1000px;margin:0 auto;background:var(--papel);padding:44px 56px 64px;box-shadow:0 2px 24px rgba(27,42,34,.12)}
+  header.top{border-bottom:3px double var(--dorado);padding-bottom:18px;margin-bottom:30px}
+  .eyebrow{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--terracota);font-weight:700}
+  h1{font-family:Georgia,"Times New Roman",serif;font-size:33px;line-height:1.12;margin:8px 0 6px;color:var(--verde);font-weight:400}
+  .sub{margin:0;color:#5A6B60;font-size:15px}
+  h2{font-family:Georgia,"Times New Roman",serif;font-size:24px;color:var(--verde);font-weight:400;
+     margin:38px 0 4px;padding-bottom:6px;border-bottom:1px solid var(--linea)}
+  h2 .num{color:var(--dorado);font-size:15px;letter-spacing:.1em;display:block;text-transform:uppercase;
+     font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-weight:700;margin-bottom:4px}
+  h3{font-size:16px;margin:22px 0 8px;color:var(--verde-caja)}
+  p{margin:10px 0}
+  .lead{font-size:17px;color:#3C4C42}
+  .tabla-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:14px 0}
+  table{border-collapse:collapse;width:100%;font-size:15px;background:#fff}
+  th,td{border:1px solid var(--linea);padding:9px 11px;text-align:left;vertical-align:top}
+  th{background:var(--verde-caja);color:#fff;font-weight:600;font-size:13px;letter-spacing:.04em;text-transform:uppercase}
+  tbody tr:nth-child(even){background:#FAF6ED}
+  .en{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;background:#F0E9D8;padding:1px 5px;border-radius:4px}
+  .caja{background:var(--papel2);border-left:4px solid var(--dorado);padding:14px 18px;margin:16px 0;font-size:15px}
+  .caja b{color:var(--verde-caja)}
+  .dos{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}
+  .tarjeta{background:#fff;border:1px solid var(--linea);padding:16px 18px}
+  .tarjeta h4{margin:0 0 6px;font-size:15px;color:var(--terracota);text-transform:uppercase;letter-spacing:.08em}
+  .item{background:#fff;border:1px solid var(--linea);padding:12px 14px;margin:10px 0}
+  .item.is-ok{border-color:var(--ok);background:#F2F8F4}
+  .item.is-mal{border-color:var(--mal);background:#FBF1F0}
+  .q{margin:0 0 8px;font-size:15.5px}
+  .q .n{color:var(--terracota);font-weight:700;margin-right:6px}
+  .fila{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  input[type=text],select{font-size:16px;padding:8px 10px;border:1px solid var(--linea);background:#fff;color:var(--tinta);border-radius:2px;min-width:150px}
+  input[type=text]{flex:1 1 200px}
+  select.ancho{min-width:100%;max-width:520px}
+  button{font-family:inherit;font-size:15px;padding:8px 16px;border:1px solid var(--verde);background:var(--verde);color:#fff;cursor:pointer;border-radius:2px}
+  button:hover{background:var(--verde-caja)}
+  button.sec{background:transparent;color:var(--verde)}
+  button.sec:hover{background:var(--papel2)}
+  .fb{font-size:14px;font-weight:600;min-height:20px}
+  .fb.ok{color:var(--ok)} .fb.mal{color:var(--mal)}
+  .marcador{position:sticky;top:0;background:var(--verde-caja);color:#fff;padding:10px 14px;font-size:14px;
+    display:flex;justify-content:space-between;align-items:center;z-index:5}
+  .marcador b{font-size:16px}
+  footer{border-top:1px solid var(--linea);margin-top:46px;padding-top:16px;font-size:13px;color:#6B7A70}
+  @media (max-width:760px){
+    .page{padding:26px 18px 44px}
+    h1{font-size:26px} h2{font-size:21px}
+    .dos{grid-template-columns:1fr}
+    body{font-size:15.5px}
+    .tabla-wrap table{min-width:520px}
+    th,td{padding:7px 9px}
+  }
+  @media print{
+    body{background:#fff}
+    .page{box-shadow:none;padding:0;max-width:none}
+    .marcador,.btnbar{display:none}
+    .item{break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+<div class="marcador">
+  <span>Clase 13 · práctica</span>
+  <span>Aciertos: <b id="score">0</b> / <b id="total">0</b></span>
+</div>
+
+<div class="page">
+
+<header class="top">
+  <p class="eyebrow">Clase 13 · Grammar</p>
+  <h1>Irregular past and past continuous</h1>
+  <p class="sub">English for Tourism · A2 · Valle del Río Hurtado</p>
+</header>
+
+<p class="lead">Contar una excursión necesita dos pasados: uno que dice lo que pasó —<i>we went, we saw, we
+ate</i>— y otro que pinta la escena cuando algo la interrumpió —<i>while we were walking, it started to
+rain</i>. Esta página tiene los irregulares, el pasado continuo y el contraste con veinticinco ejercicios
+que se corrigen solos. Los ejemplos son de la excursión a Serón: la clase empieza ahí.</p>
+
+<h2><span class="num">Parte 1 · la explicación</span>Los irregulares que sirven de verdad</h2>
+
+<p>Son los que se repiten en cualquier relato. No se memorizan de a uno: se aprenden en pareja con la
+acción.</p>
+
+<div class="tabla-wrap">
+<table>
+  <thead><tr><th>Base</th><th>Pasado</th><th>Ejemplo de la clase</th></tr></thead>
+  <tbody>
+    <tr><td class="en">go</td><td class="en">went</td><td class="en">We went to Serón.</td></tr>
+    <tr><td class="en">see</td><td class="en">saw</td><td class="en">We saw two tricahues.</td></tr>
+    <tr><td class="en">eat</td><td class="en">ate</td><td class="en">I ate cazuela.</td></tr>
+    <tr><td class="en">meet</td><td class="en">met</td><td class="en">We met a family.</td></tr>
+    <tr><td class="en">buy</td><td class="en">bought</td><td class="en">We bought two kilos of cheese.</td></tr>
+    <tr><td class="en">come back</td><td class="en">came back</td><td class="en">We came back at six.</td></tr>
+    <tr><td class="en">have</td><td class="en">had</td><td class="en">We had lunch in Hurtado.</td></tr>
+    <tr><td class="en">drive</td><td class="en">drove</td><td class="en">We drove slowly.</td></tr>
+    <tr><td class="en">fly</td><td class="en">flew</td><td class="en">A tricahue flew over the river.</td></tr>
+    <tr><td class="en">sell</td><td class="en">sold</td><td class="en">The man sold us the cheese.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="caja">
+  <b>En la negación y en la pregunta el verbo vuelve a la base:</b> <span class="en">We didn't go. · Did you
+  see it?</span>, nunca «didn't went».
+</div>
+
+<h2><span class="num">Parte 2</span>El pasado continuo: la escena</h2>
+
+<div class="tabla-wrap">
+<table>
+  <thead><tr><th>Persona</th><th>Forma</th><th>Ejemplo</th></tr></thead>
+  <tbody>
+    <tr><td>I / he / she / it</td><td class="en">was + -ing</td><td class="en">I was watching the bird.</td></tr>
+    <tr><td>you / we / they</td><td class="en">were + -ing</td><td class="en">They were eating fruit.</td></tr>
+    <tr><td>Negación</td><td class="en">wasn't / weren't + -ing</td><td class="en">It wasn't raining at six.</td></tr>
+    <tr><td>Pregunta</td><td class="en">Were you + -ing…?</td><td class="en">Were you taking photos?</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="caja">
+  <b>Cuándo se usa:</b> para la acción que estaba en curso y que otra interrumpió, o para describir el
+  ambiente de una escena. <span class="en">They were eating fruit <b>when</b> we arrived.</span>
+</div>
+
+<h2><span class="num">Parte 3</span>While y when</h2>
+
+<div class="dos">
+  <div class="tarjeta">
+    <h4>While + pasado continuo</h4>
+    <p class="en">While we were walking, it started to rain.</p>
+    <p class="en">While I was watching, a man spoke to me.</p>
+  </div>
+  <div class="tarjeta">
+    <h4>When + pasado simple</h4>
+    <p class="en">They were eating when we arrived.</p>
+    <p class="en">We were in the car when it started to rain.</p>
+  </div>
+</div>
+
+<div class="caja">
+  <b>La regla práctica:</b> <i>while</i> presenta la acción larga; <i>when</i>, la que interrumpe. Si se
+  invierte el orden, la coma va después de la primera parte.
+</div>
+
+<h2><span class="num">Parte 4</span>Contar en orden</h2>
+
+<div class="tabla-wrap">
+<table>
+  <thead><tr><th>Marcador</th><th>Para qué</th></tr></thead>
+  <tbody>
+    <tr><td class="en">first / then</td><td>ordenar los hechos</td></tr>
+    <tr><td class="en">suddenly</td><td>lo que no se esperaba</td></tr>
+    <tr><td class="en">while / when</td><td>lo que estaba pasando</td></tr>
+    <tr><td class="en">at six / in the morning</td><td>situar la hora</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2><span class="num">Parte 5 · práctica</span>Veinticinco ejercicios</h2>
+<p>Elige o escribe tu respuesta y aprieta <b>Comprobar</b>. Si está mal, puedes intentarlo otra vez.</p>
+
+<h3>Ejercicio 1 · El pasado irregular</h3>
+<p class="sub">Escribe el verbo entre paréntesis en pasado.</p>
+<div class="item" data-answer="went">
+  <p class="q"><span class="n">1</span>We ______ to Serón. (go)</p>
+  <div class="fila"><input type="text" class="campo" placeholder="pasado" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="saw">
+  <p class="q"><span class="n">2</span>We ______ two tricahues near the river. (see)</p>
+  <div class="fila"><input type="text" class="campo" placeholder="pasado" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="met">
+  <p class="q"><span class="n">3</span>We ______ a family who makes cheese. (meet)</p>
+  <div class="fila"><input type="text" class="campo" placeholder="pasado" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="ate">
+  <p class="q"><span class="n">4</span>I ______ cazuela in Hurtado. (eat)</p>
+  <div class="fila"><input type="text" class="campo" placeholder="pasado" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="bought">
+  <p class="q"><span class="n">5</span>We ______ two kilos of cheese. (buy)</p>
+  <div class="fila"><input type="text" class="campo" placeholder="pasado" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+
+<h3>Ejercicio 2 · Más irregulares</h3>
+<div class="item" data-answer="came">
+  <p class="q"><span class="n">6</span>We ______ back at six. (come)</p>
+  <div class="fila"><input type="text" class="campo" placeholder="pasado" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="drove">
+  <p class="q"><span class="n">7</span>We ______ slowly because of the rain. (drive)</p>
+  <div class="fila"><input type="text" class="campo" placeholder="pasado" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="flew">
+  <p class="q"><span class="n">8</span>A tricahue ______ over the river. (fly)</p>
+  <div class="fila"><input type="text" class="campo" placeholder="pasado" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="sold">
+  <p class="q"><span class="n">9</span>The man ______ us the cheese. (sell)</p>
+  <div class="fila"><input type="text" class="campo" placeholder="pasado" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="had">
+  <p class="q"><span class="n">10</span>We ______ lunch in Hurtado. (have)</p>
+  <div class="fila"><input type="text" class="campo" placeholder="pasado" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+
+<h3>Ejercicio 3 · El pasado continuo</h3>
+<div class="item" data-answer="were">
+  <p class="q"><span class="n">11</span>They ______ eating fruit when we arrived.</p>
+  <div class="fila"><select class="campo"><option value="">—</option><option>were</option><option>was</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="were">
+  <p class="q"><span class="n">12</span>While we ______ walking, it started to rain.</p>
+  <div class="fila"><select class="campo"><option value="">—</option><option>were</option><option>was</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="was">
+  <p class="q"><span class="n">13</span>She ______ taking photos at that moment.</p>
+  <div class="fila"><select class="campo"><option value="">—</option><option>was</option><option>were</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="was">
+  <p class="q"><span class="n">14</span>I ______ watching the bird when you called.</p>
+  <div class="fila"><select class="campo"><option value="">—</option><option>was</option><option>were</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="were">
+  <p class="q"><span class="n">15</span>The birds ______ singing in the morning.</p>
+  <div class="fila"><select class="campo"><option value="">—</option><option>were</option><option>was</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+
+<h3>Ejercicio 4 · While o when</h3>
+<div class="item" data-answer="while">
+  <p class="q"><span class="n">16</span>______ we were walking, it started to rain.</p>
+  <div class="fila"><select class="campo"><option value="">—</option><option>While</option><option>When</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="when">
+  <p class="q"><span class="n">17</span>They were eating fruit ______ we arrived.</p>
+  <div class="fila"><select class="campo"><option value="">—</option><option>when</option><option>while</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="while">
+  <p class="q"><span class="n">18</span>______ I was watching, a man spoke to me.</p>
+  <div class="fila"><select class="campo"><option value="">—</option><option>While</option><option>When</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="when">
+  <p class="q"><span class="n">19</span>We were in the car ______ it started to rain.</p>
+  <div class="fila"><select class="campo"><option value="">—</option><option>when</option><option>while</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="while">
+  <p class="q"><span class="n">20</span>______ we were having lunch, Rosa called.</p>
+  <div class="fila"><select class="campo"><option value="">—</option><option>While</option><option>When</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+
+<h3>Ejercicio 5 · Las preguntas en pasado</h3>
+<div class="item" data-answer="did">
+  <p class="q"><span class="n">21</span>______ you see the tricahue?</p>
+  <div class="fila"><input type="text" class="campo" placeholder="Do / Did" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="did">
+  <p class="q"><span class="n">22</span>Did you take photos? — Yes, we ______.</p>
+  <div class="fila"><input type="text" class="campo" placeholder="respuesta corta" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="did">
+  <p class="q"><span class="n">23</span>What time ______ you come back?</p>
+  <div class="fila"><input type="text" class="campo" placeholder="auxiliar" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="didn't|did not">
+  <p class="q"><span class="n">24</span>Did you learn about the birds? — No, we ______.</p>
+  <div class="fila"><input type="text" class="campo" placeholder="respuesta corta" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="did">
+  <p class="q"><span class="n">25</span>Where ______ you go last summer?</p>
+  <div class="fila"><input type="text" class="campo" placeholder="auxiliar" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+
+<div class="btnbar" style="margin:26px 0 0">
+  <button class="sec" id="reiniciar">Reiniciar la práctica</button>
+</div>
+
+<h2><span class="num">Para seguir practicando</span>El diálogo de la clase</h2>
+<p>En la página del diálogo está Kate contándole a Rosa la excursión a Serón, con Nicolás completando el
+detalle del tricahue, el audio y el video para escucharlo otra vez.</p>
+
+<footer>
+  <p>Clase 13 · We Went to Serón · English for Tourism, Valle del Río Hurtado.<br>
+  Este material es del alumno: no incluye las claves. Si una respuesta no te cuadra, vuelve a la tabla
+  de la parte 1 y compárala con tu oración.</p>
+</footer>
+
+</div>
+
+<script>
+(function(){
+  var items = Array.prototype.slice.call(document.querySelectorAll('.item'));
+  var scoreEl = document.getElementById('score');
+  document.getElementById('total').textContent = items.length;
+
+  function norm(s){
+    return (s || '').toLowerCase().replace(/[’‘`]/g, "'").replace(/[.,!?¿¡]/g, '').replace(/\s+/g, ' ').trim();
+  }
+  function actualizar(){
+    scoreEl.textContent = items.filter(function(i){ return i.classList.contains('is-ok'); }).length;
+  }
+  items.forEach(function(item){
+    var campo = item.querySelector('.campo');
+    var boton = item.querySelector('.check');
+    var fb = item.querySelector('.fb');
+    boton.addEventListener('click', function(){
+      var respuestas = item.getAttribute('data-answer').split('|').map(norm);
+      var valor = norm(campo.value);
+      item.classList.remove('is-ok','is-mal');
+      if (!valor){
+        fb.className = 'fb mal'; fb.textContent = 'Escribe o elige una respuesta.'; return;
+      }
+      if (respuestas.indexOf(valor) !== -1){
+        item.classList.add('is-ok');
+        fb.className = 'fb ok'; fb.textContent = '✓ Correcto';
+        campo.disabled = true; boton.disabled = true;
+      } else {
+        item.classList.add('is-mal');
+        fb.className = 'fb mal'; fb.textContent = '✗ Todavía no. Revisa la tabla y prueba otra vez.';
+      }
+      actualizar();
+    });
+    campo.addEventListener('keydown', function(e){
+      if (e.key === 'Enter'){ e.preventDefault(); boton.click(); }
+    });
+  });
+  document.getElementById('reiniciar').addEventListener('click', function(){
+    items.forEach(function(item){
+      item.classList.remove('is-ok','is-mal');
+      var campo = item.querySelector('.campo');
+      var boton = item.querySelector('.check');
+      campo.disabled = false; boton.disabled = false; campo.value = '';
+      var fb = item.querySelector('.fb'); fb.textContent = ''; fb.className = 'fb';
+    });
+    actualizar();
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
