@@ -32,7 +32,8 @@ sitio-web/
 │   ├── logo-curso-horizontal.png  Logo horizontal claro (pie de página)
 │   └── favicon-curso-32.png       Icono de la pestaña del navegador
 ├── descargas/
-│   └── programa_ingles_b1.pdf     Programa oficial en PDF (20 sesiones)
+│   ├── programa_ingles_b1.pdf     Programa oficial en PDF (20 sesiones)
+│   └── diccionario_del_valle.pdf  Diccionario del curso (sale de libro/salida/)
 ├── materiales/
 │   ├── clase_01/                  Material publicado de la sesión 1
 │   └── clase_02/                  Material publicado de la sesión 2
