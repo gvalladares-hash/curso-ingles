@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The English alphabet · A1 Canvas</title>
+<style>
+  :root{
+    --ink:#1b2a22; --paper:#fbf7ef; --paper2:#f3ecdd; --green:#1e4d33; --green2:#2c6a47;
+    --terra:#b04a28; --terra-l:#e7a184; --gold:#c5a15a; --muted:#6f6a5c; --line:#d9cfbc;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:#e8e2d5}
+  body{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--ink)}
+  .stage{display:flex;justify-content:center;padding:0}
+  .sheet{width:1123px;height:794px;background:var(--paper);padding:26px 34px 20px;position:relative;
+         overflow:hidden;box-shadow:0 10px 34px rgba(0,0,0,.22);display:flex;flex-direction:column}
+  .top{display:flex;justify-content:space-between;align-items:baseline;
+       border-bottom:2px solid var(--green);padding-bottom:7px}
+  .eyebrow{font-size:9.5px;letter-spacing:.17em;text-transform:uppercase;color:var(--terra);font-weight:700;
+           white-space:nowrap}
+  .eyebrow span{color:var(--muted);font-weight:600}
+  .headR{font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700;
+         white-space:nowrap}
+  h1{font-family:Georgia,"Iowan Old Style",serif;font-weight:400;font-size:33px;line-height:1.05;
+     margin:8px 0 2px;letter-spacing:-.01em}
+  h1 em{font-style:italic;color:var(--terra)}
+  .sub{font-size:12px;color:var(--muted);margin:0 0 9px}
+  .sub b{color:var(--green)}
+
+  .grid{display:grid;grid-template-columns:repeat(9,1fr);gap:7px}
+  .l{background:#fff;border:1px solid var(--line);border-radius:9px;padding:8px 4px 7px;
+     text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;
+     min-height:96px;position:relative;overflow:hidden}
+  .l .lt{font-family:Georgia,serif;font-size:29px;line-height:1;color:var(--green);font-weight:700}
+  .l .ipa{font-size:8.4px;color:var(--muted);margin-top:3px;letter-spacing:.01em}
+  .l .say{font-size:11.2px;font-weight:800;color:var(--terra);margin-top:2px;line-height:1.1}
+  .l .ex{font-size:8.8px;color:var(--muted);margin-top:3px;line-height:1.18}
+  .l .ex b{color:var(--green2);font-weight:700}
+  .l.ny{background:var(--paper2);border-style:dashed}
+  .l.ny .lt{font-size:22px;color:var(--terra)}
+  .l.ny .say{font-size:9.2px;color:var(--terra)}
+  .l.ny .ex{font-size:8px}
+
+  .rowC{display:grid;grid-template-columns:1.06fr 1fr 1fr;gap:11px;margin-top:11px;flex:1;min-height:0}
+  .card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px 9px;
+        display:flex;flex-direction:column;min-height:0}
+  .tag{display:inline-flex;align-items:center;gap:6px;font-size:9px;font-weight:800;
+       letter-spacing:.13em;text-transform:uppercase;color:var(--terra);margin-bottom:4px}
+  .tag i{width:15px;height:15px;border-radius:50%;background:var(--terra);color:#fff;font-style:normal;
+         font-size:9px;display:inline-flex;align-items:center;justify-content:center}
+  .card h2{font-family:Georgia,serif;font-size:15.5px;margin:0 0 6px;font-weight:400;line-height:1.15}
+  .card h2 b{font-weight:700}
+
+  .pares{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:2px}
+  .par{background:var(--paper2);border-radius:7px;padding:7px 9px;display:flex;align-items:baseline;gap:6px;
+       font-size:11.4px;line-height:1.1}
+  .par .lt{font-family:Georgia,serif;font-size:17px;font-weight:700;color:var(--green)}
+  .par .sy{font-weight:800;color:var(--terra);font-size:10.8px}
+  .par .neq{color:var(--muted);font-size:9px}
+
+  .spell{font-size:11.4px;line-height:1.45;margin:0}
+  .spell code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10.6px;
+              background:var(--paper2);padding:1px 4px;border-radius:3px;color:var(--green)}
+  .spell b{color:var(--terra)}
+  .ejemplo{background:var(--paper2);border-radius:7px;padding:7px 9px;margin-top:auto;font-size:10.8px;
+           line-height:1.45}
+  .ejemplo .en{font-family:Georgia,serif;font-size:13.5px;color:var(--green)}
+  .ejemplo .es{color:var(--muted);font-size:10.2px}
+
+  .turno{display:flex;flex-direction:column;gap:9px;margin-top:4px}
+  .turno .it{font-size:11.4px}
+  .turno .it b{color:var(--green2)}
+  .turno .ren{border-bottom:1px solid var(--line);height:16px;margin-top:5px}
+  .nota{margin-top:auto;background:#e5efe4;border-left:3px solid var(--green2);border-radius:6px;
+        padding:7px 9px;font-size:10.2px;line-height:1.4;color:#25402f}
+  .nota b{color:var(--green)}
+  .correo{background:#fff;border:1px solid var(--green);border-radius:7px;padding:7px 9px;margin:6px 0 5px}
+  .correo .dir{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.2px;color:var(--green);
+               font-weight:700;line-height:1.25;word-break:break-all}
+  .correo .dicho{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10.4px;color:var(--terra);
+                 line-height:1.45;margin-top:5px}
+
+  .foot{display:flex;justify-content:space-between;font-size:8.5px;color:var(--muted);
+        margin-top:8px;letter-spacing:.02em}
+  .foot b{color:var(--terra);letter-spacing:.12em;text-transform:uppercase;font-size:8px}
+
+  @page{size:A4 landscape;margin:0}
+  @media print{
+    html,body{background:#fff}
+    .stage{padding:0}
+    .sheet{box-shadow:none;zoom:1 !important;margin:0}
+    *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  }
+</style>
+</head>
+<body>
+<div class="stage">
+<div class="sheet" id="sheet">
+
+  <div class="top">
+    <div class="eyebrow">English for Entrepreneurs · A0–A1 <span>/ Pronunciation canvas</span></div>
+    <div class="headR">Valle del Río Hurtado</div>
+  </div>
+  <h1>The <em>alphabet</em> in English</h1>
+  <p class="sub">Twenty-six names. With them you spell your <b>name</b>, your <b>business</b> and your <b>email</b> on the phone.</p>
+
+  <div class="grid">
+    <div class="l"><div class="lt">A</div><div class="ipa">/eɪ/</div><div class="say">ei</div><div class="ex"><b>apple</b><br>manzana</div></div>
+    <div class="l"><div class="lt">B</div><div class="ipa">/biː/</div><div class="say">bi</div><div class="ex"><b>bread</b><br>pan</div></div>
+    <div class="l"><div class="lt">C</div><div class="ipa">/siː/</div><div class="say">si</div><div class="ex"><b>cheese</b><br>queso</div></div>
+    <div class="l"><div class="lt">D</div><div class="ipa">/diː/</div><div class="say">di</div><div class="ex"><b>dessert</b><br>postre</div></div>
+    <div class="l"><div class="lt">E</div><div class="ipa">/iː/</div><div class="say">ii</div><div class="ex"><b>eggs</b><br>huevos</div></div>
+    <div class="l"><div class="lt">F</div><div class="ipa">/ef/</div><div class="say">ef</div><div class="ex"><b>fish</b><br>pescado</div></div>
+    <div class="l"><div class="lt">G</div><div class="ipa">/dʒiː/</div><div class="say">yi</div><div class="ex"><b>goat cheese</b><br>queso de cabra</div></div>
+    <div class="l"><div class="lt">H</div><div class="ipa">/eɪtʃ/</div><div class="say">eich</div><div class="ex"><b>honey</b><br>miel</div></div>
+    <div class="l"><div class="lt">I</div><div class="ipa">/aɪ/</div><div class="say">ai</div><div class="ex"><b>ice</b><br>hielo</div></div>
+    <div class="l"><div class="lt">J</div><div class="ipa">/dʒeɪ/</div><div class="say">yei</div><div class="ex"><b>juice</b><br>jugo</div></div>
+    <div class="l"><div class="lt">K</div><div class="ipa">/keɪ/</div><div class="say">kei</div><div class="ex"><b>kilo</b><br>kilo</div></div>
+    <div class="l"><div class="lt">L</div><div class="ipa">/el/</div><div class="say">el</div><div class="ex"><b>lemon</b><br>limón</div></div>
+    <div class="l"><div class="lt">M</div><div class="ipa">/em/</div><div class="say">em</div><div class="ex"><b>menu</b><br>menú</div></div>
+    <div class="l"><div class="lt">N</div><div class="ipa">/en/</div><div class="say">en</div><div class="ex"><b>number</b><br>número</div></div>
+    <div class="l"><div class="lt">O</div><div class="ipa">/əʊ/</div><div class="say">ou</div><div class="ex"><b>onion</b><br>cebolla</div></div>
+    <div class="l"><div class="lt">P</div><div class="ipa">/piː/</div><div class="say">pi</div><div class="ex"><b>potato</b><br>papa</div></div>
+    <div class="l"><div class="lt">Q</div><div class="ipa">/kjuː/</div><div class="say">kiu</div><div class="ex"><b>question</b><br>pregunta</div></div>
+    <div class="l"><div class="lt">R</div><div class="ipa">/ɑː/</div><div class="say">ar</div><div class="ex"><b>restaurant</b><br>restaurante</div></div>
+    <div class="l"><div class="lt">S</div><div class="ipa">/es/</div><div class="say">es</div><div class="ex"><b>salad</b><br>ensalada</div></div>
+    <div class="l"><div class="lt">T</div><div class="ipa">/tiː/</div><div class="say">ti</div><div class="ex"><b>tea</b><br>té</div></div>
+    <div class="l"><div class="lt">U</div><div class="ipa">/juː/</div><div class="say">iu</div><div class="ex"><b>umbrella</b><br>paraguas</div></div>
+    <div class="l"><div class="lt">V</div><div class="ipa">/viː/</div><div class="say">vi</div><div class="ex"><b>visitor</b><br>visitante</div></div>
+    <div class="l"><div class="lt">W</div><div class="ipa">/ˈdʌbljuː/</div><div class="say">dábol iu</div><div class="ex"><b>water</b><br>agua</div></div>
+    <div class="l"><div class="lt">X</div><div class="ipa">/eks/</div><div class="say">eks</div><div class="ex"><b>taxi</b><br>taxi</div></div>
+    <div class="l"><div class="lt">Y</div><div class="ipa">/waɪ/</div><div class="say">uai</div><div class="ex"><b>yoghurt</b><br>yogur</div></div>
+    <div class="l"><div class="lt">Z</div><div class="ipa">/zed/ · /ziː/</div><div class="say">sed · zi</div><div class="ex"><b>zucchini</b><br>zapallo italiano</div></div>
+    <div class="l ny"><div class="lt">Ñ</div><div class="ipa">no existe</div><div class="say">se escribe N</div><div class="ex"><b>España</b><br>Spain</div></div>
+  </div>
+
+  <div class="rowC">
+
+    <div class="card">
+      <div class="tag"><i>2</i> Letters that get confused</div>
+      <h2>Escuchar la <b>diferencia</b></h2>
+      <div class="pares"><div class="par"><span class="lt">E</span><span class="sy">ii</span><span class="neq">≠</span><span class="lt">I</span><span class="sy">ai</span></div><div class="par"><span class="lt">G</span><span class="sy">yi</span><span class="neq">≠</span><span class="lt">J</span><span class="sy">yei</span></div><div class="par"><span class="lt">B</span><span class="sy">bi</span><span class="neq">≠</span><span class="lt">V</span><span class="sy">vi</span></div><div class="par"><span class="lt">Y</span><span class="sy">uai</span><span class="neq">≠</span><span class="lt">I</span><span class="sy">ai</span></div></div>
+      <div class="ejemplo">
+        <div class="en">B as in bread, V as in visitor.</div>
+        <div class="es">Si no le entienden, diga la letra con una palabra: así no hay duda.</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="tag"><i>3</i> Spelling out loud</div>
+      <h2>Deletrear un <b>correo</b></h2>
+      <p class="spell">
+        <b>@</b> <code>at</code> · <b>.</b> <code>dot</code> · <b>-</b> <code>dash</code> ·
+        <b>_</b> <code>underscore</code> · <b>Mayúscula</b> <code>capital</code>
+      </p>
+      <div class="correo">
+        <div class="dir">ingles.riohurtado2026@gmail.com</div>
+        <div class="dicho">i-n-g-l-e-s · dot · r-i-o-h-u-r-t-a-d-o · two zero two six · at · gmail · dot · com</div>
+      </div>
+      <div class="ejemplo">
+        <div class="en">— Can you spell that, please?</div>
+        <div class="es">— Yes: I-N-G-L-E-S. · Es la frase del teléfono.</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="tag"><i>4</i> Your turn</div>
+      <h2>Deletrea lo <b>tuyo</b></h2>
+      <div class="turno">
+        <div class="it"><b>1.</b> My name is…<div class="ren"></div></div>
+        <div class="it"><b>2.</b> My business is…<div class="ren"></div></div>
+        <div class="it"><b>3.</b> My email is…<div class="ren"></div></div>
+        <div class="it"><b>4.</b> I live in…<div class="ren"></div></div>
+      </div>
+      <div class="nota"><b>Recuerda:</b> la <b>E</b> suena <i>ii</i> y la <b>I</b> suena <i>ai</i>. Al revés de como las dice el español.</div>
+    </div>
+
+  </div>
+
+  <div class="foot">
+    <div><b>English for Tourism</b> · Canvas de pronunciación · Primera sesión</div>
+    <div>Valle del Río Hurtado · 2026</div>
+  </div>
+
+</div>
+</div>
+<script>
+  (function(){
+    var s = document.getElementById('sheet');
+    function fit(){
+      var z = Math.min(1, (window.innerWidth - 8) / 1123);
+      s.style.zoom = z;
+    }
+    fit(); window.addEventListener('resize', fit);
+  })();
+</script>
+</body>
+</html>
