@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Gramática clase 01 · láminas para video</title>
+<style>
+  :root{
+    --verde:#1E4D33; --verde-claro:#2A6A47; --terracota:#B04A28; --dorado:#C5A15A;
+    --papel:#FBF7EF; --tinta:#1B2A22; --gris:#5E6A62; --linea:#DCD1BC; --crema:#F3ECDD;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#8a8a8a;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
+  .lamina{
+    width:1920px;height:1080px;background:var(--papel);color:var(--tinta);
+    padding:72px 104px 64px;position:relative;overflow:hidden;display:flex;flex-direction:column;
+  }
+  .lamina + .lamina{margin-top:24px}
+  header.tope{display:flex;justify-content:space-between;align-items:baseline;
+    border-bottom:2px solid var(--dorado);padding-bottom:16px;margin-bottom:44px}
+  .eyebrow{font-size:22px;letter-spacing:.16em;text-transform:uppercase;color:var(--terracota);font-weight:700}
+  .num{font-size:22px;color:var(--gris);font-variant-numeric:tabular-nums}
+  h1{font-family:Georgia,"Times New Roman",serif;font-weight:400;color:var(--verde);
+     font-size:112px;line-height:1.02;letter-spacing:-.01em}
+  h2{font-family:Georgia,"Times New Roman",serif;font-weight:400;color:var(--verde);
+     font-size:76px;line-height:1.05;margin-bottom:36px}
+  .sub{font-size:34px;color:var(--gris);line-height:1.35}
+  .cuerpo{flex:1;display:flex;flex-direction:column;justify-content:center}
+  footer.pie{display:flex;justify-content:space-between;align-items:center;
+     border-top:1px solid var(--linea);padding-top:18px;margin-top:40px;font-size:22px;color:var(--gris)}
+  .en{font-family:Georgia,"Times New Roman",serif;color:var(--terracota);font-style:italic}
+  .grande{font-size:54px;line-height:1.3}
+  .chico{font-size:28px;color:var(--gris);line-height:1.4}
+
+  /* portada */
+  .portada{justify-content:center}
+  .portada .regla{width:170px;height:6px;background:var(--terracota);margin:38px 0 34px}
+  .tres{display:flex;gap:56px;margin-top:56px}
+  .tres div{border-left:3px solid var(--dorado);padding-left:26px}
+  .tres b{display:block;font-size:46px;color:var(--verde);font-weight:600}
+  .tres span{font-size:26px;color:var(--gris)}
+
+  /* tabla de pronombres */
+  table{width:100%;border-collapse:collapse;font-size:38px}
+  th{text-align:left;font-size:22px;letter-spacing:.12em;text-transform:uppercase;color:var(--gris);
+     font-weight:700;padding:0 18px 14px;border-bottom:2px solid var(--linea)}
+  td{padding:15px 18px;border-bottom:1px solid var(--linea);vertical-align:middle}
+  td.p{font-family:Georgia,serif;font-size:46px;color:var(--terracota);font-style:italic;width:200px}
+  td.t{color:var(--gris);font-size:34px;width:320px}
+  td.e{font-family:Georgia,serif;font-size:40px;color:var(--verde)}
+  td.u{font-size:26px;color:var(--gris);line-height:1.25;width:520px}
+
+  /* tarjetas de trampas / ejemplos */
+  .tarjetas{display:grid;grid-template-columns:repeat(3,1fr);gap:38px}
+  .tarjeta{background:var(--crema);border-top:6px solid var(--terracota);padding:34px 32px 30px}
+  .tarjeta h3{font-size:30px;color:var(--verde);margin-bottom:16px;line-height:1.2}
+  .tarjeta .ej{font-family:Georgia,serif;font-style:italic;font-size:34px;color:var(--terracota);
+     line-height:1.35;margin-bottom:14px}
+  .tarjeta p{font-size:25px;color:#3B4740;line-height:1.4}
+
+  /* columnas am/is/are */
+  .formas{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+  .forma{text-align:center;padding:34px 20px 30px;border:2px solid var(--linea);background:#fff}
+  .forma .v{font-family:Georgia,serif;font-size:120px;color:var(--terracota);line-height:1}
+  .forma .q{font-size:30px;color:var(--gris);margin-top:8px}
+  .forma .e{font-family:Georgia,serif;font-size:34px;color:var(--verde);margin-top:18px}
+
+  /* contracción */
+  .pares{display:flex;flex-direction:column;gap:26px}
+  .par{display:flex;align-items:baseline;gap:34px;font-size:52px;font-family:Georgia,serif}
+  .par .a{color:var(--verde);width:300px}
+  .par .flecha{color:var(--dorado);font-size:44px}
+  .par .b{color:var(--terracota);font-style:italic;width:280px}
+  .par .s{font-size:30px;color:var(--gris);font-family:-apple-system,Arial,sans-serif}
+
+  /* orden SVO */
+  .svo{display:flex;align-items:stretch;gap:26px;margin-bottom:44px}
+  .caja{flex:1;background:#fff;border:2px solid var(--linea);padding:30px 26px;text-align:center}
+  .caja .rot{font-size:22px;letter-spacing:.12em;text-transform:uppercase;color:var(--gris);font-weight:700}
+  .caja .ej{font-family:Georgia,serif;font-size:58px;color:var(--verde);margin-top:14px}
+  .mas{display:flex;align-items:center;font-size:52px;color:var(--dorado)}
+  .nota{font-size:30px;color:var(--gris);line-height:1.45;margin-top:10px}
+
+  /* dos columnas */
+  .dos{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+  .bloque h3{font-size:34px;color:var(--terracota);text-transform:uppercase;letter-spacing:.1em;
+     font-size:24px;margin-bottom:20px}
+  .lista{font-size:36px;line-height:1.6}
+  .lista .en{font-size:40px}
+  .cinta{background:var(--verde);color:#F7F0E1;padding:26px 34px;font-size:32px;margin-top:34px;line-height:1.4}
+  .cinta b{color:#F2D9A0}
+
+  /* cierre */
+  .cierre li{font-size:44px;line-height:1.5;margin-left:40px;color:var(--verde)}
+  .cierre li span{color:var(--gris);font-size:32px}
+</style>
+</head>
+<body>
+
+<!-- 01 PORTADA -->
+<section class="lamina portada" id="l1">
+  <header class="tope">
+    <span class="eyebrow">Clase 01 · Gramática</span>
+    <span class="num">1 / 10</span>
+  </header>
+  <div class="cuerpo">
+    <h1>Pronombres y el<br>verbo <span class="en">to be</span></h1>
+    <div class="regla"></div>
+    <p class="sub">La gramática mínima para presentarse y presentar el negocio.</p>
+    <div class="tres">
+      <div><b>7</b><span>pronombres</span></div>
+      <div><b>1</b><span>verbo: <i>to be</i></span></div>
+      <div><b>3</b><span>formas: <i>am · is · are</i></span></div>
+    </div>
+  </div>
+  <footer class="pie">
+    <span>English for Entrepreneurs · Valle del Río Hurtado</span>
+    <span>Solo presente. Nada más.</span>
+  </footer>
+</section>
+
+<!-- 02 PRONOMBRES -->
+<section class="lamina" id="l2">
+  <header class="tope">
+    <span class="eyebrow">Parte 1 · Los pronombres personales</span>
+    <span class="num">2 / 10</span>
+  </header>
+  <div class="cuerpo">
+    <h2>Siete palabras que reemplazan el nombre</h2>
+    <table>
+      <thead><tr><th>Pronombre</th><th>Español</th><th>Ejemplo</th><th>Cuándo se usa</th></tr></thead>
+      <tbody>
+        <tr><td class="p">I</td><td class="t">yo</td><td class="e">I am from Chile.</td><td class="u">Siempre con mayúscula, en cualquier posición.</td></tr>
+        <tr><td class="p">you</td><td class="t">tú / usted</td><td class="e">You are from Australia.</td><td class="u">Una sola forma para tú y para usted.</td></tr>
+        <tr><td class="p">he</td><td class="t">él</td><td class="e">He is a guide.</td><td class="u">Un hombre o un niño.</td></tr>
+        <tr><td class="p">she</td><td class="t">ella</td><td class="e">She is María.</td><td class="u">Una mujer o una niña.</td></tr>
+        <tr><td class="p">it</td><td class="t">eso</td><td class="e">It is a churrasca.</td><td class="u">Una cosa, un animal, el tiempo o la hora.</td></tr>
+        <tr><td class="p">we</td><td class="t">nosotros</td><td class="e">We are from Samo Alto.</td><td class="u">Yo y otra persona o más.</td></tr>
+        <tr><td class="p">they</td><td class="t">ellos / ellas</td><td class="e">They are from the fair.</td><td class="u">Dos o más personas, o varias cosas.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <footer class="pie"><span>Clase 01 · Pronombres y el verbo to be</span><span>7 palabras</span></footer>
+</section>
+
+<!-- 03 TRAMPAS -->
+<section class="lamina" id="l3">
+  <header class="tope">
+    <span class="eyebrow">Parte 2 · Lo que el español no te dice</span>
+    <span class="num">3 / 10</span>
+  </header>
+  <div class="cuerpo">
+    <h2>Tres trampas, la misma costumbre</h2>
+    <div class="tarjetas">
+      <div class="tarjeta">
+        <h3>1. El sujeto no se omite</h3>
+        <p class="ej">I am from Chile.</p>
+        <p>«Soy de Chile» no se dice <i>am from Chile</i>: falta el dueño de la oración.</p>
+      </div>
+      <div class="tarjeta">
+        <h3>2. <i>It</i> no es «él»</h3>
+        <p class="ej">It is a churrasca.<br>It is cold.</p>
+        <p><i>It</i> es «eso»: cosas, animales, el tiempo y la hora.</p>
+      </div>
+      <div class="tarjeta">
+        <h3>3. <i>They</i> también es «eso»</h3>
+        <p class="ej">They are beautiful.</p>
+        <p>Dos churrascas son <i>they</i>, no <i>it are</i>. También es ellos y ellas.</p>
+      </div>
+    </div>
+    <div class="cinta">El error más común por escrito no es de vocabulario: es <b>la costumbre del español</b>.</div>
+  </div>
+  <footer class="pie"><span>Clase 01 · Pronombres y el verbo to be</span><span>Sujeto siempre</span></footer>
+</section>
+
+<!-- 04 TO BE -->
+<section class="lamina" id="l4">
+  <header class="tope">
+    <span class="eyebrow">Parte 3 · El verbo</span>
+    <span class="num">4 / 10</span>
+  </header>
+  <div class="cuerpo">
+    <h2>Un verbo para <i>ser</i> y para <i>estar</i></h2>
+    <div class="dos">
+      <div class="bloque">
+        <h3>En español, dos verbos</h3>
+        <p class="lista">Soy chileno.<br>Estoy cansado.</p>
+      </div>
+      <div class="bloque">
+        <h3>En inglés, uno solo</h3>
+        <p class="lista"><span class="en">I am Chilean.</span><br><span class="en">I am tired.</span></p>
+      </div>
+    </div>
+    <div class="cinta">Hoy usamos solo el <b>presente</b>: <b>am · is · are</b>. El pasado y el participio quedan para más adelante.</div>
+  </div>
+  <footer class="pie"><span>Clase 01 · Pronombres y el verbo to be</span><span>to be = ser / estar</span></footer>
+</section>
+
+<!-- 05 AM IS ARE -->
+<section class="lamina" id="l5">
+  <header class="tope">
+    <span class="eyebrow">Parte 4 · La conjugación</span>
+    <span class="num">5 / 10</span>
+  </header>
+  <div class="cuerpo">
+    <h2>Siete personas, tres formas</h2>
+    <div class="formas">
+      <div class="forma"><div class="v">am</div><div class="q">solo con <i>I</i></div><div class="e">I am from Chile.</div></div>
+      <div class="forma"><div class="v">is</div><div class="q"><i>he</i> · <i>she</i> · <i>it</i></div><div class="e">She is María.</div></div>
+      <div class="forma"><div class="v">are</div><div class="q"><i>you</i> · <i>we</i> · <i>they</i></div><div class="e">They are guides.</div></div>
+    </div>
+    <div class="cinta">Si el pronombre es <b>él, ella o eso</b> → <b>is</b>. Si es <b>tú, nosotros o ellos</b> → <b>are</b>.</div>
+  </div>
+  <footer class="pie"><span>Clase 01 · Pronombres y el verbo to be</span><span>am · is · are</span></footer>
+</section>
+
+<!-- 06 CONTRACCIÓN -->
+<section class="lamina" id="l6">
+  <header class="tope">
+    <span class="eyebrow">Parte 5 · Cómo se habla</span>
+    <span class="num">6 / 10</span>
+  </header>
+  <div class="cuerpo">
+    <h2>La contracción no es un adorno</h2>
+    <div class="pares">
+      <div class="par"><span class="a">I am</span><span class="flecha">→</span><span class="b">I'm</span><span class="s">suena «aim»</span></div>
+      <div class="par"><span class="a">she is</span><span class="flecha">→</span><span class="b">she's</span><span class="s">suena «chis»</span></div>
+      <div class="par"><span class="a">they are</span><span class="flecha">→</span><span class="b">they're</span><span class="s">suena «deir»</span></div>
+    </div>
+    <div class="cinta">Dicho completo se entiende, pero <b>suena a libro</b>. En la feria se habla contraído.</div>
+  </div>
+  <footer class="pie"><span>Clase 01 · Pronombres y el verbo to be</span><span>I'm · she's · they're</span></footer>
+</section>
+
+<!-- 07 ORDEN -->
+<section class="lamina" id="l7">
+  <header class="tope">
+    <span class="eyebrow">Parte 6 · El orden</span>
+    <span class="num">7 / 10</span>
+  </header>
+  <div class="cuerpo">
+    <h2>Siempre en el mismo orden</h2>
+    <div class="svo">
+      <div class="caja"><div class="rot">Sujeto</div><div class="ej">I</div></div>
+      <div class="mas">+</div>
+      <div class="caja"><div class="rot">Verbo</div><div class="ej">am</div></div>
+      <div class="mas">+</div>
+      <div class="caja"><div class="rot">Complemento</div><div class="ej">from Chile</div></div>
+    </div>
+    <p class="nota">En español decimos «de Chile soy» y se entiende. En inglés, no: primero <b>quién</b>,
+      después <b>cómo está o qué hace</b>, y al final <b>el resto</b>.</p>
+    <div class="cinta">¿Se perdieron en medio de la frase? Pregunten: <b>¿quién?</b> · <b>¿qué?</b> · <b>¿el resto?</b></div>
+  </div>
+  <footer class="pie"><span>Clase 01 · Pronombres y el verbo to be</span><span>Sujeto + verbo + complemento</span></footer>
+</section>
+
+<!-- 08 PREGUNTA -->
+<section class="lamina" id="l8">
+  <header class="tope">
+    <span class="eyebrow">Parte 7 · Preguntar</span>
+    <span class="num">8 / 10</span>
+  </header>
+  <div class="cuerpo">
+    <h2>El verbo se adelanta</h2>
+    <div class="pares" style="gap:30px">
+      <div class="par"><span class="a" style="width:520px">You are from Chile.</span><span class="flecha">→</span><span class="b" style="width:520px">Are you from Chile?</span></div>
+      <div class="par"><span class="a" style="width:520px">She is María.</span><span class="flecha">→</span><span class="b" style="width:520px">Is she María?</span></div>
+      <div class="par"><span class="a" style="width:520px">They are guides.</span><span class="flecha">→</span><span class="b" style="width:520px">Are they guides?</span></div>
+    </div>
+    <div class="cinta">Con <b>to be</b> no se usa <b>do</b> ni <b>does</b>: «Do you are…» no existe. Eso es para otros verbos.</div>
+  </div>
+  <footer class="pie"><span>Clase 01 · Pronombres y el verbo to be</span><span>Verbo adelante</span></footer>
+</section>
+
+<!-- 09 NEGACIÓN -->
+<section class="lamina" id="l9">
+  <header class="tope">
+    <span class="eyebrow">Parte 8 · Negar y responder</span>
+    <span class="num">9 / 10</span>
+  </header>
+  <div class="cuerpo">
+    <h2><i>Not</i> después del verbo</h2>
+    <div class="dos">
+      <div class="bloque">
+        <h3>Negación</h3>
+        <p class="lista"><span class="en">I'm not from Argentina.</span><br>
+          <span class="en">She isn't here.</span><br>
+          <span class="en">They aren't guides.</span></p>
+      </div>
+      <div class="bloque">
+        <h3>Respuestas cortas</h3>
+        <p class="lista"><span class="en">Yes, I am.</span> · <span class="en">No, I'm not.</span><br>
+          <span class="en">Yes, she is.</span> · <span class="en">No, they aren't.</span></p>
+      </div>
+    </div>
+    <div class="cinta">La respuesta afirmativa <b>no se contrae</b>: «Yes, I'm» está mal. Se dice <b>Yes, I am</b>.</div>
+  </div>
+  <footer class="pie"><span>Clase 01 · Pronombres y el verbo to be</span><span>not → isn't · aren't</span></footer>
+</section>
+
+<!-- 10 CIERRE -->
+<section class="lamina" id="l10">
+  <header class="tope">
+    <span class="eyebrow">Cierre · lo que queda de hoy</span>
+    <span class="num">10 / 10</span>
+  </header>
+  <div class="cuerpo">
+    <h2>Tres ideas y a practicar</h2>
+    <ul class="cierre">
+      <li>Los <b>pronombres</b> <span>— siete palabras</span></li>
+      <li>El verbo <b>to be</b> <span>— am · is · are</span></li>
+      <li>El <b>orden</b> <span>— sujeto + verbo + complemento</span></li>
+    </ul>
+    <div class="cinta">En la página hay <b>veinte ejercicios</b> que se corrigen solos. En clase hacemos los primeros; el resto, de tarea.</div>
+  </div>
+  <footer class="pie"><span>English for Entrepreneurs · Valle del Río Hurtado</span><span>Nos vemos el jueves</span></footer>
+</section>
+
+</body>
+</html>
