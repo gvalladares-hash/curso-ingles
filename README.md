@@ -102,9 +102,11 @@ su módulo.
   PowerPoint (`.pptx`), la imagen de la clase (`.jpg`/`.png`), `.md` ni archivos ocultos.
 - Orden de la tarjeta (lo fija `_rol()` en `materiales_site.py`, campo «grupo»):
   1) enlaces de YouTube (`video_youtube.txt`), 2) video del diálogo 16:9, 3) video cuadrado,
-  4) audio del diálogo, 5) gramática con ejercicios, 6) página del alumno, 7) página del
-  docente, 8) canvas o presentación si la clase tiene, 9) PDF con claves y 10) PDF sin claves.
-  Todos los videos se rotulan «Ver antes de la clase».
+  4) audio del diálogo, 5) video de gramática, 6) gramática con ejercicios, 7) página del alumno,
+  8) página del docente, 9) canvas o presentación si la clase tiene, 10) PDF con claves y
+  11) PDF sin claves.
+  Los videos del diálogo y de YouTube se rotulan «Ver antes de la clase»; el video de gramática
+  se rotula «Referencia gramatical», porque es material de consulta y no tarea previa.
 - Cada clase deja dos PDF: `dialogo_clase_NN_<tema>.pdf` (con claves, impreso desde la
   página del docente) y `..._alumno.pdf` (sin claves). Se generan con Chrome
   (`Page.printToPDF`) sobre el HTML, no a mano.
