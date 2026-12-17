@@ -78,9 +78,9 @@
   .top-actions button:hover{border-color:var(--dorado);color:var(--verde)}
 
   /* ---------- video junto al diálogo ---------- */
-  .dialogo-grid{display:grid;grid-template-columns:370px minmax(0,1fr);gap:26px;align-items:start}
+  .dialogo-grid{display:grid;grid-template-columns:420px minmax(0,1fr);gap:26px;align-items:start}
   .video-lado{position:sticky;top:14px}
-  .video-dialogo{width:100%;aspect-ratio:1/1;background:#000;border:1px solid var(--linea);display:block}
+  .video-dialogo{width:100%;aspect-ratio:16/9;background:#000;border:1px solid var(--linea);display:block}
   .video-pie{font-size:12px;color:#5A6B60;margin-top:8px;line-height:1.5}
   .video-pie a{color:var(--terracota)}
   @media (max-width:900px){
@@ -374,6 +374,41 @@
     table.gram{min-width:560px}
   }
 
+  /* ---------- Práctica de gramática integrada ---------- */
+  .practica-gram h3{font-family:Georgia,"Times New Roman",serif;font-size:17px;font-weight:400;color:var(--verde-caja);margin:24px 0 8px}
+  .practica-gram .pg-marcador{display:inline-block;margin-left:6px;font-weight:600;color:var(--verde)}
+  .practica-gram .item{background:#fff;border:1px solid var(--linea);padding:12px 14px;margin:10px 0;break-inside:avoid}
+  .practica-gram .item.is-ok{border-color:var(--ok);background:#F2F8F4}
+  .practica-gram .item.is-mal{border-color:var(--mal);background:#FBF1F0}
+  .practica-gram .q{margin:0 0 8px;font-size:15.5px}
+  .practica-gram .q .n{color:var(--terracota);font-weight:700;margin-right:6px}
+  .practica-gram .fila{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .practica-gram select.campo,.practica-gram input.campo{font:inherit;font-size:15px;padding:7px 9px;border:1px solid var(--linea);background:#fff;color:var(--tinta);border-radius:2px;min-width:150px}
+  .practica-gram input.campo{flex:1 1 220px;max-width:420px}
+  .practica-gram input.campo.ancho{max-width:520px}
+  .practica-gram select.campo:focus,.practica-gram input.campo:focus{border-color:var(--terracota);outline:none}
+  .practica-gram button.check{padding:8px 14px;font-size:12.5px}
+  .practica-gram .fb{font-size:13.5px;font-weight:600;min-height:20px}
+  .practica-gram .fb.ok{color:var(--ok)} .practica-gram .fb.mal{color:var(--mal)}
+  .practica-gram .item.is-ok .campo{background:#F2F8F4}
+
+  /* ---------- Hoja de trabajo (ejercicios del canvas) ---------- */
+  .worksheet{margin:14px 0 4px}
+  .ws-item{display:grid;grid-template-columns:24px 1fr;gap:2px 10px;margin:0 0 14px;font-size:15.5px}
+  .ws-item .ws-n{color:var(--dorado);font-weight:700;font-size:13px;padding-top:2px;grid-column:1;grid-row:1}
+  .ws-item .ws-line{border-bottom:1px solid var(--linea);height:28px;grid-column:2}
+
+  @media print{
+    .practica-gram .fb,.practica-gram .acciones{display:none !important}
+    .practica-gram .item{background:#fff !important;border-color:var(--linea) !important}
+    .practica-gram h3{break-after:avoid}
+    .practica-gram select.campo,.practica-gram input.campo{border:1px solid #666 !important;background:#fff !important;color:#111 !important;min-width:110px}
+    .ws-line{border-bottom:1px solid #666 !important}
+  }
+  @media (max-width:700px){
+    .practica-gram input.campo{max-width:none;width:100%}
+  }
+
   /* ---------- Colores de los hablantes ---------- */
   .spk1 .quien{color:var(--terracota)}
   .spk2 .quien{color:var(--verde)}
@@ -399,20 +434,16 @@
       <span class="sec-num">1</span>
       <h2>El diálogo</h2>
     </div>
-    <p class="hint">Escucha el audio una vez, sin leer. Después léelo en voz alta dos veces: primero a
+    <p class="hint">Mira el video una vez, sin leer. Después léelo en voz alta dos veces: primero a
     velocidad normal, después lento. Al final, repítelo con un compañero cambiando los papeles.</p>
 
     <div class="dialogo-grid">
     <aside class="video-lado">
-      <video class="video-dialogo" controls preload="metadata" playsinline poster="poster_video_cuero.jpg">
-        <source src="video_dialogo_cuero_cuadrado.mp4" type="video/mp4">
-        Tu navegador no reproduce el video. <a href="video_dialogo_cuero_cuadrado.mp4">Descárgalo aquí</a>.
+      <video class="video-dialogo" controls preload="metadata" playsinline>
+        <source src="video_dialogo_cuero_16x9.mp4" type="video/mp4">
+        Tu navegador no reproduce el video. <a href="video_dialogo_cuero_16x9.mp4">Descárgalo aquí</a>.
       </video>
-      <p class="video-pie">El diálogo completo. Para proyectar, <a href="video_dialogo_cuero_16x9.mp4">versión 16:9</a>.</p>
-      <div class="audio">
-        <p>Solo el audio (MP3, 55 segundos)</p>
-        <audio controls preload="none" src="clase_03_dialogo_cuero.mp3"></audio>
-      </div>
+      <p class="video-pie">El diálogo completo de la clase, en 16:9.</p>
     </aside>
 
       <div class="dialogo">
@@ -608,12 +639,131 @@
 
     <p class="gram-mini">Las preguntas con <i>do / does</i> se aprenden como <b>fórmula fija</b> (<i>What do you make?</i>): su gramática completa es la Clase 06.</p>
 
-    <p class="hint">La explicación completa y los ejercicios están en <a href="gramatica_clase_03_wh_questions.html">«Wh- questions, numbers and prices»</a>, con los ejercicios de la clase. Esta página es para <b>repetir el diálogo</b>.</p>  </section>
+    <p class="hint">La explicación completa está en las <a href="presentacion_clase_03.html">láminas de gramática</a> de la clase. Los ejercicios, con corrección automática, están abajo, en la sección 5.</p>  </section>
 
-  <!-- ============ 5. TU TURNO ============ -->
-  <section>
+  <!-- ============ 5. PRÁCTICA DE GRAMÁTICA ============ -->
+  <section class="practica-gram" id="practica-gramatica">
     <div class="sec-head">
       <span class="sec-num">5</span>
+      <h2>Práctica de gramática</h2>
+    </div>
+    <p class="hint">Elige o escribe tu respuesta y aprieta <b>Comprobar</b>. Si está mal, puedes intentarlo otra vez: no se descuenta nada.
+      <span class="pg-marcador">Aciertos: <b class="pg-score">0</b> / <b class="pg-total">0</b></span></p>
+<h3>Ejercicio 1 · La palabra que falta</h3>
+<div class="item" data-answer="what">
+  <p class="q"><span class="n">1</span>______ do you make? — Bags and wallets.</p>
+  <div class="fila"><select class="campo"><option value="">—</option><option>What</option><option>Where</option><option>When</option><option>Who</option><option>Why</option><option>Which</option><option>How</option><option>How much</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="where">
+  <p class="q"><span class="n">2</span>______ are you from? — From Canada.</p>
+  <div class="fila"><select class="campo"><option value="">—</option><option>What</option><option>Where</option><option>When</option><option>Who</option><option>Why</option><option>Which</option><option>How</option><option>How much</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="when">
+  <p class="q"><span class="n">3</span>______ do you open? — At nine.</p>
+  <div class="fila"><select class="campo"><option value="">—</option><option>What</option><option>Where</option><option>When</option><option>Who</option><option>Why</option><option>Which</option><option>How</option><option>How much</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="who">
+  <p class="q"><span class="n">4</span>______ is with you? — My daughter.</p>
+  <div class="fila"><select class="campo"><option value="">—</option><option>What</option><option>Where</option><option>When</option><option>Who</option><option>Why</option><option>Which</option><option>How</option><option>How much</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="why">
+  <p class="q"><span class="n">5</span>______ do you work here? — Because I love the valley.</p>
+  <div class="fila"><select class="campo"><option value="">—</option><option>What</option><option>Where</option><option>When</option><option>Who</option><option>Why</option><option>Which</option><option>How</option><option>How much</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="which">
+  <p class="q"><span class="n">6</span>______ bag do you like? — The black one.</p>
+  <div class="fila"><select class="campo"><option value="">—</option><option>What</option><option>Where</option><option>When</option><option>Who</option><option>Why</option><option>Which</option><option>How</option><option>How much</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="how">
+  <p class="q"><span class="n">7</span>______ do you make them? — By hand.</p>
+  <div class="fila"><select class="campo"><option value="">—</option><option>What</option><option>Where</option><option>When</option><option>Who</option><option>Why</option><option>Which</option><option>How</option><option>How much</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="how much">
+  <p class="q"><span class="n">8</span>______ is this wallet? — Twelve thousand pesos.</p>
+  <div class="fila"><select class="campo"><option value="">—</option><option>What</option><option>Where</option><option>When</option><option>Who</option><option>Why</option><option>Which</option><option>How</option><option>How much</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+
+<h3>Ejercicio 2 · Ordena la pregunta</h3>
+<p class="sub">Escribe la pregunta completa.</p>
+<div class="item" data-answer="where are you from">
+  <p class="q"><span class="n">9</span>from / you / are / where</p>
+  <div class="fila"><input type="text" class="campo" placeholder="Escribe la pregunta" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="what do you make">
+  <p class="q"><span class="n">10</span>you / do / what / make</p>
+  <div class="fila"><input type="text" class="campo" placeholder="Escribe la pregunta" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="how much is it">
+  <p class="q"><span class="n">11</span>much / is / how / it</p>
+  <div class="fila"><input type="text" class="campo" placeholder="Escribe la pregunta" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="who is with you">
+  <p class="q"><span class="n">12</span>with / who / is / you</p>
+  <div class="fila"><input type="text" class="campo" placeholder="Escribe la pregunta" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+
+<h3>Ejercicio 3 · La pregunta para esta respuesta</h3>
+<div class="item" data-answer="where are you from">
+  <p class="q"><span class="n">13</span>______ — I'm from Vancouver.</p>
+  <div class="fila"><input type="text" class="campo" placeholder="Escribe la pregunta" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="what do you do">
+  <p class="q"><span class="n">14</span>______ — I'm a photographer.</p>
+  <div class="fila"><input type="text" class="campo" placeholder="Escribe la pregunta" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="what do you make">
+  <p class="q"><span class="n">15</span>______ — I make leather bags.</p>
+  <div class="fila"><input type="text" class="campo" placeholder="Escribe la pregunta" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="how do you make them">
+  <p class="q"><span class="n">16</span>______ — By hand, in my workshop.</p>
+  <div class="fila"><input type="text" class="campo" placeholder="Escribe la pregunta" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+
+<h3>Ejercicio 4 · do o does</h3>
+<div class="item" data-answer="do">
+  <p class="q"><span class="n">17</span>What ______ you make?</p>
+  <div class="fila"><select class="campo"><option value="">—</option><option>do</option><option>does</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="does">
+  <p class="q"><span class="n">18</span>What ______ she make?</p>
+  <div class="fila"><select class="campo"><option value="">—</option><option>do</option><option>does</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="do">
+  <p class="q"><span class="n">19</span>Where ______ they work?</p>
+  <div class="fila"><select class="campo"><option value="">—</option><option>do</option><option>does</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="does">
+  <p class="q"><span class="n">20</span>When ______ he open?</p>
+  <div class="fila"><select class="campo"><option value="">—</option><option>do</option><option>does</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+
+<h3>Ejercicio 5 · El precio</h3>
+<div class="item" data-answer="how much">
+  <p class="q"><span class="n">21</span>______ is the wallet? — Twelve thousand pesos.</p>
+  <div class="fila"><select class="campo"><option value="">—</option><option>How much</option><option>How many</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="twelve thousand pesos">
+  <p class="q"><span class="n">22</span>¿Cómo se dice 12.000 pesos?</p>
+  <div class="fila"><select class="campo"><option value="">—</option><option>twelve thousand pesos</option><option>twelve thousands pesos</option></select><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="eight thousand five hundred pesos">
+  <p class="q"><span class="n">23</span>Escribe 8.500 pesos en inglés.</p>
+  <div class="fila"><input type="text" class="campo" placeholder="eight..." autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+<div class="item" data-answer="they're five thousand each|they are five thousand each">
+  <p class="q"><span class="n">24</span>How much are the bags? — ______ (cinco mil cada una)</p>
+  <div class="fila"><input type="text" class="campo" placeholder="They're..." autocomplete="off" autocapitalize="none" spellcheck="false"><button class="check">Comprobar</button><span class="fb"></span></div>
+</div>
+    <div class="acciones">
+      <button class="ghost" id="pg-reiniciar" type="button">Reiniciar la práctica</button>
+    </div>
+  </section>
+
+  <!-- ============ 6. TU TURNO ============ -->
+  <section>
+    <div class="sec-head">
+      <span class="sec-num">6</span>
       <h2>Tu turno</h2>
     </div>
     <div class="produccion">
@@ -680,6 +830,59 @@
     var el = document.getElementById(id);
     el.hidden = !el.hidden;
   }
+
+  (function(){
+    var raices = Array.prototype.slice.call(document.querySelectorAll(".practica-gram"));
+    if (!raices.length) return;
+    var grupos = [];
+    raices.forEach(function(raiz){
+      var items = Array.prototype.slice.call(raiz.querySelectorAll(".item"));
+      var scoreEl = raiz.querySelector(".pg-score");
+      var totalEl = raiz.querySelector(".pg-total");
+      if (totalEl) totalEl.textContent = items.length;
+      function actualizar(){
+        if (scoreEl) scoreEl.textContent = items.filter(function(i){ return i.classList.contains("is-ok"); }).length;
+      }
+      items.forEach(function(item){
+        var campo = item.querySelector(".campo");
+        var boton = item.querySelector(".check");
+        var fb = item.querySelector(".fb");
+        if (!campo || !boton || !fb) return;
+        boton.addEventListener("click", function(){
+          var respuestas = (item.getAttribute("data-answer") || "").split("|").map(norm);
+          var valor = norm(campo.value);
+          item.classList.remove("is-ok", "is-mal");
+          if (!valor){ fb.className = "fb mal"; fb.textContent = "Escribe o elige una respuesta."; return; }
+          if (respuestas.indexOf(valor) !== -1){
+            item.classList.add("is-ok");
+            fb.className = "fb ok"; fb.textContent = "✓ Correcto";
+            campo.disabled = true; boton.disabled = true;
+          } else {
+            item.classList.add("is-mal");
+            fb.className = "fb mal"; fb.textContent = "✗ Todavía no. Revisa la tabla y prueba otra vez.";
+          }
+          actualizar();
+        });
+        campo.addEventListener("keydown", function(e){
+          if (e.key === "Enter"){ e.preventDefault(); boton.click(); }
+        });
+      });
+      grupos.push({items: items, actualizar: actualizar});
+    });
+    var rein = document.getElementById("pg-reiniciar");
+    if (rein) rein.addEventListener("click", function(){
+      grupos.forEach(function(g){
+        g.items.forEach(function(item){
+          item.classList.remove("is-ok", "is-mal");
+          var campo = item.querySelector(".campo"), boton = item.querySelector(".check"), fb = item.querySelector(".fb");
+          if (campo){ campo.disabled = false; campo.value = ""; }
+          if (boton){ boton.disabled = false; }
+          if (fb){ fb.textContent = ""; fb.className = "fb"; }
+        });
+        g.actualizar();
+      });
+    });
+  })();
 </script>
 </body>
 </html>
