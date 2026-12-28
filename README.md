@@ -127,6 +127,12 @@ u otro), basta con reemplazar el bloque `<form>` por el enlace correspondiente.
 
 ## 3.5 Inscripciones
 
+**Interruptor de apertura**: `INSCRIPCION_ABIERTA` en `build_site.py` (junto a
+`AVISO_SUSPENSION`). En `False` el formulario no se muestra (queda oculto en el DOM para no
+romper el panel), aparece la tarjeta `.suspension` con «Inscripciones suspendidas hasta nueva
+fecha», la página puente `/inscripcion/` cambia su texto y el botón de la feria dice «Ver estado
+de inscripciones». Para reabrir: `True`, `python3 build_site.py` y publicar.
+
 El formulario de `#inscripcion` pide seis datos obligatorios: nombre completo, grupo al que
 postula, oficina o emprendimiento, localidad, correo electrónico y WhatsApp. La lógica vive en
 `assets/inscripcion.js` (estático, no lo genera el build).

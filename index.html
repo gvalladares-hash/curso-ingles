@@ -1176,7 +1176,7 @@
           No es un examen: es la prueba pública de que el valle puede recibir al mundo.</p>
         <p>Cada participante demuestra cinco estaciones íntegramente en inglés. Al finalizar recibe su
           certificado y un sello <em>English-friendly</em> para exhibir en su negocio u oficina.</p>
-        <a class="btn btn--primary" href="#inscripcion">Quiero participar</a>
+        <a class="btn btn--primary" href="#inscripcion">Ver estado de inscripciones</a>
       </div>
       <ol class="estaciones">
         <li><span>01</span><h4>Recepción</h4><p>Saludo, presentación del negocio o de la oficina y entrega de un folleto.</p></li>
@@ -1274,9 +1274,9 @@
       <div class="inscripcion__grid">
         <div>
           <p class="eyebrow">Inscripción</p>
-          <h2>Postula al programa</h2>
-          <p>Seis datos y quedas en la lista. Al enviar el formulario, tu inscripción entra a la planilla del
-            curso y llega un aviso al correo del programa. No necesitas crear cuenta ni recordar claves.</p>
+          <h2>Inscripciones</h2>
+          <p>El formulario de inscripción está cerrado por ahora. Los datos de contacto del programa
+            siguen disponibles para consultas.</p>
           <p class="inscripcion__nota">Cupos limitados: 13 a 16 participantes por grupo, 26 a 32 en total. Se
             prioriza a quienes ya atienden visitantes o trabajan en turismo.</p>
           <ul class="inscripcion__datos">
@@ -1287,7 +1287,13 @@
           </ul>
         </div>
 
-        <form class="form" id="form-inscripcion" novalidate>
+        
+        <div class="suspension" role="status">
+          <p class="suspension__titulo">Inscripciones suspendidas hasta nueva fecha</p>
+          <p>El formulario se reabrirá cuando se anuncie la próxima fecha. Mientras tanto, puedes escribir al
+            correo o al WhatsApp del curso para quedar en la lista de aviso.</p>
+        </div>
+        <form class="form" id="form-inscripcion" novalidate hidden aria-hidden="true">
           <div class="campo">
             <label for="nombre">Nombre completo</label>
             <input id="nombre" name="nombre" type="text" required autocomplete="name"
