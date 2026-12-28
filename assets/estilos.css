@@ -760,6 +760,10 @@ table { border-collapse: collapse; width: 100%; }
 }
 .tabla-calendario td { padding: 11px 16px; border-top: 1px solid var(--linea-suave); vertical-align: top; line-height: 1.7; }
 .tabla-calendario tr:nth-child(even) td { background: rgba(220, 235, 247, .45); }
+.fecha-nota {
+  display: block; margin-top: 6px; font-size: .78rem; line-height: 1.5;
+  color: var(--gris); font-style: italic;
+}
 .calendario__nota {
   font-size: .8rem; color: var(--gris); font-style: italic;
   margin-top: 12px; max-width: 80ch;
